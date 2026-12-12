@@ -38,5 +38,18 @@ const ABOUT = {
  "akinci":"Bayraktar Akıncı, Baykar'ın yüksek irtifada uzun süre uçabilen insansız hava aracıdır. 2021'de Türk Silahlı Kuvvetleri envanterine girmiştir.",
  "anadolu":"TCG Anadolu, İstanbul'da Sedef Tersanesi'nde inşa edilen amfibi hücum gemisidir. 10 Nisan 2023'te hizmete girmiştir.",
  "iron-dome":"Iron Dome, kısa menzilli roket ve top mermilerini önlemek için geliştirilen İsrail hava savunma sistemidir. 2011'de göreve başlamıştır.",
- "pzh2000":"PzH 2000, Almanya yapımı 155 mm kundağı motorlu obüstür. 1998'de hizmete girmiştir."
+ "pzh2000":"PzH 2000, Almanya yapımı 155 mm kundağı motorlu obüstür. 1998'de hizmete girmiştir.",
+ "scar":"FN SCAR, FN Herstal tasarımı modüler bir saldırı tüfeği ailesidir. Farklı kalibrelerde üretilir ve 2009'dan beri hizmettedir.",
+ "tac50":"McMillan TAC-50, ABD yapımı .50 kalibre bir tüfektir. 2000 yılından beri hizmettedir.",
+ "mg3":"MG3, Batı Almanya'da 1959'da hizmete giren genel maksat makineli tüfeğidir. Türkiye dahil birçok ülkede kullanılır.",
+ "makarov":"Makarov PM, 1951'de hizmete giren Sovyet tabancasıdır. Yaklaşık 50 ülkede kullanılmıştır.",
+ "altay":"Altay, ilk tasarımını Otokar'ın yaptığı ve BMC'nin ürettiği Türk ana muharebe tankıdır. Seri üretimine 2024'te başlanmıştır.",
+ "stryker":"Stryker, General Dynamics'in ürettiği tekerlekli zırhlı araç ailesidir. 2002'den beri ABD Ordusu'nda hizmettedir.",
+ "f35":"F-35, Lockheed Martin'in tek kişilik çok rollü savaş uçağıdır. İlk versiyonu 2015'te hizmete girmiştir.",
+ "b1":"B-1B Lancer, dört kişilik mürettebatlı ABD ağır bombardıman uçağıdır. İlk operasyonel yeteneğine 1986'da ulaşmıştır.",
+ "t129":"T129 ATAK, TUSAŞ'ın AgustaWestland ortaklığıyla geliştirdiği iki kişilik taarruz helikopteridir. 2014'te hizmete girmiştir.",
+ "rq4":"RQ-4 Global Hawk, Northrop Grumman yapımı yüksek irtifa keşif amaçlı insansız hava aracıdır. 32 saatten fazla havada kalabilir.",
+ "ford":"Gerald R. Ford sınıfı, ABD Donanması'nın uçak gemisi sınıfıdır. İlk gemi 2017'de hizmete girmiştir.",
+ "thaad":"THAAD, balistik füzeleri atmosfer içinde ve dışında önlemek için geliştirilen ABD sistemidir. 2012'de envantere girmiştir.",
+ "caesar":"CAESAR, kamyon şasisine monte Fransız 155 mm obüsüdür. Fransız ordusu ilk araçlarını 2003'te teslim almıştır."
 };

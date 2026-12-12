@@ -3,7 +3,7 @@ const fs = require("fs"), vm = require("vm");
 const ctx = { window: {}, Views: {}, loadImage() {} }; vm.createContext(ctx);
 const load = f => vm.runInContext(fs.readFileSync(f, "utf8"), ctx);
 load("data-categories.js"); vm.runInContext("var DB = window.DB", ctx);
-["data-small-arms.js","data-land.js","data-air.js","data-sea-defense.js","data-extra.js","data-more.js","data-fixes.js","data-about.js","utils.js","view-detail.js"].forEach(load);
+["data-small-arms.js","data-land.js","data-air.js","data-sea-defense.js","data-extra.js","data-more.js","data-new.js","data-fixes.js","data-about.js","utils.js","view-detail.js"].forEach(load);
 vm.runInContext(`
   var pages = DB.systems.map(s => {
     const app = { innerHTML: "", querySelector: () => null };
@@ -19,10 +19,10 @@ for (const [s, body, about] of ctx.pages) {
 <meta name="description" content="${esc(about)}">
 <link rel="stylesheet" href="style-base.css"><link rel="stylesheet" href="style-components.css"></head>
 <body><header class="top"><a class="brand" href="index.html">◈ MIL<span>INTEL</span>DB</a>
-<nav><a href="index.html#/">Panel</a><a href="index.html#/kategoriler">Kategoriler</a><a href="index.html#/ara">Ara</a><a href="index.html#/karsilastir">Karşılaştır</a><a href="index.html#/ulkeler">Ülkeler</a></nav></header>
+<nav><a href="index.html#/">Panel</a><a href="index.html#/kategoriler">Kategoriler</a><a href="index.html#/ara">Ara</a><a href="index.html#/karsilastir">Karşılaştır</a><a href="index.html#/ulkeler">Ülkeler</a><a href="index.html#/favoriler">Favoriler</a><a href="index.html#/zaman">Zaman</a><a href="index.html#/test">Test</a></nav></header>
 <main>${html}</main>
 <footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez.</p><a href="index.html#/hakkinda">Hakkında ve gizlilik</a></footer>
-<script src="utils.js"></script><script src="images.js"></script>
+<script src="utils.js"></script><script src="images.js"></script><script src="features.js"></script>
 <script>loadImage(${JSON.stringify({ name: s.name, wiki: s.wiki })}, document.querySelector("figure"));</script>
 </body></html>
 `);
