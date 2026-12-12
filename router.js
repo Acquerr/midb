@@ -1,4 +1,4 @@
-const routes = { "": "dashboard", kategoriler: "categories", ara: "search", karsilastir: "compare", ulkeler: "countries", hakkinda: "about", favoriler: "favorites", zaman: "timeline", test: "quiz" };
+const routes = { "": "dashboard", kategoriler: "categories", ara: "search", karsilastir: "compare", ulkeler: "countries", hakkinda: "about", favoriler: "favorites", zaman: "timeline" };
 function render() {
   const [, page = "", param] = location.hash.split("/");
   const app = document.getElementById("app");
