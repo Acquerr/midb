@@ -51,5 +51,18 @@ const ABOUT = {
  "rq4":"RQ-4 Global Hawk, Northrop Grumman yapımı yüksek irtifa keşif amaçlı insansız hava aracıdır. 32 saatten fazla havada kalabilir.",
  "ford":"Gerald R. Ford sınıfı, ABD Donanması'nın uçak gemisi sınıfıdır. İlk gemi 2017'de hizmete girmiştir.",
  "thaad":"THAAD, balistik füzeleri atmosfer içinde ve dışında önlemek için geliştirilen ABD sistemidir. 2012'de envantere girmiştir.",
- "caesar":"CAESAR, kamyon şasisine monte Fransız 155 mm obüsüdür. Fransız ordusu ilk araçlarını 2003'te teslim almıştır."
+ "caesar":"CAESAR, kamyon şasisine monte Fransız 155 mm obüsüdür. Fransız ordusu ilk araçlarını 2003'te teslim almıştır.",
+ "hk416":"HK416, Alman Heckler & Koch'un 5.56 mm saldırı tüfeğidir. 2004'ten beri birçok ordu ve polis birimi tarafından kullanılır.",
+ "cheytac":"CheyTac M200, ABD yapımı sürgü mekanizmalı uzun menzilli bir tüfektir. 2001'den beri üretilmektedir.",
+ "m249":"M249, FN tasarımına dayanan 5.56 mm hafif makineli tüfektir. 1980'lerin ortasından beri ABD kuvvetlerinde kullanılır.",
+ "cz75":"CZ 75, Çekoslovakya'da geliştirilen 9 mm yarı otomatik tabancadır. 1976'dan beri hizmettedir.",
+ "k2":"K2 Black Panther, Hyundai Rotem üretimi Güney Kore ana muharebe tankıdır. 2014'ten beri hizmettedir.",
+ "amv":"Patria AMV, Finlandiya tasarımı modüler 8x8 zırhlı araçtır. Birçok ülkede lisansla da üretilir.",
+ "rafale":"Rafale, Dassault'un çok rollü savaş uçağıdır. Fransız Donanması'nda 2001'de filo hizmetine girmiştir.",
+ "tu160":"Tu-160, değişken geometrili kanatlara sahip Sovyet stratejik bombardıman uçağıdır. 1987'de hizmete girmiştir.",
+ "mi24":"Mi-24, hem saldırı hem asker taşıma görevi yapabilen Sovyet helikopteridir. 1972'de hizmete girmiştir.",
+ "anka":"Anka, TUSAŞ'ın geliştirdiği insansız hava aracı ailesidir. Türk Hava Kuvvetleri ve Emniyet Genel Müdürlüğü kullanmaktadır.",
+ "virginia":"Virginia sınıfı, ABD Donanması'nın nükleer saldırı denizaltısıdır. İlk gemi 2004'te hizmete girmiştir.",
+ "nasams":"NASAMS, Norveç ve ABD ortaklığıyla geliştirilen yer konuşlu hava savunma sistemidir. 1997'den beri hizmettedir.",
+ "himars":"HIMARS, Lockheed Martin yapımı tekerlekli roketatar sistemidir. 2005'te ABD Ordusu'nda hizmete girmiştir."
 };
