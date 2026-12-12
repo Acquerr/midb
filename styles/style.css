@@ -79,3 +79,9 @@ th,td{text-align:left;vertical-align:top;border-bottom:.5px solid var(--line);pa
 th{color:var(--muted);font-weight:400;width:34%}
 tr.diff td{font-weight:600}
 main a,td{overflow-wrap:anywhere}
+
+.flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.flags a{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--panel);border-radius:18px;padding:14px 6px;min-width:0}
+.flag{display:block;font-size:44px;line-height:52px;height:52px}
+svg.flag{width:48px;height:52px}
+.flags b{font-size:13px;font-weight:600;line-height:1.25;margin-top:6px}.flags small{color:var(--muted);font-size:12px}

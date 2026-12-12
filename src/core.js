@@ -10,7 +10,7 @@ const U = {
   groups: () => [...new Set(DB.categories.map(c => c.group))],
   find: id => DB.systems.find(s => s.id === id),
   inCategory: id => DB.systems.filter(s => s.category === id),
-  countries: () => [...new Set(DB.systems.map(s => s.country))].sort((a, b) => a.localeCompare(b, "tr")),
+  countries: () => [...new Set(DB.systems.flatMap(s => s.country.split(" / ")))].sort((a, b) => a.localeCompare(b, "tr")),
   groupKey: name => ({ "Hafif Silahlar": "arms", "Kara Sistemleri": "land", "Hava Sistemleri": "air", "Deniz Sistemleri": "sea", "Savunma Sistemleri": "def" })[name],
   key: id => U.groupKey((DB.categories.find(c => c.id === id) || {}).group),
   photo: s => `<span class="ph" data-g="${U.key(s.category)}"${s.wiki ? ` data-wiki="${U.esc(s.wiki)}"` : ""}></span>`,
@@ -29,7 +29,7 @@ const U = {
   norm: t => String(t).toLocaleLowerCase("tr").replace(/ı/g, "i"),
   match: (s, q) => U.norm(`${s.name} ${s.country} ${s.maker || ""} ${U.cat(s.category)} ${s.role || ""}`).includes(U.norm(q.trim())),
   bars: () => {
-    const rows = U.countries().map(c => [c, DB.systems.filter(s => s.country === c).length]).sort((a, b) => b[1] - a[1]);
+    const rows = U.countries().map(c => [c, DB.systems.filter(s => s.country.split(" / ").includes(c)).length]).sort((a, b) => b[1] - a[1]);
     return rows.map(([c, n]) => `<a class="bar" href="#/ulkeler/${encodeURIComponent(c)}"><span>${U.esc(c)}</span><i style="width:${n / rows[0][1] * 100}%"></i><span>${n}</span></a>`).join("");
   }
 };

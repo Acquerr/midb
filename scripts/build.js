@@ -75,7 +75,7 @@ fs.copyFileSync("styles/style.css", "dist/style.css");
 for (const f of fs.readdirSync("src")) fs.copyFileSync("src/" + f, "dist/" + f);
 
 fs.writeFileSync("dist/index.html", page("Military Intelligence Database", "Askeri teknolojiler için kaynaklı Türkçe bilgi ansiklopedisi.",
-  `<main id="app" tabindex="-1"></main>`, js("systems.js", "core.js", "features.js", "views.js", "router.js", "images.js"),
+  `<main id="app" tabindex="-1"></main>`, js("systems.js", "core.js", "countries.js", "features.js", "views.js", "router.js", "images.js"),
   `<meta name="google-site-verification" content="VuA554ItKFFL8KtqPFdqNiZYxZpXhXEXVnUlB8yioK8" />`));
 
 for (const s of DB.systems) {

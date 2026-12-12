@@ -10,10 +10,10 @@ Views.home = app => {
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
     <div id="rest">
+      <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
       <h2>Öne çıkanlar</h2><div class="rail">${DB.systems.filter(s => s.featured).map(slide).join("")}</div>
       <h2>Kategoriler</h2>${domains}
       ${recent.length ? `<h2>Son baktıkların</h2>${U.cards(recent)}` : ""}
-      <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
     </div>`;
   app.querySelector("#random").onclick = () => {
     location.href = "/sistem-" + DB.systems[Math.floor(Math.random() * DB.systems.length)].id;
@@ -57,7 +57,8 @@ Views.search = (app, query = "") => {
   const $ = id => app.querySelector("#" + id);
   const run = () => {
     const list = DB.systems.filter(s => U.match(s, $("text").value) &&
-      ["country", "maker", "category"].every(k => !$(k).value || s[k] === $(k).value) &&
+      ["maker", "category"].every(k => !$(k).value || s[k] === $(k).value) &&
+      (!$("country").value || Countries.of(s).includes($("country").value)) &&
       (!$("user").value || s.users.includes($("user").value)));
     const by = $("sort").value;
     if (by === "name") list.sort((a, b) => a.name.localeCompare(b.name, "tr"));
@@ -90,11 +91,11 @@ Views.compare = (app, first) => {
 };
 
 Views.countries = (app, name) => {
-  if (!name) { app.innerHTML = `<h1>Ülkeler</h1><div class="box">${U.bars()}</div>`; return; }
+  if (!name) { app.innerHTML = `<h1>Ülkeler</h1>${Countries.grid()}<h2>Grafik</h2><div class="box">${U.bars()}</div>`; return; }
   app.innerHTML = `<a href="#/ulkeler">← Ülkeler</a><h1>${U.esc(name)}</h1>
     <h2>Ürettiği sistemler</h2><div id="made"></div>
     <h2>Kullandığı sistemler (kayıtlı olanlar)</h2><div id="used"></div>`;
-  U.paged(app.querySelector("#made"), DB.systems.filter(s => s.country === name), 20);
+  U.paged(app.querySelector("#made"), DB.systems.filter(s => Countries.of(s).includes(name)), 20);
   U.paged(app.querySelector("#used"), DB.systems.filter(s => s.users.includes(name)), 20);
 };
 
