@@ -12,5 +12,18 @@ const ABOUT = {
  "ah64":"AH-64 Apache, iki kişilik mürettebatlı bir ABD taarruz helikopteridir. 1986'da ABD Ordusu'nda hizmete girmiştir ve birçok ülke tarafından kullanılır.",
  "tb2":"Bayraktar TB2, Türk şirketi Baykar'ın orta irtifada uzun süre havada kalabilen silahlı insansız hava aracıdır. İlk uçuşunu 2014'te yapmış ve birçok ülkeye ihraç edilmiştir.",
  "arleigh-burke":"Arleigh Burke sınıfı, ABD Donanması'nın güdümlü füze muhribidir. Sınıfın ilk gemisi 1991'de hizmete girmiştir.",
- "patriot":"MIM-104 Patriot, ABD yapımı hareketli bir hava ve füze savunma sistemidir. 1981'de hizmete girmiş, ilk operasyonel yeteneğine 1984'te ulaşmıştır."
+ "patriot":"MIM-104 Patriot, ABD yapımı hareketli bir hava ve füze savunma sistemidir. 1981'de hizmete girmiş, ilk operasyonel yeteneğine 1984'te ulaşmıştır.",
+ "ak47":"AK-47, Mihail Kalaşnikof'un tasarladığı 7.62×39 mm kalibreli bir Sovyet saldırı tüfeğidir. 1949'da hizmete girmiş ve dünya çapında yayılmıştır.",
+ "aw":"Accuracy International AW, İngiliz yapımı bir keskin nişancı tüfeği ailesidir. Farklı kalibre seçenekleri vardır ve birçok ülke tarafından kullanılır.",
+ "m2":"M2 Browning, 1933'ten beri hizmette olan .50 kalibrelik ABD yapımı ağır makineli tüfektir. NATO üyeleri dahil birçok ülkenin envanterindedir.",
+ "m9":"Beretta M9, ABD ordusu şartlarına göre üretilen Beretta 92F tabancasıdır. 9 mm kalibrelidir.",
+ "abrams":"M1 Abrams, 1980'de hizmete giren ABD yapımı ana muharebe tankıdır. Dört kişilik mürettebatı vardır; güncel versiyonlar 120 mm top taşır.",
+ "btr80":"BTR-80, Sovyet yapımı tekerlekli ve yüzebilen bir zırhlı personel taşıyıcıdır. Üç kişilik mürettebatla yedi asker taşır.",
+ "typhoon":"Eurofighter Typhoon, Avrupa ortaklığıyla geliştirilen çok rollü savaş uçağıdır. 2003'te operasyonel hizmete girmiştir.",
+ "b2":"B-2 Spirit, Northrop Grumman yapımı iki kişilik mürettebatlı ABD ağır bombardıman uçağıdır. İlk operasyonel yeteneğine 1997'de ulaşmıştır.",
+ "uh60":"UH-60 Black Hawk, Sikorsky yapımı orta sınıf genel maksat helikopteridir. 1979'da hizmete girmiştir.",
+ "mq9":"MQ-9 Reaper, General Atomics yapımı uzun süre havada kalabilen uzaktan kumandalı bir hava aracıdır. İlk operasyonel yeteneğine 2007'de ulaşmıştır.",
+ "type212":"Type 212A, Alman ve İtalyan donanmalarının kullandığı bir denizaltı sınıfıdır. İtalya'da Todaro sınıfı olarak adlandırılır.",
+ "s400":"S-400, Rusya yapımı hareketli ve uzun menzilli bir hava ve füze savunma sistemidir. 2007'de hizmete girmiştir.",
+ "m109":"M109, 1963'te hizmete giren ABD tasarımı 155 mm kundağı motorlu obüstür. Zaman içinde birçok versiyonu üretilmiştir."
 };
