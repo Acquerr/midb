@@ -7,6 +7,7 @@ Kurulum ve build gerektirmeyen statik site (HTML, CSS, JavaScript).
 - `style-*.css`: tasarım
 - `data-*.js`: kategoriler ve sistem kayıtları
 - `view-*.js`: her ekran ayrı dosya
+- `build.js`: sistem-*.html sayfalarını üretir (`node build.js`)
 - `router.js`, `utils.js`, `images.js`: yönlendirme, ortak araçlar, görseller
 
 ## iPhone'dan yayınlama
