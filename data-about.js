@@ -25,5 +25,18 @@ const ABOUT = {
  "mq9":"MQ-9 Reaper, General Atomics yapımı uzun süre havada kalabilen uzaktan kumandalı bir hava aracıdır. İlk operasyonel yeteneğine 2007'de ulaşmıştır.",
  "type212":"Type 212A, Alman ve İtalyan donanmalarının kullandığı bir denizaltı sınıfıdır. İtalya'da Todaro sınıfı olarak adlandırılır.",
  "s400":"S-400, Rusya yapımı hareketli ve uzun menzilli bir hava ve füze savunma sistemidir. 2007'de hizmete girmiştir.",
- "m109":"M109, 1963'te hizmete giren ABD tasarımı 155 mm kundağı motorlu obüstür. Zaman içinde birçok versiyonu üretilmiştir."
+ "m109":"M109, 1963'te hizmete giren ABD tasarımı 155 mm kundağı motorlu obüstür. Zaman içinde birçok versiyonu üretilmiştir.",
+ "g36":"HK G36, Alman Heckler & Koch'un 5.56×45 mm saldırı tüfeğidir. 1997'de hizmete girmiştir ve katlanır dipçiklidir.",
+ "svd":"Dragunov SVD, 1963'te Sovyet hizmetine kabul edilen yarı otomatik bir nişancı tüfeğidir. Birçok ülkede hâlâ kullanılır.",
+ "pk":"PK, 1961'den beri hizmette olan Sovyet tasarımı genel maksat makineli tüfeğidir. Onlarca ülkede kullanılır.",
+ "m17":"SIG Sauer M17, ABD silahlı kuvvetlerinin 2017'den beri kullandığı 9 mm tabancadır. Kompakt versiyonu M18 olarak adlandırılır.",
+ "t90":"T-90, Uralvagonzavod üretimi Rus ana muharebe tankıdır. Üç kişilik mürettebatı ve 125 mm topu vardır.",
+ "boxer":"Boxer, Almanya ve Hollanda'nın geliştirdiği modüler 8x8 tekerlekli zırhlı araçtır. 2011'de hizmete girmiştir.",
+ "su35":"Su-35, Sukhoi'nin tek kişilik çok rollü savaş uçağıdır. Su-35S versiyonu 2014'te Rus Hava-Uzay Kuvvetleri'ne girmiştir.",
+ "tu95":"Tu-95, 1956'da hizmete giren Sovyet tasarımı stratejik bombardıman uçağıdır. Günümüzde Rusya tarafından kullanılır.",
+ "ch47":"CH-47 Chinook, çift rotorlu ABD ağır nakliye helikopteridir. 1962'den beri hizmettedir.",
+ "akinci":"Bayraktar Akıncı, Baykar'ın yüksek irtifada uzun süre uçabilen insansız hava aracıdır. 2021'de Türk Silahlı Kuvvetleri envanterine girmiştir.",
+ "anadolu":"TCG Anadolu, İstanbul'da Sedef Tersanesi'nde inşa edilen amfibi hücum gemisidir. 10 Nisan 2023'te hizmete girmiştir.",
+ "iron-dome":"Iron Dome, kısa menzilli roket ve top mermilerini önlemek için geliştirilen İsrail hava savunma sistemidir. 2011'de göreve başlamıştır.",
+ "pzh2000":"PzH 2000, Almanya yapımı 155 mm kundağı motorlu obüstür. 1998'de hizmete girmiştir."
 };

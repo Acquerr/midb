@@ -9,7 +9,7 @@ Views.detail = (app, id) => {
   ];
   app.innerHTML = `<a href="#/kategoriler/${s.category}">← ${U.cat(s.category)}</a><h1>${U.esc(s.name)}</h1><figure></figure>
     <table>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
-    <h2>Kaynakça</h2><a href="${s.source}" target="_blank" rel="noopener">${U.esc(s.source)}</a><small> (erişim: Aralık 2026)</small>
+    <h2>Kaynakça</h2>${[s.source, ...(s.extra || [])].map(u => `<p><a href="${u}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
     <p style="margin-top:16px"><a href="#/karsilastir/${s.id}">Bu sistemi karşılaştır →</a></p>`;
   loadImage(s, app.querySelector("figure"));
 };

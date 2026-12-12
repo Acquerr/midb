@@ -3,7 +3,7 @@ const fs = require("fs"), vm = require("vm");
 const ctx = { window: {}, Views: {}, loadImage() {} }; vm.createContext(ctx);
 const load = f => vm.runInContext(fs.readFileSync(f, "utf8"), ctx);
 load("data-categories.js"); vm.runInContext("var DB = window.DB", ctx);
-["data-small-arms.js","data-land.js","data-air.js","data-sea-defense.js","data-extra.js","data-about.js","utils.js","view-detail.js"].forEach(load);
+["data-small-arms.js","data-land.js","data-air.js","data-sea-defense.js","data-extra.js","data-more.js","data-fixes.js","data-about.js","utils.js","view-detail.js"].forEach(load);
 vm.runInContext(`
   var pages = DB.systems.map(s => {
     const app = { innerHTML: "", querySelector: () => null };
