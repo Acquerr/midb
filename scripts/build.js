@@ -19,11 +19,13 @@ const nav = [["", "Panel"], ["kategoriler", "Kategoriler"], ["ara", "Ara"], ["ka
 
 const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">${head}
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}</script>
+<link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${U.esc(title)}</title>
 <meta name="description" content="${U.esc(description)}">
 <link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><a class="brand" href="/">◈ MIL<span>INTEL</span>DB</a><nav>${nav}</nav></header>
+<body><header class="top"><a class="brand" href="/">◈ MIL<span>INTEL</span>DB</a> <button type="button" data-theme-toggle aria-label="Temayı değiştir">◐</button><nav>${nav}</nav></header>
 ${main}
 <footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a></footer>
 ${scripts}
@@ -33,6 +35,7 @@ const js = (...files) => files.map(f => `<script src="/${f}"></script>`).join(""
 
 fs.rmSync("dist", { recursive: true, force: true });
 fs.mkdirSync("dist");
+for (const f of fs.readdirSync("assets")) fs.copyFileSync("assets/" + f, "dist/" + f);
 fs.writeFileSync("dist/systems.js", catalog);
 fs.copyFileSync("styles/style.css", "dist/style.css");
 for (const f of fs.readdirSync("src")) fs.copyFileSync("src/" + f, "dist/" + f);

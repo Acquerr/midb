@@ -5,9 +5,14 @@ Views.home = app => {
   const stats = [[DB.systems.length, "Sistem"], [U.countries().length, "Üretici ülke"], [DB.categories.length, "Kategori"]];
   app.innerHTML = `<h1>İstihbarat Paneli</h1>
     <form id="q" class="filters"><input name="q" type="search" placeholder="Sistem, ülke veya üretici ara"><button>Ara</button></form>
+    <p style="margin-bottom:10px"><button type="button" id="random">Rastgele sistem</button></p>
     <div class="grid">${stats.map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("")}</div>
+    ${(recent => recent.length ? `<h2>Son baktıkların</h2>${U.cards(recent)}` : "")(getRecent().map(U.find).filter(Boolean))}
     <h2>Öne çıkanlar</h2>${U.cards(DB.systems.filter(s => s.featured))}
     <h2>Üretici ülkelere göre dağılım</h2><div class="box">${U.bars()}</div>`;
+  app.querySelector("#random").onclick = () => {
+    location.href = "/sistem-" + DB.systems[Math.floor(Math.random() * DB.systems.length)].id;
+  };
   app.querySelector("#q").onsubmit = e => {
     e.preventDefault();
     location.hash = "#/ara/" + encodeURIComponent(e.target.q.value);
@@ -33,6 +38,7 @@ Views.search = (app, query = "") => {
       <input id="text" type="search" placeholder="İsim, ülke, üretici">
       <select id="category">${options("Tüm kategoriler", DB.categories.map(c => [c.id, c.name]))}</select>
       <select id="country">${options("Tüm ülkeler", U.countries().map(c => [c, c]))}</select>
+      <select id="user">${options("Kullanan ülke", [...new Set(DB.systems.flatMap(s => s.users))].sort((a, b) => a.localeCompare(b, "tr")).map(c => [c, c]))}</select>
       <select id="maker">${options("Tüm üreticiler", makers.map(m => [m, m]))}</select>
       <select id="sort">${options("Sıralama: kategori", [["name", "İsme göre"], ["new", "En yeni"], ["old", "En eski"]])}</select>
     </div><p id="count"></p><div id="results"></div>`;
@@ -42,7 +48,8 @@ Views.search = (app, query = "") => {
     const q = norm($("text").value.trim());
     const list = DB.systems.filter(s =>
       norm(`${s.name} ${s.country} ${s.maker || ""} ${U.cat(s.category)}`).includes(q) &&
-      ["country", "maker", "category"].every(k => !$(k).value || s[k] === $(k).value));
+      ["country", "maker", "category"].every(k => !$(k).value || s[k] === $(k).value) &&
+      (!$("user").value || s.users.includes($("user").value)));
     const by = $("sort").value;
     if (by === "name") list.sort((a, b) => a.name.localeCompare(b.name, "tr"));
     if (by === "new") list.sort((a, b) => (b.year || 0) - (a.year || 0));
@@ -94,6 +101,6 @@ Views.timeline = app => {
 Views.about = app => {
   app.innerHTML = `<h1>Hakkında ve gizlilik</h1>
     <div class="box"><p>Bu site kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler sunar. Silah veya parça satmaz, satışa yönlendirmez.</p>
-    <h2>Gizlilik</h2><p>Site hesap, form veya reklam çerezi kullanmaz. Favoriler yalnızca cihazında saklanır. Görseller Wikipedia sunucularından yüklenir; bu sırada IP adresin Wikimedia'ya iletilir. Reklam eklenirse bu metin güncellenecektir.</p>
+    <h2>Gizlilik</h2><p>Site hesap, form veya reklam çerezi kullanmaz. Favoriler, son bakılanlar ve tema seçimi yalnızca cihazında saklanır. Görseller Wikipedia sunucularından yüklenir; bu sırada IP adresin Wikimedia'ya iletilir. Reklam eklenirse bu metin güncellenecektir.</p>
     <h2>İletişim</h2><p><a href="mailto:aberattascii@gmail.com">aberattascii@gmail.com</a></p></div>`;
 };

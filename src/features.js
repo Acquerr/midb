@@ -8,6 +8,24 @@ function markFavorites() {
     b.textContent = list.includes(b.dataset.fav) ? "★ Favorilerde" : "☆ Favorilere ekle";
   });
 }
+// Açık / koyu tema
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-theme-toggle]")) return;
+  const root = document.documentElement;
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (err) {}
+});
+// Son bakılan sistemler
+function getRecent() {
+  try { return JSON.parse(localStorage.getItem("recent") || "[]"); } catch (e) { return []; }
+}
+(() => {
+  const current = document.querySelector("main [data-fav]");
+  if (!current) return;
+  const id = current.dataset.fav;
+  try { localStorage.setItem("recent", JSON.stringify([id, ...getRecent().filter(x => x !== id)].slice(0, 4))); } catch (e) {}
+})();
 document.addEventListener("click", async e => {
   const fav = e.target.closest("[data-fav]");
   if (fav) {

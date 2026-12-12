@@ -5,6 +5,7 @@
 | `data/` | Sistemler, her kategori ayrı dosyada |
 | `src/` | Site kodu |
 | `styles/` | Tasarım |
+| `assets/` | Simge ve uygulama bilgisi |
 | `scripts/` | Sayfaları üreten `build.js` |
 
 ## Yeni sistem ekleme
