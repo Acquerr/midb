@@ -13,7 +13,9 @@ const U = {
   countries: () => [...new Set(DB.systems.flatMap(s => s.country.split(" / ")))].sort((a, b) => a.localeCompare(b, "tr")),
   groupKey: name => ({ "Hafif Silahlar": "arms", "Kara Sistemleri": "land", "Hava Sistemleri": "air", "Deniz Sistemleri": "sea", "Savunma Sistemleri": "def" })[name],
   key: id => U.groupKey((DB.categories.find(c => c.id === id) || {}).group),
-  photo: s => `<span class="ph" data-g="${U.key(s.category)}"${s.wiki ? ` data-wiki="${U.esc(s.wiki)}"` : ""}></span>`,
+  // Commons'ta aranacak ifade: makale adı varsa o, yoksa sistem adı.
+  query: s => (s.wiki || s.name).replace(/_/g, " ").replace(/\s*\(.*?\)/g, "").replace(/ sınıfı$/, " class"),
+  photo: s => `<span class="ph" data-g="${U.key(s.category)}" data-key="${s.id}" data-q="${U.esc(U.query(s))}"${s.wiki ? ` data-wiki="${U.esc(s.wiki.replace(/_/g, " "))}"` : ""}></span>`,
   card: s => `<a class="card" href="/sistem-${s.id}">${U.photo(s)}<span><b>${U.esc(s.name)}</b><small>${U.esc(s.country)}${s.year ? ", " + s.year : ""}</small></span></a>`,
   cards: list => list.length ? `<div class="list">${list.map(U.card).join("")}</div>` : `<p class="box">Sonuç yok. Aramayı kısaltmayı veya filtreleri temizlemeyi dene.</p>`,
   // Uzun listeleri parça parça gösterir.

@@ -61,7 +61,7 @@ const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <body><header class="top"><a class="brand" href="/">MilIntel</a><button type="button" data-theme-toggle aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
 ${main}
 <nav class="tabs">${nav}</nav>
-<footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez. Fotoğraflar Wikipedia / Wikimedia Commons'tan; yazar ve lisans bilgisi sistem sayfasında.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a></footer>
+<footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez. Fotoğraflar Wikimedia Commons'tan (özgür lisanslı); yazar ve lisans bilgisi sistem sayfasında.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a></footer>
 ${scripts}
 </body></html>
 `;
@@ -85,19 +85,22 @@ for (const s of DB.systems) {
   const peers = U.inCategory(s.category), at = peers.findIndex(x => x.id === s.id);
   const link = (x, label) => `<a href="/sistem-${x.id}"><small>${label}</small>${U.esc(x.name)}</a>`;
   const facts = [["Ülke", s.country], [s.yearLabel || "Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
+  const known = rows.filter(r => !r[1].startsWith("Bilgi yok"));
   const main = `<main><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
 <figure></figure>
 <div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div>
 <div class="facts">${facts.map(([k, v]) => `<div><b>${U.esc(v)}</b><span>${k}</span></div>`).join("")}</div>
-<p>${U.esc(s.about || `${s.name}: ${s.country} kayıtlı ${(s.role || "sistem").toLocaleLowerCase("tr")}. Bu kayıtta yalnızca kaynak listedeki temel bilgiler var.`)}</p>
+<p${s.about ? "" : ' class="auto"'}>${U.esc(s.about || `${s.name}: ${s.country} kayıtlı ${(s.role || "sistem").toLocaleLowerCase("tr")}. Bu kayıtta yalnızca kaynak listedeki temel bilgiler var.`)}</p>
 <p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button></p>
-<h2>Özellikler</h2><table>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+<section id="more"></section>
+<h2>Özet</h2><table>${known.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
 <h2>Kaynakça</h2>${s.sources.map(u => `<p class="src"><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
 <div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>
 <h2>Benzer sistemler</h2>${U.cards([...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 6))}</main>`;
-  const img = s.wiki ? `<script>loadImage(${JSON.stringify({ name: s.name, wiki: s.wiki }).replace(/</g, "\\u003c")}, document.querySelector("figure"));</script>` : "";
+  const info = JSON.stringify({ name: s.name, key: s.id, q: U.query(s), wiki: (s.wiki || "").replace(/_/g, " ") }).replace(/</g, "\\u003c");
+  const img = `<script>loadImage(${info}, document.querySelector("figure"));loadDetails(${info}, document.querySelector("#more"));</script>`;
   fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
-    js("systems.js", "core.js", "features.js", "images.js") + img));
+    js("systems.js", "core.js", "features.js", "images.js", "details.js") + img));
 }
 
 const urls = ["/", ...DB.systems.map(s => `/sistem-${s.id}`)];
