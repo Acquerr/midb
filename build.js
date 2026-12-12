@@ -28,3 +28,13 @@ for (const [s, body, about] of ctx.pages) {
 `);
 }
 console.log(ctx.pages.length, "sayfa");
+
+// Site haritası ve robots.txt
+const BASE = "https://midb.aberattascii.workers.dev";
+const urls = ["/", ...ctx.pages.map(([s]) => `/sistem-${s.id}`)];
+fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join("\n")}
+</urlset>
+`);
+fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);

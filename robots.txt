@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://midb.aberattascii.workers.dev/sitemap.xml
