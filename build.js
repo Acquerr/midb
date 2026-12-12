@@ -1,40 +1,60 @@
-// Sistem sayfalarını üretir: node build.js (veri değişince çalıştır)
+// Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
 const fs = require("fs"), vm = require("vm");
-const ctx = { window: {}, Views: {}, loadImage() {} }; vm.createContext(ctx);
-const load = f => vm.runInContext(fs.readFileSync(f, "utf8"), ctx);
-load("data-categories.js"); vm.runInContext("var DB = window.DB", ctx);
-["data-small-arms.js","data-land.js","data-air.js","data-sea-defense.js","data-extra.js","data-more.js","data-new.js","data-new2.js","data-fixes.js","data-about.js","utils.js","view-detail.js"].forEach(load);
-vm.runInContext(`
-  var pages = DB.systems.map(s => {
-    const app = { innerHTML: "", querySelector: () => null };
-    Views.detail(app, s.id);
-    return [s, app.innerHTML, ABOUT[s.id]];
-  });`, ctx);
-const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-for (const [s, body, about] of ctx.pages) {
-  const html = body.replace(/href="#\//g, 'href="index.html#/').replace("<figure></figure>", `<p style="margin-bottom:14px">${esc(about)}</p><figure></figure>`);
-  fs.writeFileSync(`sistem-${s.id}.html`, `<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(s.name)} özellikleri | Military Intelligence Database</title>
-<meta name="description" content="${esc(about)}">
-<link rel="stylesheet" href="style-base.css"><link rel="stylesheet" href="style-components.css"></head>
-<body><header class="top"><a class="brand" href="index.html">◈ MIL<span>INTEL</span>DB</a>
-<nav><a href="index.html#/">Panel</a><a href="index.html#/kategoriler">Kategoriler</a><a href="index.html#/ara">Ara</a><a href="index.html#/karsilastir">Karşılaştır</a><a href="index.html#/ulkeler">Ülkeler</a><a href="index.html#/favoriler">Favoriler</a><a href="index.html#/zaman">Zaman</a></nav></header>
-<main>${html}</main>
-<footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez.</p><a href="index.html#/hakkinda">Hakkında ve gizlilik</a></footer>
-<script src="utils.js"></script><script src="images.js"></script><script src="features.js"></script>
-<script>loadImage(${JSON.stringify({ name: s.name, wiki: s.wiki })}, document.querySelector("figure"));</script>
-</body></html>
-`);
-}
-console.log(ctx.pages.length, "sayfa");
-
-// Site haritası ve robots.txt
 const BASE = "https://midb.aberattascii.workers.dev";
-const urls = ["/", ...ctx.pages.map(([s]) => `/sistem-${s.id}`)];
-fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join("\n")}
-</urlset>
-`);
-fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
+const ctx = vm.createContext({});
+vm.runInContext(fs.readFileSync("systems.js", "utf8") + fs.readFileSync("core.js", "utf8") + ";this.DB=DB;this.U=U", ctx);
+const { DB, U } = ctx;
+
+const seen = new Set();
+for (const s of DB.systems) {
+  if (!/^[a-z0-9-]+$/.test(s.id) || seen.has(s.id)) throw new Error("Geçersiz veya tekrarlanan id: " + s.id);
+  if (!s.name || !s.country || !s.sources.length) throw new Error("Eksik zorunlu alan: " + s.id);
+  seen.add(s.id);
+}
+
+const nav = [["", "Panel"], ["kategoriler", "Kategoriler"], ["ara", "Ara"], ["karsilastir", "Karşılaştır"], ["ulkeler", "Ülkeler"], ["favoriler", "Favoriler"], ["zaman", "Zaman"]]
+  .map(([p, t]) => `<a href="/#/${p}">${t}</a>`).join("");
+
+const page = (title, description, main, scripts, head = "") => `<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">${head}
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${U.esc(title)}</title>
+<meta name="description" content="${U.esc(description)}">
+<link rel="stylesheet" href="/style.css"></head>
+<body><header class="top"><a class="brand" href="/">◈ MIL<span>INTEL</span>DB</a><nav>${nav}</nav></header>
+${main}
+<footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a></footer>
+${scripts}
+</body></html>
+`;
+const js = (...files) => files.map(f => `<script src="/${f}"></script>`).join("");
+
+fs.rmSync("dist", { recursive: true, force: true });
+fs.mkdirSync("dist");
+for (const f of ["style.css", "systems.js", "core.js", "views.js", "features.js", "images.js", "router.js"]) fs.copyFileSync(f, "dist/" + f);
+
+fs.writeFileSync("dist/index.html", page("Military Intelligence Database", "Askeri teknolojiler için kaynaklı Türkçe bilgi ansiklopedisi.",
+  `<main id="app" tabindex="-1"></main>`, js("systems.js", "core.js", "features.js", "views.js", "router.js"),
+  `<meta name="google-site-verification" content="VuA554ItKFFL8KtqPFdqNiZYxZpXhXEXVnUlB8yioK8" />`));
+
+for (const s of DB.systems) {
+  const rows = [["Üretici", U.val(s.maker)], ["Ülke", U.val(s.country)], ["Hizmete giriş", U.val(s.year)], ["Kullanım amacı", U.val(s.role)], ["Kamuya açık menzil", U.val(s.range)],
+    ...Object.entries(s.specs).map(([k, v]) => [U.esc(k), U.val(v)]),
+    ["Kullanıcı ülkeler", U.val(s.users.join(", ")) + (s.usersNote ? ` (${U.esc(s.usersNote)})` : s.users.length ? " (liste eksik olabilir)" : "")]];
+  const main = `<main><a href="/#/kategoriler/${s.category}">← ${U.cat(s.category)}</a><h1>${U.esc(s.name)}</h1>
+<p style="margin-bottom:14px">${U.esc(s.about || "")}</p>
+<p style="margin-bottom:14px"><button type="button" data-fav="${s.id}">☆ Favorilere ekle</button> <button type="button" data-share>Paylaş</button></p>
+<figure></figure>
+<table>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+<h2>Kaynakça</h2>${s.sources.map(u => `<p><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
+<p style="margin-top:16px"><a href="/#/karsilastir/${s.id}">Bu sistemi karşılaştır →</a></p>
+<h2>Benzer sistemler</h2>${U.cards(U.inCategory(s.category).filter(x => x.id !== s.id))}</main>`;
+  const img = s.wiki ? `<script>loadImage(${JSON.stringify({ name: s.name, wiki: s.wiki }).replace(/</g, "\\u003c")}, document.querySelector("figure"));</script>` : "";
+  fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || s.name, main,
+    js("systems.js", "core.js", "features.js", "images.js") + img));
+}
+
+const urls = ["/", ...DB.systems.map(s => `/sistem-${s.id}`)];
+fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
+console.log(DB.systems.length, "sistem sayfası üretildi");

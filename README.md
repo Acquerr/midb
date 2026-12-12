@@ -1,22 +1,17 @@
 # Military Intelligence Database
 
-Kurulum ve build gerektirmeyen statik site (HTML, CSS, JavaScript).
+## Yeni sistem ekleme
+Yalnızca `systems.js` dosyasını düzenle. İlgili kategorinin listesine bir satır ekle:
+
+    {id:"ornek-1", name:"Örnek", country:"Türkiye", maker:"...", year:2020, role:"...",
+     range:"...", specs:{"Mürettebat":"3"}, users:["Türkiye"], wiki:"Wikipedia_sayfa_adi",
+     about:"Kısa tanıtım.", sources:["https://..."]},
+
+`year` sayı olmalı. Bilmediğin alanı yazma. Kaydet (Commit); Cloudflare siteyi yeniler.
 
 ## Dosyalar
-- `index.html`: sayfa iskeleti
-- `style-*.css`: tasarım
-- `data-*.js`: kategoriler ve sistem kayıtları
-- `view-*.js`: her ekran ayrı dosya
-- `build.js`: sistem-*.html sayfalarını üretir (`node build.js`)
-- `router.js`, `utils.js`, `images.js`: yönlendirme, ortak araçlar, görseller
-
-## iPhone'dan yayınlama
-1. Dosyalar uygulamasında zip'e dokunup aç.
-2. Safari'de github.com > yeni repo oluştur.
-3. "uploading an existing file" bağlantısı > tüm dosyaları seç > Commit.
-4. dash.cloudflare.com > Workers & Pages > Pages > GitHub reposunu bağla.
-5. Framework: None, build komutu: boş, çıktı klasörü: `/` > Deploy.
-
-## Yayından önce
-- `view-about.js` içine iletişim e-postanı yaz.
-- Kayıtları kaynaklarından kontrol et.
+- `systems.js` tüm veriler
+- `core.js`, `views.js`, `router.js` ana sayfa
+- `features.js` favori ve paylaş, `images.js` görseller
+- `style.css` tasarım
+- `build.js`, `wrangler.jsonc` sayfaları üretir ve yayınlar
