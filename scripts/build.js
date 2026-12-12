@@ -14,19 +14,27 @@ for (const s of DB.systems) {
   seen.add(s.id);
 }
 
-const nav = [["", "Panel"], ["kategoriler", "Kategoriler"], ["ara", "Ara"], ["karsilastir", "Karşılaştır"], ["ulkeler", "Ülkeler"], ["favoriler", "Favoriler"], ["zaman", "Zaman"]]
-  .map(([p, t]) => `<a href="/#/${p}">${t}</a>`).join("");
+const icons = {
+  "": "M3 11l9-8 9 8M5 10v10h14V10",
+  kategoriler: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  ara: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5",
+  karsilastir: "M8 4v16M16 4v16M3 8h5M16 16h5",
+  favoriler: "M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"
+};
+const nav = [["", "Panel"], ["kategoriler", "Kategoriler"], ["ara", "Ara"], ["karsilastir", "Karşılaştır"], ["favoriler", "Favoriler"]]
+  .map(([p, t]) => `<a href="/#/${p}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[p]}"/></svg>${t}</a>`).join("");
 
 const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">${head}
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 <link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${U.esc(title)}</title>
 <meta name="description" content="${U.esc(description)}">
 <link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><a class="brand" href="/">◈ MIL<span>INTEL</span>DB</a> <button type="button" data-theme-toggle aria-label="Temayı değiştir">◐</button><nav>${nav}</nav></header>
+<body><header class="top"><a class="brand" href="/">MIL<span>INTEL</span>DB</a><button type="button" data-theme-toggle aria-label="Temayı değiştir">◐</button></header>
 ${main}
+<nav class="tabs">${nav}</nav>
 <footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a></footer>
 ${scripts}
 </body></html>
@@ -48,14 +56,19 @@ for (const s of DB.systems) {
   const rows = [["Üretici", U.val(s.maker)], ["Ülke", U.val(s.country)], ["Hizmete giriş", U.val(s.year)], ["Kullanım amacı", U.val(s.role)], ["Kamuya açık menzil", U.val(s.range)],
     ...Object.entries(s.specs).map(([k, v]) => [U.esc(k), U.val(v)]),
     ["Kullanıcı ülkeler", U.val(s.users.join(", ")) + (s.usersNote ? ` (${U.esc(s.usersNote)})` : s.users.length ? " (liste eksik olabilir)" : "")]];
-  const main = `<main><a href="/#/kategoriler/${s.category}">← ${U.cat(s.category)}</a><h1>${U.esc(s.name)}</h1>
-<p style="margin-bottom:14px">${U.esc(s.about || "")}</p>
-<p style="margin-bottom:14px"><button type="button" data-fav="${s.id}">☆ Favorilere ekle</button> <button type="button" data-share>Paylaş</button></p>
+  const peers = U.inCategory(s.category), at = peers.findIndex(x => x.id === s.id);
+  const link = (x, label) => `<a href="/sistem-${x.id}"><small>${label}</small>${U.esc(x.name)}</a>`;
+  const facts = [["Ülke", s.country], ["Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
+  const main = `<main data-g="${U.key(s.category)}"><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
+<div class="plate"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div>
 <figure></figure>
-<table>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+<div class="facts">${facts.map(([k, v]) => `<div><b>${U.esc(v)}</b><span>${k}</span></div>`).join("")}</div>
+<p>${U.esc(s.about || "")}</p>
+<p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button></p>
+<h2>Özellikler</h2><table>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
 <h2>Kaynakça</h2>${s.sources.map(u => `<p><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
-<p style="margin-top:16px"><a href="/#/karsilastir/${s.id}">Bu sistemi karşılaştır →</a></p>
-<h2>Benzer sistemler</h2>${U.cards(U.inCategory(s.category).filter(x => x.id !== s.id))}</main>`;
+<div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>
+<h2>Benzer sistemler</h2>${U.cards(peers.filter(x => x.id !== s.id))}</main>`;
   const img = s.wiki ? `<script>loadImage(${JSON.stringify({ name: s.name, wiki: s.wiki }).replace(/</g, "\\u003c")}, document.querySelector("figure"));</script>` : "";
   fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || s.name, main,
     js("systems.js", "core.js", "features.js", "images.js") + img));

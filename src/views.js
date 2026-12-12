@@ -2,52 +2,57 @@
 const Views = {};
 
 Views.home = app => {
-  const stats = [[DB.systems.length, "Sistem"], [U.countries().length, "Üretici ülke"], [DB.categories.length, "Kategori"]];
-  app.innerHTML = `<h1>İstihbarat Paneli</h1>
-    <form id="q" class="filters"><input name="q" type="search" placeholder="Sistem, ülke veya üretici ara"><button>Ara</button></form>
-    <p style="margin-bottom:10px"><button type="button" id="random">Rastgele sistem</button></p>
-    <div class="grid">${stats.map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("")}</div>
-    ${(recent => recent.length ? `<h2>Son baktıkların</h2>${U.cards(recent)}` : "")(getRecent().map(U.find).filter(Boolean))}
-    <h2>Öne çıkanlar</h2>${U.cards(DB.systems.filter(s => s.featured))}
-    <h2>Üretici ülkelere göre dağılım</h2><div class="box">${U.bars()}</div>`;
+  const domains = U.groups().map(g => `<section class="domain" data-g="${U.groupKey(g)}"><h3>${g}</h3><div class="tiles">${
+    DB.categories.filter(c => c.group === g).map(c => `<a href="#/kategoriler/${c.id}"><span lang="en">${c.name}</span><b>${c.systems.length}</b></a>`).join("")}</div></section>`).join("");
+  const recent = getRecent().map(U.find).filter(Boolean);
+  app.innerHTML = `<h1>Askeri sistemler ansiklopedisi</h1>
+    <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
+    <div id="live"></div>
+    <div id="rest">
+      <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
+      <h2>Kategoriler</h2>${domains}
+      ${recent.length ? `<h2>Son baktıkların</h2>${U.cards(recent)}` : ""}
+      <h2>Öne çıkanlar</h2>${U.cards(DB.systems.filter(s => s.featured))}
+    </div>`;
   app.querySelector("#random").onclick = () => {
     location.href = "/sistem-" + DB.systems[Math.floor(Math.random() * DB.systems.length)].id;
   };
-  app.querySelector("#q").onsubmit = e => {
-    e.preventDefault();
-    location.hash = "#/ara/" + encodeURIComponent(e.target.q.value);
+  // Yazdıkça sonuçları göster.
+  app.querySelector("#q").oninput = e => {
+    const q = e.target.value.trim();
+    app.querySelector("#rest").hidden = !!q;
+    app.querySelector("#live").innerHTML = q ? `<h2>Sonuçlar</h2>${U.cards(DB.systems.filter(s => U.match(s, q)))}` : "";
   };
 };
 
 // Tüm sistemler tek sayfada: ana grup > kategori > sistem
 Views.categories = (app, id) => {
-  const section = c => `<h3 lang="en">${c.name} (${c.systems.length})</h3>${U.cards(U.inCategory(c.id))}`;
-  if (id) {
-    const c = DB.categories.find(x => x.id === id);
-    app.innerHTML = `<a href="#/kategoriler">← Tüm kategoriler</a>${c ? section(c) : "<p>Bulunamadı</p>"}`;
-    return;
-  }
-  app.innerHTML = `<h1>Kategoriler</h1><div class="chips">${DB.categories.map(c => `<a href="#/kategoriler/${c.id}" lang="en">${c.name}</a>`).join("")}</div>` +
-    U.groups().map(g => `<h2>${g}</h2>${DB.categories.filter(c => c.group === g).map(section).join("")}`).join("");
+  const section = c => `<h3 data-g="${U.groupKey(c.group)}" lang="en">${c.name} (${c.systems.length})</h3>${U.cards(U.inCategory(c.id))}`;
+  const current = DB.categories.find(c => c.id === id);
+  const chip = (href, label, on) => `<a href="${href}" lang="en" aria-pressed="${on}">${label}</a>`;
+  app.innerHTML = `<h1>Kategoriler</h1><div class="chips">${chip("#/kategoriler", "Tümü", !current)}${
+    DB.categories.map(c => chip("#/kategoriler/" + c.id, c.name, c === current)).join("")}</div>` +
+    (current ? section(current) : U.groups().map(g => `<h2>${g}</h2>${DB.categories.filter(c => c.group === g).map(section).join("")}`).join(""));
+  const on = app.querySelector('.chips [aria-pressed="true"]');
+  on.parentNode.scrollLeft = on.offsetLeft - 16;
 };
 
 Views.search = (app, query = "") => {
   const options = (label, list) => `<option value="">${label}</option>` + list.map(([v, t]) => `<option value="${U.esc(v)}">${U.esc(t)}</option>`).join("");
   const makers = [...new Set(DB.systems.map(s => s.maker).filter(Boolean))].sort();
-  app.innerHTML = `<h1>Arama</h1><div class="filters">
-      <input id="text" type="search" placeholder="İsim, ülke, üretici">
+  app.innerHTML = `<h1>Ara</h1>
+    <input id="text" type="search" placeholder="İsim, ülke, üretici veya görev" aria-label="Ara">
+    <details><summary>Filtreler ve sıralama</summary><div class="filters">
       <select id="category">${options("Tüm kategoriler", DB.categories.map(c => [c.id, c.name]))}</select>
       <select id="country">${options("Tüm ülkeler", U.countries().map(c => [c, c]))}</select>
       <select id="user">${options("Kullanan ülke", [...new Set(DB.systems.flatMap(s => s.users))].sort((a, b) => a.localeCompare(b, "tr")).map(c => [c, c]))}</select>
       <select id="maker">${options("Tüm üreticiler", makers.map(m => [m, m]))}</select>
       <select id="sort">${options("Sıralama: kategori", [["name", "İsme göre"], ["new", "En yeni"], ["old", "En eski"]])}</select>
-    </div><p id="count"></p><div id="results"></div>`;
+      <button type="button" id="clear">Temizle</button>
+    </div></details><p id="count" aria-live="polite"></p><div id="results"></div>`;
   const $ = id => app.querySelector("#" + id);
-  const norm = t => t.toLocaleLowerCase("tr").replace(/ı/g, "i");
   const run = () => {
-    const q = norm($("text").value.trim());
-    const list = DB.systems.filter(s =>
-      norm(`${s.name} ${s.country} ${s.maker || ""} ${U.cat(s.category)}`).includes(q) &&
+    const list = DB.systems.filter(s => U.match(s, $("text").value) &&
       ["country", "maker", "category"].every(k => !$(k).value || s[k] === $(k).value) &&
       (!$("user").value || s.users.includes($("user").value)));
     const by = $("sort").value;
@@ -59,6 +64,7 @@ Views.search = (app, query = "") => {
   };
   $("text").value = query;
   app.querySelectorAll("input,select").forEach(el => el.oninput = run);
+  $("clear").onclick = () => { app.querySelectorAll("input,select").forEach(el => el.value = ""); run(); };
   run();
 };
 
@@ -67,13 +73,13 @@ Views.compare = (app, first) => {
     `<optgroup label="${c.name}">${U.inCategory(c.id).map(s => `<option value="${s.id}"${s.id === chosen ? " selected" : ""}>${U.esc(s.name)}</option>`).join("")}</optgroup>`).join("")}</select>`;
   const a = U.find(first) ? first : DB.systems[0].id;
   const b = DB.systems.find(s => s.id !== a && s.category === U.find(a).category) || DB.systems.find(s => s.id !== a);
-  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${select("a", a)}${select("b", b.id)}</div><div class="scroll" id="out"></div>`;
+  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${select("a", a)}${select("b", b.id)}</div><p id="count">Farklı olan değerler renkli gösterilir.</p><div class="scroll" id="out"></div>`;
   const run = () => {
     const [x, y] = ["a", "b"].map(k => U.find(app.querySelector("#" + k).value));
     const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.year, "Amaç": s.role, "Menzil": s.range }[k] ?? s.specs[k]);
     const keys = [...new Set(["Kategori", "Ülke", "Üretici", "Hizmete giriş", "Amaç", "Menzil", ...Object.keys(x.specs), ...Object.keys(y.specs)])];
     app.querySelector("#out").innerHTML = `<table><tr><th></th><td><b>${U.esc(x.name)}</b></td><td><b>${U.esc(y.name)}</b></td></tr>${
-      keys.map(k => `<tr><th>${U.esc(k)}</th><td>${U.val(get(x, k))}</td><td>${U.val(get(y, k))}</td></tr>`).join("")}</table>`;
+      keys.map(k => `<tr${U.val(get(x, k)) !== U.val(get(y, k)) ? ' class="diff"' : ""}><th>${U.esc(k)}</th><td>${U.val(get(x, k))}</td><td>${U.val(get(y, k))}</td></tr>`).join("")}</table>`;
   };
   app.querySelectorAll("select").forEach(el => el.onchange = run);
   run();

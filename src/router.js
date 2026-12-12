@@ -5,7 +5,7 @@ function render() {
   let value = param;
   try { value = param && decodeURIComponent(param); } catch (e) {}
   Views[routes[page] || "home"](app, value);
-  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "/#/" + page));
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "/#/" + page));
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", render);
