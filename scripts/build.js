@@ -3,7 +3,33 @@ const fs = require("fs"), vm = require("vm");
 const BASE = "https://midb.aberattascii.workers.dev";
 const ctx = vm.createContext({});
 // data/ içindeki kategori dosyaları sırayla tek katalogda birleştirilir.
-const catalog = "const CATALOG = [];\n" + fs.readdirSync("data").filter(f => f.endsWith(".js")).sort().map(f => fs.readFileSync("data/" + f, "utf8")).join("\n");
+let catalog = "const CATALOG = [];\n" + fs.readdirSync("data").filter(f => f.endsWith(".js")).sort().map(f => fs.readFileSync("data/" + f, "utf8")).join("\n");
+// data/list/: toplu listeler (ad|ülke|yıl|üretici|wiki), data/*.js içindeki ayrıntılı kayıtlara eklenir.
+const loader = `
+const ULKE = {US:"ABD",GB:"Birleşik Krallık",SU:"SSCB",RU:"Rusya",CN:"Çin",DE:"Almanya",FR:"Fransa",IT:"İtalya",SE:"İsveç",CH:"İsviçre",AT:"Avusturya",BE:"Belçika",ES:"İspanya",PL:"Polonya",CZ:"Çekya",CS:"Çekoslovakya",SK:"Slovakya",HU:"Macaristan",FI:"Finlandiya",NL:"Hollanda",DK:"Danimarka",IL:"İsrail",IR:"İran",TR:"Türkiye",JP:"Japonya",KR:"Güney Kore",KP:"Kuzey Kore",IN:"Hindistan",PK:"Pakistan",CA:"Kanada",AU:"Avustralya",NZ:"Yeni Zelanda",BR:"Brezilya",AR:"Arjantin",MX:"Meksika",CO:"Kolombiya",CU:"Küba",ZA:"Güney Afrika",EG:"Mısır",AE:"BAE",SG:"Singapur",ID:"Endonezya",MM:"Myanmar",UA:"Ukrayna",BG:"Bulgaristan",RO:"Romanya",RS:"Sırbistan",YU:"Yugoslavya",HR:"Hırvatistan",GR:"Yunanistan",PT:"Portekiz",NO:"Norveç",KZ:"Kazakistan",AZ:"Azerbaycan"};
+const slug = t => t.toLowerCase().replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+for (const [cat, text] of LISTS) {
+  const c = CATALOG.find(x => x.id === cat);
+  const ids = new Set(CATALOG.flatMap(x => x.systems.map(s => s.id)));
+  const names = new Set(c.systems.flatMap(s => [slug(s.name), slug(s.wiki || s.name)]));
+  let source = "", yearLabel = "Yıl (listeye göre)", role = "";
+  for (const line of text.split("\\n")) {
+    if (line.startsWith("#kaynak ")) { source = line.slice(8).trim(); continue; }
+    if (line.startsWith("#yil ")) { yearLabel = line.slice(5).trim(); continue; }
+    if (line.startsWith("#tur ")) { role = line.slice(5).trim(); continue; }
+    const [name, codes, year, maker, wiki] = line.split("|");
+    if (!name || !codes || names.has(slug(name))) continue;
+    names.add(slug(name));
+    let id = slug(name);
+    while (ids.has(id)) id += "-2";
+    ids.add(id);
+    const country = codes.split(" / ").map(k => { if (!ULKE[k]) throw new Error("Ülke kodu: " + line); return ULKE[k]; }).join(" / ");
+    c.systems.push({ id, name, country, year: year ? +year : null, yearLabel, maker: maker || "", role, wiki: wiki === "-" ? "" : wiki || name, sources: [source] });
+  }
+}
+`;
+const lists = fs.readdirSync("data/list").sort().map(f => [f.replace(".txt", ""), fs.readFileSync("data/list/" + f, "utf8")]);
+catalog += "\nconst LISTS = " + JSON.stringify(lists) + ";" + loader;
 vm.runInContext(catalog + fs.readFileSync("src/core.js", "utf8") + ";this.DB=DB;this.U=U", ctx);
 const { DB, U } = ctx;
 
@@ -53,24 +79,24 @@ fs.writeFileSync("dist/index.html", page("Military Intelligence Database", "Aske
   `<meta name="google-site-verification" content="VuA554ItKFFL8KtqPFdqNiZYxZpXhXEXVnUlB8yioK8" />`));
 
 for (const s of DB.systems) {
-  const rows = [["Üretici", U.val(s.maker)], ["Ülke", U.val(s.country)], ["Hizmete giriş", U.val(s.year)], ["Kullanım amacı", U.val(s.role)], ["Kamuya açık menzil", U.val(s.range)],
+  const rows = [["Üretici", U.val(s.maker)], ["Ülke", U.val(s.country)], [s.yearLabel || "Hizmete giriş", U.val(s.year)], ["Kullanım amacı", U.val(s.role)], ["Kamuya açık menzil", U.val(s.range)],
     ...Object.entries(s.specs).map(([k, v]) => [U.esc(k), U.val(v)]),
     ["Kullanıcı ülkeler", U.val(s.users.join(", ")) + (s.usersNote ? ` (${U.esc(s.usersNote)})` : s.users.length ? " (liste eksik olabilir)" : "")]];
   const peers = U.inCategory(s.category), at = peers.findIndex(x => x.id === s.id);
   const link = (x, label) => `<a href="/sistem-${x.id}"><small>${label}</small>${U.esc(x.name)}</a>`;
-  const facts = [["Ülke", s.country], ["Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
+  const facts = [["Ülke", s.country], [s.yearLabel || "Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
   const main = `<main><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
 <figure></figure>
 <div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div>
 <div class="facts">${facts.map(([k, v]) => `<div><b>${U.esc(v)}</b><span>${k}</span></div>`).join("")}</div>
-<p>${U.esc(s.about || "")}</p>
+<p>${U.esc(s.about || `${s.name}: ${s.country} kayıtlı ${(s.role || "sistem").toLocaleLowerCase("tr")}. Bu kayıtta yalnızca kaynak listedeki temel bilgiler var.`)}</p>
 <p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button></p>
 <h2>Özellikler</h2><table>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
 <h2>Kaynakça</h2>${s.sources.map(u => `<p class="src"><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
 <div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>
-<h2>Benzer sistemler</h2>${U.cards(peers.filter(x => x.id !== s.id))}</main>`;
+<h2>Benzer sistemler</h2>${U.cards([...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 6))}</main>`;
   const img = s.wiki ? `<script>loadImage(${JSON.stringify({ name: s.name, wiki: s.wiki }).replace(/</g, "\\u003c")}, document.querySelector("figure"));</script>` : "";
-  fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || s.name, main,
+  fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
     js("systems.js", "core.js", "features.js", "images.js") + img));
 }
 

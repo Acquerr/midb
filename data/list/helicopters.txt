@@ -1,0 +1,64 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_United_States_military_helicopters
+#yil Yıl (listeye göre)
+#tur Askeri helikopter
+Platt-LePage XR-1|US|1941|Platt-LePage
+Sikorsky R-4|US|1942|Sikorsky
+Sikorsky H-5|US|1943|Sikorsky
+Sikorsky R-6|US|1943|Sikorsky
+Kellett R-8|US|1944|Kellett
+H-13 Sioux|US|1945|Bell|Bell H-13 Sioux
+Bell H-12|US|1946|Bell
+Kellett XR-10|US|1947|Kellett
+Sikorsky S-52|US|1947|Sikorsky
+HH-43 Huskie|US|1953|Kaman|Kaman HH-43 Huskie
+Piasecki HUP|US|1948|Piasecki|Piasecki HUP Retriever
+OH-23 Raven|US|1948|Hiller|Hiller OH-23 Raven
+McCulloch MC-4|US|1948|McCulloch
+Sikorsky H-19|US|1949|Sikorsky|Sikorsky H-19 Chickasaw
+H-21|US|1952|Piasecki|Piasecki H-21
+XH-26 Jet Jeep|US|1952|American Helicopter|American Helicopter XH-26 Jet Jeep
+CH-37 Mojave|US|1953|Sikorsky|Sikorsky CH-37 Mojave
+Cessna CH-1|US|1953|Cessna|Cessna CH-1
+HZ-1 Aerocycle|US|1954|de Lackner|De Lackner HZ-1 Aerocycle
+Sikorsky H-34|US|1954|Sikorsky
+UH-1 Iroquois|US|1956|Bell|Bell UH-1 Iroquois
+TH-55 Osage|US|1956|Hughes|Hughes TH-55 Osage
+Sikorsky S-62|US|1958|Sikorsky
+SH-3 Sea King|US|1959|Sikorsky|Sikorsky SH-3 Sea King
+Sikorsky S-61R|US|1959|Sikorsky
+SH-2 Seasprite|US|1959|Kaman|Kaman SH-2 Seasprite
+CH-54 Tarhe|US|1962|Sikorsky|Sikorsky CH-54 Tarhe
+CH-46 Sea Knight|US|1962|Boeing Vertol|Boeing Vertol CH-46 Sea Knight
+OH-6 Cayuse|US|1963|Hughes|Hughes OH-6 Cayuse
+MH-6 Little Bird|US|1963|MD Helicopters|MD Helicopters MH-6 Little Bird
+CH-53 Sea Stallion|US|1964|Sikorsky|Sikorsky CH-53 Sea Stallion
+AH-1 Cobra|US|1965|Bell|Bell AH-1 Cobra
+Bell 206|US|1966|Bell
+OH-58 Kiowa|US|1966|Bell|Bell OH-58 Kiowa
+UH-1N Twin Huey|US|1969|Bell|Bell UH-1N Twin Huey
+AH-56 Cheyenne|US|1967|Lockheed|Lockheed AH-56 Cheyenne
+MH-53|US|1967|Sikorsky|Sikorsky MH-53
+CH-53E Super Stallion|US|1974|Sikorsky|Sikorsky CH-53E Super Stallion
+#kaynak https://wikiless.copper.dedyn.io/wiki/List_of_rotorcraft?lang=en
+Mil Mi-26|SU||Mil
+Mil Mi-28|SU||Mil
+Mil Mi-8|SU||Mil
+Mil Mi-17|SU||Mil
+Mil Mi-14|SU||Mil
+Mil Mi-6|SU||Mil
+Mil Mi-4|SU||Mil
+Kamov Ka-27|SU||Kamov
+Kamov Ka-25|SU||Kamov
+Kamov Ka-31|SU||Kamov
+Aérospatiale Puma|FR||Aérospatiale|Aérospatiale SA 330 Puma
+Aérospatiale Gazelle|FR||Aérospatiale
+Super Frelon|FR||Aérospatiale|Aérospatiale SA 321 Super Frelon
+Alouette III|FR||Aérospatiale|Aérospatiale Alouette III
+Eurocopter Tiger|DE / FR||Eurocopter
+Agusta A129 Mangusta|IT||Agusta
+AW101|GB / IT||AgustaWestland|AgustaWestland AW101
+AW159 Wildcat|GB||AgustaWestland|AgustaWestland AW159 Wildcat
+Westland Lynx|GB||Westland
+Westland Sea King|GB||Westland
+Westland Wessex|GB||Westland
+Westland Apache|GB||Westland|AgustaWestland Apache

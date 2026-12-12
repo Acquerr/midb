@@ -1,0 +1,102 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_modern_armoured_fighting_vehicles
+#tur Zırhlı araç
+M113|US|||M113 armored personnel carrier
+Bushmaster IMV|AU|||Bushmaster Protected Mobility Vehicle
+Shorland S600|GB|||-
+Saurer 4K 4FA|AT
+ASCOD Ulan|AT|||ASCOD
+Pandur I|AT|||Pandur
+Pandur II|AT|||Pandur II
+Agrale Marruá|BR|||Agrale Marruá
+Avibras Guará|BR|||-
+BMP-23|BG
+MT-LB|SU
+AVGP|CA
+LAV-25|CA
+Bison APC|CA|||Bison (armoured personnel carrier)
+Coyote|CA|||Coyote Reconnaissance Vehicle
+ASLAV|CA
+LAV III|CA
+LOV-1|HR
+Mowag Eagle|CH|||Mowag Eagle
+Mowag Piranha V|CH|||Mowag Piranha
+Iveco VM 90|IT|||Iveco VM 90
+Patria 6×6|FI
+Patria Pasi|FI|||Sisu Pasi
+Protolab Misu|FI
+Sisu GTP|FI
+Lynx KF41|DE|||Lynx (Rheinmetall armoured fighting vehicle)
+ELVO Leonidas-2|GR|||Leonidas-2
+Gidrán|HU|||-
+Abhay IFV|IN|||Abhay IFV
+Pindad APR-1V|ID|||-
+Pindad APS-1|ID|||-
+Pindad Anoa|ID|||Pindad Anoa
+Pindad Komodo|ID|||Pindad Komodo
+Pindad Badak|ID|||Pindad Badak
+Pindad Maung|ID|||Pindad Maung
+Boragh|IR
+Rakhsh|IR|||Rakhsh (armoured personnel carrier)
+Makran IFV|IR|||-
+Sayyad AFV|IR|||-
+Toofan|IR|||-
+Nagmachon|IL
+Nakpadon|IL
+Achzarit|IL|||IDF Achzarit
+Namer|IL|||Namer
+Wolf|IL|||Wolf Armoured Vehicle
+Golan|IL|||Golan Armored Vehicle
+Eitan|IL|||Eitan AFV
+Dardo|IT|||Dardo IFV
+Freccia|IT|||Freccia (armoured vehicle)
+Fiat CM6614|IT|||Fiat 6614
+Puma 4x4|IT|||Puma (Italian armoured fighting vehicle)
+Iveco LMV|IT
+YPR-765|NL
+Borsuk|PL|||Borsuk (infantry fighting vehicle)
+BWP-2000|PL
+WPB Anders|PL
+OT-62 TOPAS|PL|||OT-62 TOPAS
+KTO Rosomak|PL|||KTO Rosomak
+OT-64 SKOT|PL|||OT-64 SKOT
+AMZ Dzik|PL|||AMZ Dzik
+Tur|PL|||-
+Bravia Chaimite|PT|||Bravia Chaimite
+Bionix|SG|||Bionix AFV
+Bronco ATTC|SG|||Bronco All Terrain Tracked Carrier
+Bv206|SE|||Bandvagn 206
+Hunter AFV|SG|||Hunter (armoured fighting vehicle)
+Biber|DE|||Biber (bridge-layer)
+K30 Biho|KR|||K30 Biho
+K263|KR|||K200 KIFV
+Ikv 91|SE
+Ikv 72|SE|||-
+Ikv 103|SE
+Pvrbv 551|SE|||-
+Ferret|GB|||Ferret armoured car
+FV721 Fox|GB|||Fox armoured reconnaissance vehicle
+Jackal|GB|||Jackal (vehicle)
+Sabre|GB|||Sabre (tank)
+Saladin|GB|||Alvis Saladin
+FV101 Scorpion|GB|||FV101 Scorpion
+FV107 Scimitar|GB|||FV107 Scimitar
+FV102 Striker|GB|||FV102 Striker
+FV438 Swingfire|GB|||FV430 series
+Humber Hornet|GB|||Hornet Malkara
+Alvis Stormer|GB|||Alvis Stormer
+FV434|GB|||FV430 series
+FV106 Samson|GB|||FV106 Samson
+Ocelot|GB|||Ocelot (vehicle)
+M901 ITV|US|||M901 ITV
+M8 AGS|US|||M8 Armored Gun System
+AIFV|US|||AIFV
+M2 Bradley Linebacker|US|||M6 Linebacker
+Cadillac Gage Commando|US|||Cadillac Gage Commando
+M3 Bradley|US|||M3 Bradley
+M163 VADS|US|||M163 VADS
+M1150 ABV|US|||M1150 assault breacher vehicle
+Caterpillar D9|US|||IDF Caterpillar D9
+Cadillac Gage LAV 300|US|||LAV-300
+Humvee|US|||Humvee
+M132 Flamethrower|US|||M132 armored flamethrower
+M58 Wolf|US|||M58 Wolf

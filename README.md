@@ -5,6 +5,7 @@
 | `data/` | Sistemler, her kategori ayrı dosyada |
 | `src/` | Site kodu |
 | `styles/` | Tasarım |
+| `data/list/` | Toplu listeler: `ad\|ülke\|yıl\|üretici\|wiki` (kaynak `#kaynak` satırında) |
 | `assets/` | Simge ve uygulama bilgisi |
 | `scripts/` | Sayfaları üreten `build.js` |
 

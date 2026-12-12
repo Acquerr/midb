@@ -1,0 +1,43 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_pistols
+#tur Tabanca
+Glock 18|AT|1986|Glock|Glock
+Glock 19|AT|1988|Glock|Glock
+SIG P228|DE|1990|SIG Sauer
+SIG P229|DE|1991|SIG Sauer
+SIG P320|US|2014|SIG Sauer
+SIG P220|CH|1975|SIG Sauer
+SIG P225|DE|1978|SIG Sauer
+SIG P210|CH|1949|SIG
+HK USP|DE|1993|Heckler & Koch|Heckler & Koch USP
+HK P2000|DE|2001|Heckler & Koch|Heckler & Koch P2000
+HK P7|DE|1979|Heckler & Koch|Heckler & Koch P7
+HK Mk 23|DE|1991|Heckler & Koch|Heckler & Koch Mark 23
+HK VP70|DE|1970|Heckler & Koch|Heckler & Koch VP70
+HK45|DE|2006|Heckler & Koch|Heckler & Koch HK45
+Browning Hi-Power|BE|1935|FN Herstal
+Colt M1911|US|1911|Colt|M1911 pistol
+Walther P38|DE|1939|Walther
+Walther P1|DE|1957|Walther|Walther P38
+Walther PPK|DE|1931|Walther
+Walther P99|DE|1997|Walther
+Beretta 92|IT|1976|Beretta
+Beretta 93R|IT|1979|Beretta
+Beretta M1951|IT|1949|Beretta
+Luger P08|DE|1900|DWM|Luger pistol
+FN Five-seven|BE|1998|FN Herstal
+FN Forty-Nine|BE|2000|FN Herstal
+Ruger P serisi|US|1987|Ruger|Ruger P series
+Steyr GB|AT|1970|Steyr
+Steyr M|AT|1999|Steyr
+S&W Model 39|US|1954|Smith & Wesson|Smith & Wesson Model 39
+S&W M&P|US|2005|Smith & Wesson|Smith & Wesson M&P
+Springfield XD|HR|2002|HS Produkt|HS2000
+Taurus PT92|BR|1983|Taurus
+Stechkin APS|SU|1951|Tula|Stechkin automatic pistol
+PAMAS G1|FR|1975|MAS|-
+MAC Mle 1950|FR|1950|MAC|MAC Mle 1950
+Lahti L-35|FI|1935|VKT
+Vis wz. 35|PL|1935|Fabryka Broni Radom|FB Vis
+Jericho 941|IL|1990|IWI|IWI Jericho 941
+Zastava CZ99|YU|1990|Zastava
+Type 77|CN|1981|Norinco|Type 77 pistol

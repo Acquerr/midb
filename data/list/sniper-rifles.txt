@@ -1,0 +1,62 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_sniper_rifles
+#tur Keskin nişancı tüfeği
+7.62 Tkiv 85|FI|1984|Valmet
+AS50|GB|2007|Accuracy International|Accuracy International AS50
+AW50|GB|2000|Accuracy International|Accuracy International AW50
+AWM|GB|1996|Accuracy International|Accuracy International AWM
+AX50|GB|2010|Accuracy International|Accuracy International AX50
+Alejandro|CU|2002|UIM|-
+AMR-2|CN|2000|China South Industries|-
+Anzio 20 mm|US|2006|Anzio Iron Works|-
+Arash|IR|2013||-
+ArmaLite AR-10T|US|1956|ArmaLite|ArmaLite AR-10
+ArmaLite AR-50|US|1997|ArmaLite
+Azb DMR MK1|PK|2014|Pakistan Ordnance Factories|-
+Barrett M90|US|1990|Barrett
+Barrett M95|US|1995|Barrett
+Barrett M99|US|1999|Barrett
+Barrett Model 98B|US|1997|Barrett
+Barrett MRAD|US|2009|Barrett
+Barrett XM109|US|2004|Barrett
+Barrett XM500|US|2006|Barrett
+Beretta Sniper|IT|1985|Beretta|-
+Blaser R93 Tactical|DE|1993|Blaser|Blaser R93
+Bor|PL|2005|OBR SM Tarnów|Bor rifle
+B&T APR|CH|2003|Brügger & Thomet|Brügger & Thomet APR
+Bushmaster BA50|US||Bushmaster|-
+C14 Timberwolf|CA|2001|PGW Defence|PGW Timberwolf
+Cadex CDX-40|CA||Cadex Defence|-
+Chukavin SVCh|RU|2023|Kalaşnikof|-
+Colt Canada C20 DMR|CA|2020|Colt Canada|-
+CS/LR3|CN||Norinco|-
+CS/LR4|CN|2008|Norinco|-
+CS/LR19|CN|2014|Norinco|-
+CS/LR35|CN|2020|Norinco|-
+CSR 50|AE|2013|Caracal|-
+CZ 700|CZ|2001|Česká zbrojovka
+Denel NTW-20|ZA|1995|Denel
+Desert Tech HTI|US|2012|Desert Tech
+Desert Tech SRS|US|2008|Desert Tech
+Dragunov SVDK|RU|2006|Izhmash|SVDK
+Dragunov SVU|RU|1994|KBP|OTs-03 SVU
+SA58 SPR|US|2005|DSA Arms|-
+DSR-1|DE|2000|DSR-Precision|DSR-Precision DSR-1
+DSR-50|DE|2003|DSR-Precision|DSR-Precision DSR-50
+Elmech EM 992|HR|1991|Elmech|-
+EXACTO|US|2008|Lockheed Martin, Teledyne|EXACTO
+FN Ballista|BE|2013|FN Herstal
+FN FNAR|US|2008|FN Manufacturing|FNAR
+FN SCAR TPR|BE|2009|FN Herstal|-
+FN Model 30-11|BE|1976|FN Herstal|-
+FN SPR|US|2004|FN USA|FN Special Police Rifle
+FN TSR|BE|2009|FN Herstal|-
+FR F1|FR|1966|MAS|FR F1
+FR F2|FR|1984|Nexter|FR F2
+Galil Sniper|IL|1983|IMI|-
+Gepárd|HU|1991|Sero|Gepard anti-materiel rifle
+Gewehr 98|DE|1895|Mauser
+GOL Sniper Magnum|DE|1986|Gol-Matic|-
+Grot 762N|PL|2015|Fabryka Broni Radom|-
+H-S Precision HTR|US|2000|H-S Precision|-
+Haenel RS9|DE|2016|C.G. Haenel
+Hagelberg FH 50|DK||Hagelberg Arms|-

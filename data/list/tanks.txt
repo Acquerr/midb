@@ -1,0 +1,57 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_main_battle_tanks_by_generation
+#yil Hizmete giriş
+#tur Muharebe tankı
+M47 Patton|US|1951
+M48 Patton|US|1952
+Centurion|GB|1945||Centurion (tank)
+T-44|SU|1944
+T-54|SU|1948||T-54/T-55
+Type 59|CN|1959||Type 59 tank
+Type 61|JP|1961||Type 61 tank
+M60|US|1959||M60 tank
+Chieftain|GB|1966||Chieftain (tank)
+Vickers Mk.1 Vijayanta|GB|1965||Vijayanta
+T-62|SU|1961
+AMX-30|FR|1966
+Leopard 1|DE|1965
+Panzer 61|CH|1965
+Stridsvagn 103|SE|1967
+Vickers Mk.3|GB|1977||Vickers MBT
+T-64|SU|1966
+T-72|SU|1973
+AMX-30B2|FR|1979||AMX-30
+Leopard 1A4|DE|1974||Leopard 1
+OF-40|IT|1977
+Panzer 68|CH|1971
+Type 74|JP|1975||Type 74 tank
+Merkava 1|IL|1979||Merkava
+Merkava 2|IL|1983||Merkava
+TAM|AR / DE|1983||Tanque Argentino Mediano
+T-64B|SU|1976||T-64
+T-80|SU|1976
+Type 85|CN|1988||Type 85 tank
+Leopard 1A5|DE|1986||Leopard 1
+Merkava 3|IL|1989||Merkava
+Challenger 1|GB|1984
+T-80U|SU|1985||T-80
+Type 90|JP|1990||Type 90 tank
+C1 Ariete|IT|1995||Ariete
+Type 98|CN|1999||Type 99 tank
+K1 (Type 88)|KR|1987||K1 88-Tank
+Leclerc|FR|1992||Leclerc tank
+M1A2 Abrams|US|1992||M1 Abrams
+Leopard 2A5/A6|DE|1995||Leopard 2
+T-84|UA|1999
+PT-91 Twardy|PL|1993
+Type 99|CN|2001||Type 99 tank
+Al-Khalid|PK|2001||Al-Khalid tank
+Arjun Mk.1|IN|2004||Arjun (tank)
+Merkava 4|IL|2004||Merkava
+T-14 Armata|RU|2021
+Type 10|JP|2012||Type 10 tank
+Type 99A|CN|2011||Type 99 tank
+M1A2 SEP v3|US|2017||M1 Abrams
+Leopard 2A7|DE|2014||Leopard 2
+T-72B3|RU|2013||T-72
+T-80BVM|RU|2018||T-80
+T-90M|RU|2020||T-90

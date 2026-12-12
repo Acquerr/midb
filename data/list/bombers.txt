@@ -1,0 +1,68 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_bomber_aircraft
+#yil İlk uçuş
+#tur Bombardıman uçağı
+B-17 Flying Fortress|US|1935|Boeing|Boeing B-17 Flying Fortress
+B-29 Superfortress|US|1942|Boeing|Boeing B-29 Superfortress
+B-47 Stratojet|US|1947|Boeing|Boeing B-47 Stratojet
+B-50 Superfortress|US|1947|Boeing|Boeing B-50 Superfortress
+B-24 Liberator|US|1939|Consolidated|Consolidated B-24 Liberator
+B-32 Dominator|US|1942|Consolidated|Consolidated B-32 Dominator
+B-36|US|1946|Convair|Convair B-36 Peacemaker
+B-58 Hustler|US|1956|Convair|Convair B-58 Hustler
+A-3 Skywarrior|US|1956|Douglas|Douglas A-3 Skywarrior
+SBD Dauntless|US|1940|Douglas|Douglas SBD Dauntless
+TBD Devastator|US|1935|Douglas|Douglas TBD Devastator
+B-18 Bolo|US|1935|Douglas|Douglas B-18 Bolo
+B-66 Destroyer|US|1954|Douglas|Douglas B-66 Destroyer
+BTD Destroyer|US|1943|Douglas|Douglas BTD Destroyer
+TBF Avenger|US|1941|Grumman|Grumman TBF Avenger
+SB2C Helldiver|US|1940|Curtiss|Curtiss SB2C Helldiver
+SBC Helldiver|US|1935|Curtiss|Curtiss SBC Helldiver
+B-26 Marauder|US|1940|Martin|Martin B-26 Marauder
+Martin Baltimore|US|1941|Martin
+Martin Maryland|US|1939|Martin
+B-25 Mitchell|US|1940|North American|North American B-25 Mitchell
+B-45 Tornado|US|1947|North American|North American B-45 Tornado
+XB-70 Valkyrie|US|1964|North American|North American XB-70 Valkyrie
+B-21 Raider|US|2023|Northrop Grumman|Northrop Grumman B-21 Raider
+F-117 Nighthawk|US|1981|Lockheed|Lockheed F-117 Nighthawk
+F-111|US|1967|General Dynamics|General Dynamics F-111 Aardvark
+SB2A Buccaneer|US|1941|Brewster|Brewster SB2A Buccaneer
+Vultee Vengeance|US|1941|Vultee|Vultee A-31 Vengeance
+Avro Lancaster|GB|1941|Avro
+Avro Lincoln|GB|1944|Avro
+Avro Manchester|GB|1939|Avro
+Avro Vulcan|GB|1952|Avro
+Handley Page Halifax|GB|1939|Handley Page
+Handley Page Hampden|GB|1936|Handley Page
+Handley Page Victor|GB|1952|Handley Page
+Short Stirling|GB|1939|Short
+Vickers Wellington|GB|1936|Vickers
+Vickers Valiant|GB|1951|Vickers
+Bristol Blenheim|GB|1935|Bristol
+Bristol Buckingham|GB|1943|Bristol
+Armstrong Whitworth Whitley|GB|1936|Armstrong Whitworth
+Fairey Battle|GB|1936|Fairey
+Fairey Barracuda|GB|1940|Fairey
+Blackburn Botha|GB|1938|Blackburn
+English Electric Canberra|GB|1949|English Electric
+Heinkel He 111|DE|1935|Heinkel
+Heinkel He 177|DE|1939|Heinkel
+Dornier Do 217|DE|1938|Dornier
+Junkers Ju 88|DE|1936|Junkers
+Junkers Ju 87|DE|1935|Junkers
+Junkers Ju 188|DE|1940|Junkers
+Arado Ar 234|DE|1943|Arado
+Mitsubishi G4M|JP|1939|Mitsubishi
+Mitsubishi Ki-21|JP|1936|Mitsubishi
+Mitsubishi Ki-67|JP|1941|Mitsubishi
+Mitsubishi Ki-51|JP|1939|Mitsubishi
+Nakajima Ki-49|JP|1939|Nakajima
+Aichi D3A|JP|1938|Aichi
+Yokosuka P1Y|JP|1943|Yokosuka
+Tupolev Tu-4|SU|1947|Tupolev
+Tupolev Tu-16|SU|1952|Tupolev
+Tupolev Tu-22M|SU|1969|Tupolev
+Ilyushin DB-3|SU|1935|Ilyushin
+Petlyakov Pe-2|SU|1939|Petlyakov
+Ilyushin Il-4|SU|1936|Ilyushin

@@ -1,0 +1,94 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_wheeled_self-propelled_howitzers
+#tur Kundağı motorlu obüs
+PCL-09|CN|2010|Norinco
+PCL-161|CN|2020|Norinco|-
+PCL-181|CN|2019|Norinco|PCL-181
+PLL-09|CN|2009|Norinco|PLL-09
+SH-1|CN|2009|Norinco|SH-1
+SH-15|CN|2021|Norinco|-
+Jupiter V|CU|2006|UIM|-
+DANA|CS|1981|Konštrukta|152mm SpGH DANA
+Zuzana|SK|1998|Konštrukta-Defence|155mm SpGH Zuzana
+Zuzana 2|SK|2019|Konštrukta-Defence|155mm SpGH Zuzana 2
+DITA|CZ||Excalibur Army|-
+M46-1M|EG|2023|Military Factory 200|-
+Patria 155K98|FI||Patria|-
+CAESAR Mk II|FR|2026|KNDS|CAESAR self-propelled howitzer
+AGM|DE||KMW|Artillery Gun Module
+RCH-155|DE|2025|KNDS|RCH 155
+ATMOS 2000|IL|2005|Elbit|ATMOS 2000
+ATROM|IL / RO||Soltam, Aerostar|ATROM
+AHS Kryl|IL / PL||Elbit, HSW|AHS Kryl
+Semser|IL / KZ|2008|Soltam|-
+Type 19|JP|2018|Japan Steel Works|Type 19 wheeled self-propelled howitzer
+Nora B-52|RS|2006|Yugoimport|Nora B-52
+G6 Rhino|ZA|1988|Denel|G6 howitzer
+T5-52|ZA||Denel|-
+K105HT|KR|2017|Hanwha|-
+Archer FH77BW|SE|2016|BAE Systems|Archer Artillery System
+Arpan|TR|2023|ASFAT|-
+Yavuz T-155|TR||MKE|-
+2S22 Bohdana|UA|2022|KHTZ|2S22 Bohdana
+T30 HMC|US|1942|White|T30 howitzer motor carriage
+T19 HMC|US|1942|Diamond T|T19 howitzer motor carriage
+SU-12|SU|1934|Kirov Plant|SU-12
+#kaynak https://en.wikipedia.org/wiki/Self-propelled_artillery
+Birch gun|GB
+Bishop|GB|||Bishop (artillery)
+Sexton|GB|||Sexton (artillery)
+Wespe|DE
+Hummel|DE|||Hummel (vehicle)
+Sturmgeschütz III|DE|1936
+Brummbär|DE
+ISU-152|SU
+SU-100|SU
+Katyuşa|SU|||Katyusha rocket launcher
+M7 Priest|US|||M7 Priest
+#kaynak https://kaweah.freedombox.rocks/kiwix/wikipedia_en_all_maxi_2023-10/List_of_howitzers
+#tur Obüs
+25-pounder|GB|||Ordnance QF 25-pounder
+QF 95 mm|GB|||Ordnance QF 95 mm howitzer
+Škoda 10 cm vz. 30|CS|||10 cm houfnice vz. 30
+105 GIAT LG1|FR|||GIAT LG1
+KH178|KR|||KH178
+Obice da 105/14|IT|||-
+Type 91 105 mm|JP|||Type 91 10 cm howitzer
+10.5 cm leFH 18|DE|||10.5 cm leFH 18
+G7|ZA|||G7 howitzer
+OTO Melara Mod 56|IT|||OTO Melara Mod 56
+L118 light gun|GB|||L118 light gun
+M101|US|||M101 howitzer
+M3 105 mm|US|||M3 howitzer
+M102|US|||M102 howitzer
+Bofors 10.5 cm M1924|SE|||-
+M-56|YU|||M56 howitzer
+QF 4.5 inch|GB|||QF 4.5-inch howitzer
+M-30 122 mm|SU|||122 mm howitzer M1938 (M-30)
+D-74|SU|||D-74 122 mm field gun
+Type 54|CN|||Type 54 howitzer
+Type 60|CN|||-
+15 cm sIG 33|DE|||15 cm sIG 33
+15 cm sFH 18|DE|||15 cm sFH 18
+Type 96 15 cm|JP|||Type 96 15 cm howitzer
+BL 6-inch 26 cwt|GB|||BL 6-inch 26 cwt howitzer
+152 mm ML-20|SU|||152 mm howitzer-gun M1937 (ML-20)
+152 mm M-10|SU|||152 mm howitzer M1938 (M-10)
+152 mm D-1|SU|||152 mm howitzer M1943 (D-1)
+2A65 Msta-B|SU|||2A65 Msta-B
+D-20|SU|||152 mm towed gun-howitzer M1955 (D-20)
+152 H 88|FI|||-
+M114 155 mm|US|||M114 155 mm howitzer
+M59 Long Tom|US|||155 mm gun M1
+FH70|DE / IT / GB|||FH70
+FH77|SE|||Haubits FH77
+FH-88|SG|||FH-88
+FH-2000|SG|||FH-2000
+SLWH Pegasus|SG|||SLWH Pegasus
+G5|ZA|||G5 howitzer
+GC-45|CA|||GC-45 howitzer
+M198|US|||M198 howitzer
+ATAGS|IN|||Advanced Towed Artillery Gun System
+Dhanush|IN|||Dhanush (howitzer)
+155 GH 52 APU|FI|||155 GH 52 APU
+Soltam M-68|IL|||Soltam M-68
+Soltam M-71|IL|||Soltam M-71

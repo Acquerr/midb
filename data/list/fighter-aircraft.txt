@@ -1,0 +1,89 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_fighter_aircraft
+#yil İlk uçuş
+#tur Savaş uçağı
+Gloster E.1/44|GB|1948|Gloster
+Saab 21R|SE|1947|Saab
+Saab 29 Tunnan|SE|1948|Saab
+Saab 32 Lansen|SE|1952|Saab
+Saab 35 Draken|SE|1955|Saab
+Saab 37 Viggen|SE|1967|Saab
+Hawker Sea Hawk|GB|1947|Hawker
+Hawker Hunter|GB|1951|Hawker
+de Havilland Venom|GB|1949|de Havilland
+de Havilland Sea Venom|GB|1951|de Havilland
+Sea Vixen|GB|1951|de Havilland|de Havilland Sea Vixen
+Supermarine Attacker|GB|1946|Supermarine
+Supermarine Swift|GB|1948|Supermarine
+Supermarine Scimitar|GB|1956|Supermarine
+Folland Gnat|GB|1955|Folland
+Folland Midge|GB|1954|Folland
+English Electric Lightning|GB|1954|English Electric
+Gloster Javelin|GB|1951|Gloster
+Blackburn Firecrest|GB|1947|Blackburn
+Dassault Ouragan|FR|1949|Dassault
+Dassault Mystère|FR|1951|Dassault
+Dassault Mystère IV|FR|1952|Dassault
+Dassault Super Mystère|FR|1955|Dassault
+Mirage III|FR|1956|Dassault|Dassault Mirage III
+Mirage 5|FR|1967|Dassault|Dassault Mirage 5
+Mirage 2000|FR|1978|Dassault|Dassault Mirage 2000
+Mirage F1|FR|1966|Dassault|Dassault Mirage F1
+Mirage 4000|FR|1979|Dassault|Dassault Mirage 4000
+Étendard IV|FR|1958|Dassault|Dassault Étendard IV
+Super Étendard|FR|1974|Dassault|Dassault-Breguet Super Étendard
+Dassault Balzac V|FR|1962|Dassault
+SNCASO Trident|FR|1953|SNCASO
+Sud Aviation Vautour|FR|1952|SNCASO
+Fiat G.91|IT|1956|Fiat
+Aerfer Sagittario 2|IT|1956|Aerfer
+Aerfer Ariete|IT|1958|Aerfer
+CF-100 Canuck|CA|1950|Avro Canada|Avro Canada CF-100 Canuck
+F-102 Delta Dagger|US|1953|Convair|Convair F-102 Delta Dagger
+F-106 Delta Dart|US|1956|Convair|Convair F-106 Delta Dart
+Convair XF-92|US|1948|Convair
+F2Y Sea Dart|US|1953|Convair|Convair F2Y Sea Dart
+XFY Pogo|US|1954|Convair|Convair XFY Pogo
+F3D Skyknight|US|1948|Douglas|Douglas F3D Skyknight
+F4D Skyray|US|1951|Douglas|Douglas F4D Skyray
+F5D Skylancer|US|1956|Douglas|Douglas F5D Skylancer
+F-16XL|US|1982|General Dynamics|General Dynamics F-16XL
+F-111B|US|1965|General Dynamics, Grumman|General Dynamics–Grumman F-111B
+F9F Panther|US|1947|Grumman|Grumman F9F Panther
+F9F Cougar|US|1951|Grumman|Grumman F-9 Cougar
+XF10F Jaguar|US|1952|Grumman|Grumman XF10F Jaguar
+F11F Tiger|US|1954|Grumman|Grumman F-11 Tiger
+F-14 Tomcat|US|1970|Grumman|Grumman F-14 Tomcat
+F-94 Starfire|US|1949|Lockheed|Lockheed F-94 Starfire
+F-104 Starfighter|US|1954|Lockheed|Lockheed F-104 Starfighter
+YF-12|US|1963|Lockheed|Lockheed YF-12
+F-22 Raptor|US|1997|Lockheed Martin|Lockheed Martin F-22 Raptor
+XF-90|US|1949|Lockheed|Lockheed XF-90
+F2H Banshee|US|1947|McDonnell|McDonnell F2H Banshee
+F3H Demon|US|1951|McDonnell|McDonnell F3H Demon
+F-15 Eagle|US|1972|McDonnell Douglas|McDonnell Douglas F-15 Eagle
+F-15E Strike Eagle|US|1986|McDonnell Douglas|McDonnell Douglas F-15E Strike Eagle
+F/A-18 Hornet|US|1978|McDonnell Douglas|McDonnell Douglas F/A-18 Hornet
+F-4 Phantom II|US|1958|McDonnell Douglas|McDonnell Douglas F-4 Phantom II
+FH Phantom|US|1945|McDonnell|McDonnell FH Phantom
+XF-85 Goblin|US|1948|McDonnell|McDonnell XF-85 Goblin
+XF-88 Voodoo|US|1948|McDonnell|McDonnell XF-88 Voodoo
+F-89 Scorpion|US|1948|Northrop|Northrop F-89 Scorpion
+F-5|US|1959|Northrop|Northrop F-5
+YF-17|US|1974|Northrop|Northrop YF-17
+F-20 Tigershark|US|1982|Northrop|Northrop F-20 Tigershark
+YF-23|US|1990|Northrop|Northrop YF-23
+F-86 Sabre|US|1947|North American|North American F-86 Sabre
+FJ-1 Fury|US|1946|North American|North American FJ-1 Fury
+F-100 Super Sabre|US|1953|North American|North American F-100 Super Sabre
+F-107|US|1956|North American|North American F-107
+F-84 Thunderjet|US|1946|Republic|Republic F-84 Thunderjet
+F-105 Thunderchief|US|1955|Republic|Republic F-105 Thunderchief
+XF-91 Thunderceptor|US|1949|Republic|Republic XF-91 Thunderceptor
+F7U Cutlass|US|1948|Vought|Vought F7U Cutlass
+F-8 Crusader|US|1955|Vought|Vought F-8 Crusader
+F/A-18E/F Super Hornet|US|1995|Boeing|Boeing F/A-18E/F Super Hornet
+MiG-9|SU|1946|Mikoyan-Gurevich|Mikoyan-Gurevich MiG-9
+MiG-15|SU|1947|Mikoyan-Gurevich|Mikoyan-Gurevich MiG-15
+MiG-17|SU|1950|Mikoyan-Gurevich|Mikoyan-Gurevich MiG-17
+MiG-19|SU|1953|Mikoyan-Gurevich|Mikoyan-Gurevich MiG-19
+MiG-21|SU|1955|Mikoyan-Gurevich|Mikoyan-Gurevich MiG-21

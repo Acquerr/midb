@@ -1,0 +1,67 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_machine_guns
+#tur Makineli tüfek
+6P62|RU|2010||-
+7,62 ITKK 31 VKT|FI|1931|Valtion Kivääritehdas|-
+AA-52|FR|1950|MAS|AA-52 machine gun
+AAI In-Line|US|1969|AAI|-
+AEK-999|RU|2008|Kovrov|AEK-999
+Afanasev A-12.7|SU|1953||-
+AGX-16|MX|2023|DGIM|-
+ALFA M44|ES|1944|Fabrica de Armas de Oviedo|-
+Ares Shrike 5.56|US|2002|Ares Defense|Ares Shrike
+AUG HBAR|AT|1992|Steyr Arms|-
+Beretta AS70/90|IT|1990|Beretta|-
+Berezin UB|SU|1937||Berezin UB
+Besa|GB|1936|BSA|Besa machine gun
+Breda 30|IT|1930|Breda|Breda 30
+Breda M37|IT|1936|Breda|Breda M37
+Breda-SAFAT|IT|1935|Breda|Breda-SAFAT machine gun
+Bren|GB|1935|Royal Small Arms Factory|Bren light machine gun
+Brunswick SAW|US|1974|Brunswick|-
+Caracal CLMG|AE|2025|Caracal|-
+CETME Ameli|ES|1975|Santa Bárbara|CETME Ameli
+Charlton Automatic Rifle|NZ|1941|Charlton|Charlton automatic rifle
+Ckm wz. 30|PL|1930|Państwowa Fabryka Karabinów|Ckm wz. 30
+Colt Automatic Rifle|US|1982|Colt|Colt Automatic Rifle
+Colt IAR6940|US|2008|Colt|-
+ČZ 2000|CS|1990|Česká zbrojovka|CZ 2000
+Daewoo K3|KR|1991|Daewoo|Daewoo K3
+Denel DMG-5|ZA|2016|Denel|-
+Dror|IL|1946|IMI|Dror light machine gun
+DS-39|SU|1930|Tula|DS-39
+DShK|SU|1938||DShK
+EMER-K1|MM|1998|Myanmar Fritz Werner|-
+EPK Pyrkal|GR|1939|Pyrkal|-
+F-011 Levent|UA|2019|FLARM|-
+Fiat–Revelli M1935|IT|1934|SMB|Fiat–Revelli Modello 1935
+FN BRG-15|BE||FN Herstal|FN BRG-15
+FN EVOLYS|BE|2021|FN Herstal|FN Evolys
+FN Minimi|BE|1974|FN Herstal|FN Minimi
+FN SCAR HAMR|BE|2008|FN Herstal|-
+Garanin GPMG|SU|1957||-
+GAU-19|US|1983|General Dynamics|GAU-19
+GShG-7.62|SU|1970|KBP|GShG-7.62 machine gun
+HK421|DE|2023|Heckler & Koch|-
+HK21|DE|1961|Heckler & Koch|Heckler & Koch HK21
+HK MG36|DE|1996|Heckler & Koch|-
+HK MG4|DE||Heckler & Koch|Heckler & Koch MG4
+HK MG5|DE|2010|Heckler & Koch|Heckler & Koch MG5
+HMG PK-16|PK|2016|POF|-
+HP 7.62|AZ|2011|MSN|-
+HR-13|JP|1989|Howa|-
+IWI Negev|IL|1985|IWI|IWI Negev
+INSAS LMG|IN|1998|Ordnance Factories Board|-
+Kbkm wz. 2003|PL|2003||-
+Kk 62|FI||Valmet|KK 62
+KMG556|TR||Kalekalıp|-
+KAC LAMG|US|1986|Knight's Armament|-
+Kord|RU||Degtyarev|Kord machine gun
+KPV|SU|1944||KPV heavy machine gun
+Ksp 58|SE|1958|Carl Gustaf|-
+Kulspruta m/39|SE|1939|Carl Gustaf|-
+L86 LSW|GB||Royal Small Arms Factory|-
+L94A1 chain gun|GB|1980|Heckler & Koch|-
+LAD|SU|1942||-
+LSAT LMG|US|2003|AAI|LSAT light machine gun
+M27 IAR|DE|2008|Heckler & Koch|M27 Infantry Automatic Rifle
+M45 Quadmount|US|1944|W. L. Maxson|M45 Quadmount

@@ -22,20 +22,23 @@ Views.home = app => {
   app.querySelector("#q").oninput = e => {
     const q = e.target.value.trim();
     app.querySelector("#rest").hidden = !!q;
-    app.querySelector("#live").innerHTML = q ? `<h2>Sonuçlar</h2>${U.cards(DB.systems.filter(s => U.match(s, q)))}` : "";
+    const live = app.querySelector("#live");
+    live.innerHTML = q ? "<h2>Sonuçlar</h2><div></div>" : "";
+    if (q) U.paged(live.lastChild, DB.systems.filter(s => U.match(s, q)), 20);
   };
 };
 
 // Tüm sistemler tek sayfada: ana grup > kategori > sistem
 Views.categories = (app, id) => {
-  const section = c => `<h3 data-g="${U.groupKey(c.group)}" lang="en">${c.name} (${c.systems.length})</h3>${U.cards(U.inCategory(c.id))}`;
+  const section = c => `<h3 lang="en">${c.name} (${c.systems.length})</h3>${U.cards(U.inCategory(c.id).slice(0, 4))}<div class="actions"><a class="btn" href="#/kategoriler/${c.id}">Tümünü gör</a></div>`;
   const current = DB.categories.find(c => c.id === id);
   const chip = (href, label, on) => `<a href="${href}" lang="en" aria-pressed="${on}">${label}</a>`;
   app.innerHTML = `<h1>Kategoriler</h1><div class="chips">${chip("#/kategoriler", "Tümü", !current)}${
     DB.categories.map(c => chip("#/kategoriler/" + c.id, c.name, c === current)).join("")}</div>` +
-    (current ? section(current) : U.groups().map(g => `<h2>${g}</h2>${DB.categories.filter(c => c.group === g).map(section).join("")}`).join(""));
+    (current ? `<h3 lang="en">${current.name} (${current.systems.length})</h3><div id="all"></div>` : U.groups().map(g => `<h2>${g}</h2>${DB.categories.filter(c => c.group === g).map(section).join("")}`).join(""));
   const on = app.querySelector('.chips [aria-pressed="true"]');
   on.parentNode.scrollLeft = on.offsetLeft - 16;
+  if (current) U.paged(app.querySelector("#all"), U.inCategory(current.id));
 };
 
 Views.search = (app, query = "") => {
@@ -61,7 +64,7 @@ Views.search = (app, query = "") => {
     if (by === "new") list.sort((a, b) => (b.year || 0) - (a.year || 0));
     if (by === "old") list.sort((a, b) => (a.year || 9999) - (b.year || 9999));
     $("count").textContent = list.length + " sonuç";
-    $("results").innerHTML = U.cards(list);
+    U.paged($("results"), list);
   };
   $("text").value = query;
   app.querySelectorAll("input,select").forEach(el => el.oninput = run);
@@ -77,7 +80,7 @@ Views.compare = (app, first) => {
   app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${select("a", a)}${select("b", b.id)}</div><p id="count">Farklı olan değerler kalın gösterilir.</p><div class="scroll" id="out"></div>`;
   const run = () => {
     const [x, y] = ["a", "b"].map(k => U.find(app.querySelector("#" + k).value));
-    const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.year, "Amaç": s.role, "Menzil": s.range }[k] ?? s.specs[k]);
+    const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.yearLabel && s.yearLabel !== "Hizmete giriş" && s.year ? `${s.year} (${s.yearLabel.toLocaleLowerCase("tr")})` : s.year, "Amaç": s.role, "Menzil": s.range }[k] ?? s.specs[k]);
     const keys = [...new Set(["Kategori", "Ülke", "Üretici", "Hizmete giriş", "Amaç", "Menzil", ...Object.keys(x.specs), ...Object.keys(y.specs)])];
     app.querySelector("#out").innerHTML = `<table><tr><th></th><td><b>${U.esc(x.name)}</b></td><td><b>${U.esc(y.name)}</b></td></tr>${
       keys.map(k => `<tr${U.val(get(x, k)) !== U.val(get(y, k)) ? ' class="diff"' : ""}><th>${U.esc(k)}</th><td>${U.val(get(x, k))}</td><td>${U.val(get(y, k))}</td></tr>`).join("")}</table>`;
@@ -89,8 +92,10 @@ Views.compare = (app, first) => {
 Views.countries = (app, name) => {
   if (!name) { app.innerHTML = `<h1>Ülkeler</h1><div class="box">${U.bars()}</div>`; return; }
   app.innerHTML = `<a href="#/ulkeler">← Ülkeler</a><h1>${U.esc(name)}</h1>
-    <h2>Ürettiği sistemler</h2>${U.cards(DB.systems.filter(s => s.country === name))}
-    <h2>Kullandığı sistemler (kayıtlı olanlar)</h2>${U.cards(DB.systems.filter(s => s.users.includes(name)))}`;
+    <h2>Ürettiği sistemler</h2><div id="made"></div>
+    <h2>Kullandığı sistemler (kayıtlı olanlar)</h2><div id="used"></div>`;
+  U.paged(app.querySelector("#made"), DB.systems.filter(s => s.country === name), 20);
+  U.paged(app.querySelector("#used"), DB.systems.filter(s => s.users.includes(name)), 20);
 };
 
 Views.favorites = app => {
@@ -102,7 +107,10 @@ Views.timeline = app => {
   const dated = DB.systems.filter(s => s.year).sort((a, b) => a.year - b.year);
   const decade = s => Math.floor(s.year / 10) * 10;
   app.innerHTML = `<h1>Zaman Çizelgesi</h1>` + [...new Set(dated.map(decade))].map(d =>
-    `<h2>${d} – ${d + 9}</h2>${U.cards(dated.filter(s => decade(s) === d))}`).join("");
+    `<details data-d="${d}"><summary><h3>${d} – ${d + 9} (${dated.filter(s => decade(s) === d).length})</h3></summary><div></div></details>`).join("");
+  app.querySelectorAll("details").forEach(el => el.ontoggle = () => {
+    if (el.open && !el.lastChild.innerHTML) U.paged(el.lastChild, dated.filter(s => decade(s) === +el.dataset.d));
+  });
 };
 
 Views.about = app => {

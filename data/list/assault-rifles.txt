@@ -1,0 +1,71 @@
+#kaynak https://en.wikipedia.org/wiki/List_of_assault_rifles
+#yil Üretime giriş
+#tur Saldırı tüfeği
+AKM|SU|1959|Izhmash, Tula
+AK-74|SU|1974|Kalaşnikof
+AKS-74U|SU|1979|Tula
+AK-63|HU|1977|FÉG
+AMD-65|HU|1965|FÉG
+AN-94|RU|1994|Izhmash
+AEK-971|SU|1990|Degtyarev
+A-91|RU|1991|KBP
+9A-91|RU|1994|KBP
+AS Val|SU|1987|TsNIITochMash
+OTs-14 Groza|RU|1992|TsKIB SOO
+Sa vz. 58|CS|1959|Česká zbrojovka|Vz. 58
+Type 56|CN|1956|Norinco|Type 56 assault rifle
+Type 88|KP|1988||Type 88 assault rifle
+Type 81|CN|1983||Type 81 assault rifle
+AR-15|US|1959|ArmaLite, Colt|ArmaLite AR-15
+M16|US|1963|Colt|M16 rifle
+CAR-15|US|1966|Colt
+Colt Canada C7|CA|1982|Diemaco
+Colt CM901|US|2012|Colt
+FN FNC||1979|FN Herstal|FN FNC
+FN F2000|BE|2001|FN Herstal
+HK33|DE|1968|Heckler & Koch|Heckler & Koch HK33
+HK G11|DE|1987|Heckler & Koch|Heckler & Koch G11
+XM8|DE|2003|Heckler & Koch|XM8 rifle
+FAMAS|FR|1975|GIAT
+IMI Galil|IL|1972|IMI
+Tavor TAR-21|IL|2001|IWI|IWI Tavor
+Tavor X95|IL|2009|IWI|IWI X95
+Beretta AR70/90|IT|1972|Beretta
+Beretta ARX160|IT|2008|Beretta
+QBZ-95|CN|1995||QBZ-95
+QBZ-03|CN|2003|Norinco
+SIG SG 550|CH|1986|Swiss Arms
+SIG MCX|US|2015|SIG Sauer
+SIG516|US|2010|SIG Sauer|SIG Sauer SIG516
+Galil Córdova|CO|2015|Indumil|-
+INSAS|IN|1994|Ordnance Factories Board|INSAS rifle
+Sako ARG|FI|2022|Sako|-
+Valmet M76|FI|1970|Valmet
+RK 62|FI|1965|Valmet, Sako
+SAR 21|SG|1999|ST Kinetics
+Daewoo K1|KR|1980|Daewoo
+Daewoo K2|KR|1982|Daewoo
+Pindad SS2|ID|2005|Pindad
+Zastava M70|YU|1970|Zastava
+Zastava M21|RS|2004|Zastava
+SA80 (L85)|GB|1985|BAE Systems|SA80
+Stoner 63|US|1963|Cadillac Gage
+Robinson XCR|US|2004|Robinson Armament|Robinson Armament XCR
+Remington R4|US|2010|Remington
+Desert Tech MDR|US|2014|Desert Tech
+LWRC M6|US|2006|LWRC
+Barrett REC7|US|2007|Barrett
+AAC Honey Badger|US|2011|AAC
+Remington ACR|US|2010|Remington, Bushmaster|Adaptive Combat Rifle
+FB Beryl|PL|1997|Fabryka Broni Radom|FB Beryl
+FB MSBS Grot|PL|2018|Fabryka Broni Radom|MSBS radon rifle
+Howa Type 20|JP|2020|Howa|Howa Type 20
+Vepr|UA|2003||Vepr assault rifle
+M2 Carbine|US|1944|General Motors|M1 carbine
+StG 44|DE|1943|C.G. Haenel
+Automatkarbin 5|SE|1986|FFV|Ak 5
+CZ 805 BREN|CZ|2009|Česká zbrojovka
+AR-M1|BG|1998|Arsenal
+Malyuk|UA|2015||Malyuk (rifle)
+Misr|EG|1959|Maadi|-
+Trichy|IN|2017|Ordnance Factory Tiruchirappalli|-

@@ -1,0 +1,63 @@
+#kaynak https://www.wikiwand.com/en/articles/List_of_UAVs
+#yil Yıl (listeye göre)
+#tur İnsansız hava aracı
+RQ-2 Pioneer|US|1986|AAI|AAI RQ-2 Pioneer
+RQ-7 Shadow|US|1999|AAI|AAI RQ-7 Shadow
+RQ-11 Raven|US|2005|AeroVironment|AeroVironment RQ-11 Raven
+RQ-14 Dragon Eye|US|2002|AeroVironment|AeroVironment RQ-14 Dragon Eye
+RQ-20 Puma|US|2007|AeroVironment|AeroVironment RQ-20 Puma
+Switchblade|US||AeroVironment|AeroVironment Switchblade
+MQ-1C Gray Eagle|US|2009|General Atomics|General Atomics MQ-1C Gray Eagle
+MQ-1 Predator|US|1995|General Atomics|General Atomics MQ-1 Predator
+MQ-8 Fire Scout|US|2000|Northrop Grumman|Northrop Grumman MQ-8 Fire Scout
+X-47B|US|2013|Northrop Grumman|Northrop Grumman X-47B
+RQ-170 Sentinel|US|2009|Lockheed Martin|Lockheed Martin RQ-170 Sentinel
+RQ-3 DarkStar|US|1996|Lockheed Martin|Lockheed Martin RQ-3 DarkStar
+XQ-58 Valkyrie|US||Kratos|Kratos XQ-58 Valkyrie
+RQ-16 T-Hawk|US|2006|Honeywell|Honeywell RQ-16 T-Hawk
+GNAT-750|US|1989|General Atomics|General Atomics GNAT
+BQM-147 Dragon|US|1986|BAI|-
+BQM-145 Peregrine|US|1992|Teledyne Ryan|Teledyne Ryan BQM-145 Peregrine
+Lightning Bug|US|1962|Ryan|Ryan Model 147
+Avenger|US|2009|General Atomics|General Atomics Avenger
+Desert Hawk|US|2001|Lockheed Martin|Lockheed Martin Desert Hawk
+YFQ-42|US||General Atomics|General Atomics YFQ-42
+YFQ-44|US||Anduril|Anduril YFQ-44
+IAI Harpy|IL||IAI
+IAI Harop|IL||IAI
+IAI Eitan|IL||IAI
+Hermes 900|IL||Elbit|Elbit Hermes 900
+Hermes 450|IL||Elbit|Elbit Hermes 450
+IAI Panther|IL||IAI
+Ababil|IR||HESA|HESA Ababil
+Shahed 129|IR
+Shahed 136|IR|||HESA Shahed 136
+Shahed 191|IR|||Shahed Saegheh
+Kızılelma|TR||Baykar|Baykar Bayraktar Kızılelma
+Karayel|TR||Vestel|Vestel Karayel
+Forpost|RU|||-
+S-70 Okhotnik|RU|2017|Sukhoi|Sukhoi S-70 Okhotnik
+Grom|RU||Kronstadt|Kronshtadt Grom
+Orion|RU||Kronstadt|Kronshtadt Orion
+MiG Skat|RU||Mikoyan|MiG Skat
+Taranis|GB||BAE Systems|BAE Systems Taranis
+BAE Fury|GB|2008|BAE Systems|-
+BAE Phoenix|GB|1986|BAE Systems|BAE Systems Phoenix
+Watchkeeper WK450|GB|2005|Thales|Thales Watchkeeper WK450
+Zephyr|GB||QinetiQ|Airbus Zephyr
+PHASA-35|GB||BAE Systems|BAE Systems PHASA-35
+nEUROn|FR|2011|Dassault|Dassault nEUROn
+Harfang|FR|2006|EADS|EADS Harfang
+Sperwer|FR||SAGEM|Sagem Sperwer
+Aarok|FR|2023|Turgis & Gaillard|-
+Sky-X|IT|2005|Alenia|Alenia Aermacchi Sky-X
+Sky-Y|IT|2007|Alenia|Alenia Aermacchi Sky-Y
+P.1HH HammerHead|IT||Piaggio|Piaggio P.1HH HammerHead
+EADS Barracuda|DE||EADS
+Rheinmetall KZO|DE||Rheinmetall
+Airbus Sagitta|DE||Airbus|-
+MQ-28 Ghost Bat|AU||Boeing|Boeing MQ-28 Ghost Bat
+CL-227 Sentinel|CA|1977|Canadair|Canadair CL-227 Sentinel
+CL-327 Guardian|CA|1996|Canadair|-
+CU-162 Vindicator|CA|2011|Meggitt|-
+DRDO Nishant|IN||DRDO

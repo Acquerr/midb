@@ -16,6 +16,16 @@ const U = {
   photo: s => `<span class="ph" data-g="${U.key(s.category)}"${s.wiki ? ` data-wiki="${U.esc(s.wiki)}"` : ""}></span>`,
   card: s => `<a class="card" href="/sistem-${s.id}">${U.photo(s)}<span><b>${U.esc(s.name)}</b><small>${U.esc(s.country)}${s.year ? ", " + s.year : ""}</small></span></a>`,
   cards: list => list.length ? `<div class="list">${list.map(U.card).join("")}</div>` : `<p class="box">Sonuç yok. Aramayı kısaltmayı veya filtreleri temizlemeyi dene.</p>`,
+  // Uzun listeleri parça parça gösterir.
+  paged: (el, list, size = 40) => {
+    let n = size;
+    const draw = () => {
+      el.innerHTML = U.cards(list.slice(0, n)) + (n < list.length ? `<div class="actions"><button type="button">Daha fazla göster (${list.length - n})</button></div>` : "");
+      const more = el.querySelector(".actions button");
+      if (more) more.onclick = () => { n += size; draw(); };
+    };
+    draw();
+  },
   norm: t => String(t).toLocaleLowerCase("tr").replace(/ı/g, "i"),
   match: (s, q) => U.norm(`${s.name} ${s.country} ${s.maker || ""} ${U.cat(s.category)} ${s.role || ""}`).includes(U.norm(q.trim())),
   bars: () => {

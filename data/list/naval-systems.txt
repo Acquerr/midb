@@ -1,0 +1,125 @@
+#kaynak https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_naval_ship_classes_in_service
+#yil Yıl (listeye göre)
+#tur Savaş gemisi sınıfı
+Admiral Kuznetsov sınıfı|SU|1995||Russian aircraft carrier Admiral Kuznetsov
+Cavour|IT|2008||Italian aircraft carrier Cavour
+Chakri Naruebet|ES|1997||HTMS Chakri Naruebet
+Charles de Gaulle|FR|2001||French aircraft carrier Charles de Gaulle
+Giuseppe Garibaldi|IT|1985||Italian aircraft carrier Giuseppe Garibaldi
+Vikramaditya|IN|2013||INS Vikramaditya
+Nimitz sınıfı|US|1975||Nimitz-class aircraft carrier
+Kirov sınıfı|SU|1980||Kirov-class battlecruiser
+Slava sınıfı|SU|1982||Slava-class cruiser
+Ticonderoga sınıfı|US|1983||Ticonderoga-class cruiser
+Type 051|CN|1971||Type 051 destroyer
+Type 052|CN|1993||Type 052 destroyer
+Type 051B|CN|1999||Type 051B destroyer
+Type 052B|CN|2004||Type 052B destroyer
+Type 051C|CN|2006||Type 051C destroyer
+Type 052C|CN|2004||Type 052C destroyer
+Type 052D|CN|2014||Type 052D destroyer
+Type 055|CN|2020||Type 055 destroyer
+Akizuki sınıfı|JP|||Akizuki-class destroyer (2010)
+Almirante Brown sınıfı|DE|||Almirante Brown-class destroyer
+Asagiri sınıfı|JP|1988||Asagiri-class destroyer
+Atago sınıfı|JP|2007||Atago-class destroyer
+Chungmugong Yi Sun-sin sınıfı|KR|2003||Chungmugong Yi Sun-sin-class destroyer
+Delhi sınıfı|IN|1997||Delhi-class destroyer
+Durand de la Penne sınıfı|IT|1993||Durand de la Penne-class destroyer
+Gwanggaeto the Great sınıfı|KR|1998||Gwanggaeto the Great-class destroyer
+Hatakaze sınıfı|JP|1986||Hatakaze-class destroyer
+Hatsuyuki sınıfı|JP|1982||Hatsuyuki-class destroyer
+Hobart sınıfı|AU|2017||Hobart-class destroyer
+Horizon sınıfı|FR|2007||Horizon-class frigate
+Kashin sınıfı|SU|1960||Kashin-class destroyer
+Kee Lung (Kidd) sınıfı|US|1981||Kidd-class destroyer
+Kolkata sınıfı|IN|2014||Kolkata-class destroyer
+Kongō sınıfı|JP|1993||Kongō-class destroyer
+Murasame sınıfı|JP|1996||Murasame-class destroyer (1994)
+Sejong the Great sınıfı|KR|2007||Sejong the Great-class destroyer
+Sovremenny sınıfı|SU|1980||Sovremenny-class destroyer
+Takanami sınıfı|JP|2003||Takanami-class destroyer
+Type 42|GB|1975||Type 42 destroyer
+Type 45|GB|2009||Type 45 destroyer
+Udaloy sınıfı|SU|1980||Udaloy-class destroyer
+Zumwalt sınıfı|US|2016||Zumwalt-class destroyer
+Type 053H (Jianghu)|CN|1976||Type 053H frigate
+Type 053H3 (Jiangwei II)|CN|1999||Type 053H3 frigate
+Type 054|CN|2005||Type 054 frigate
+Type 054A|CN|2008||Type 054A frigate
+Abukuma sınıfı|JP|1989||Abukuma-class destroyer escort
+Álvaro de Bazán sınıfı|ES|2002||Álvaro de Bazán-class frigate
+Anzac sınıfı|AU|1996||Anzac-class frigate
+Artigliere sınıfı|IT|1994||Artigliere-class frigate
+Bhumibol Adulyadej sınıfı|KR|2019||HTMS Bhumibol Adulyadej
+Brahmaputra sınıfı|IN|2000||Brahmaputra-class frigate
+Brandenburg sınıfı|DE|1994||Brandenburg-class frigate
+Bremen sınıfı|DE|1982||Bremen-class frigate
+Cassard sınıfı|FR|1988||Cassard-class frigate
+De Zeven Provinciën sınıfı|NL|2002||De Zeven Provinciën-class frigate
+Floréal sınıfı|FR|1991||Floréal-class frigate
+Formidable sınıfı|FR|2004||Formidable-class frigate
+Fridtjof Nansen sınıfı|ES|2006||Fridtjof Nansen-class frigate
+Georges Leygues sınıfı|FR|1979||Georges Leygues-class frigate
+Godavari sınıfı|IN|1991||Godavari-class frigate
+Halifax sınıfı|CA|1992||Halifax-class frigate
+Hamilton sınıfı|US|1971||Hamilton-class cutter
+Hydra sınıfı|DE|1992||Hydra-class frigate
+Incheon sınıfı|KR|2013||Incheon-class frigate
+Iver Huitfeldt sınıfı|DK|2012||Iver Huitfeldt-class frigate
+Jacob van Heemskerck sınıfı|NL|1986||Jacob van Heemskerck-class frigate
+Karel Doorman sınıfı|NL|1991||Karel Doorman-class frigate
+Kasturi sınıfı|DE|1984||Kasturi-class corvette
+Knox sınıfı|US|1969||Knox-class frigate
+Koni sınıfı|SU|1976||Koni-class frigate
+Krivak sınıfı|SU|1970||Krivak-class frigate
+La Fayette sınıfı|FR|1995||La Fayette-class frigate
+Leander sınıfı|GB|1963||Leander-class frigate
+Legend sınıfı|US|2008||Legend-class cutter
+Lekiu sınıfı|GB|1994||Lekiu-class frigate
+Lupo sınıfı|IT|1978||Lupo-class frigate
+Maestrale sınıfı|IT|1980||Maestrale-class frigate
+Neustrashimy sınıfı|RU|1998||Neustrashimy-class frigate
+Niterói sınıfı|GB|1976||Niterói-class frigate
+Oliver Hazard Perry sınıfı|US|1977||Oliver Hazard Perry-class frigate
+Sachsen sınıfı|DE|2004||Sachsen-class frigate
+Shivalik sınıfı|IN|2010||Shivalik-class frigate
+Thetis sınıfı|DK|1991||Thetis-class frigate
+Type 21|GB|1974||Type 21 frigate
+Type 22|GB|1979||Type 22 frigate
+Type 23|GB|1990||Type 23 frigate
+#kaynak https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/List_of_submarine_classes_in_service
+#tur Denizaltı sınıfı
+Agosta sınıfı|FR / ES|||Agosta-class submarine
+Challenger sınıfı|SE|||Challenger-class submarine
+Collins sınıfı|AU|||Collins-class submarine
+Dolphin sınıfı|DE|||Dolphin-class submarine
+Kilo sınıfı|SU|||Kilo-class submarine
+Kobben sınıfı|DE|||Kobben-class submarine
+Lada sınıfı|RU|||Lada-class submarine
+Ming sınıfı|CN|||Type 035 submarine
+Nagapasa sınıfı|KR / ID|||Nagapasa-class submarine
+Oyashio sınıfı|JP|||Oyashio-class submarine
+Romeo sınıfı|SU|||Romeo-class submarine
+Sauro sınıfı|IT|||Sauro-class submarine
+Song sınıfı|CN|||Type 039 submarine
+TR-1700 sınıfı|DE|||TR-1700-class submarine
+Type 209|DE|||Type 209 submarine
+Ula sınıfı|DE|||Ula-class submarine
+Victoria sınıfı|GB|||Victoria-class submarine
+Walrus sınıfı|NL|||Walrus-class submarine
+Zwaardvis sınıfı|NL|||Zwaardvis-class submarine
+Sang-O sınıfı|KP|||Sang-O-class submarine
+Fateh sınıfı|IR|||Fateh-class submarine
+Type 206|DE|||Type 206 submarine
+Blekinge sınıfı|SE|||Blekinge-class submarine
+Gotland sınıfı|SE|||Gotland-class submarine
+S-80 Plus sınıfı|ES|||S-80 Plus submarine
+Scorpène sınıfı|FR / ES|||Scorpène-class submarine
+Sōryū sınıfı|JP|||Sōryū-class submarine
+Type 214|DE|||Type 214 submarine
+Västergötland sınıfı|SE|||Västergötland-class submarine
+Yuan sınıfı|CN|||Type 039A submarine
+Yugo sınıfı|KP|||Yugo-class submarine
+Ghadir sınıfı|IR|||Ghadir-class submarine
+Nahang sınıfı|IR|||Nahang-class submarine
