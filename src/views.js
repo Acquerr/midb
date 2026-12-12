@@ -2,17 +2,18 @@
 const Views = {};
 
 Views.home = app => {
-  const domains = U.groups().map(g => `<section class="domain" data-g="${U.groupKey(g)}"><h3>${g}</h3><div class="tiles">${
-    DB.categories.filter(c => c.group === g).map(c => `<a href="#/kategoriler/${c.id}"><span lang="en">${c.name}</span><b>${c.systems.length}</b></a>`).join("")}</div></section>`).join("");
+  const domains = U.groups().map(g => `<h3>${g}</h3><div class="tiles">${DB.categories.filter(c => c.group === g).map(c =>
+    `<a class="tile" href="#/kategoriler/${c.id}">${U.photo(U.inCategory(c.id)[0])}<b lang="en">${c.name}</b><small>${c.systems.length} sistem</small></a>`).join("")}</div>`).join("");
+  const slide = s => `<a class="slide" href="/sistem-${s.id}">${U.photo(s)}<b>${U.esc(s.name)}</b><small>${U.esc(s.role || s.country)}</small></a>`;
   const recent = getRecent().map(U.find).filter(Boolean);
-  app.innerHTML = `<h1>Askeri sistemler ansiklopedisi</h1>
+  app.innerHTML = `<h1>Keşfet</h1>
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
     <div id="rest">
-      <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
+      <h2>Öne çıkanlar</h2><div class="rail">${DB.systems.filter(s => s.featured).map(slide).join("")}</div>
       <h2>Kategoriler</h2>${domains}
       ${recent.length ? `<h2>Son baktıkların</h2>${U.cards(recent)}` : ""}
-      <h2>Öne çıkanlar</h2>${U.cards(DB.systems.filter(s => s.featured))}
+      <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
     </div>`;
   app.querySelector("#random").onclick = () => {
     location.href = "/sistem-" + DB.systems[Math.floor(Math.random() * DB.systems.length)].id;
@@ -73,7 +74,7 @@ Views.compare = (app, first) => {
     `<optgroup label="${c.name}">${U.inCategory(c.id).map(s => `<option value="${s.id}"${s.id === chosen ? " selected" : ""}>${U.esc(s.name)}</option>`).join("")}</optgroup>`).join("")}</select>`;
   const a = U.find(first) ? first : DB.systems[0].id;
   const b = DB.systems.find(s => s.id !== a && s.category === U.find(a).category) || DB.systems.find(s => s.id !== a);
-  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${select("a", a)}${select("b", b.id)}</div><p id="count">Farklı olan değerler renkli gösterilir.</p><div class="scroll" id="out"></div>`;
+  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${select("a", a)}${select("b", b.id)}</div><p id="count">Farklı olan değerler kalın gösterilir.</p><div class="scroll" id="out"></div>`;
   const run = () => {
     const [x, y] = ["a", "b"].map(k => U.find(app.querySelector("#" + k).value));
     const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.year, "Amaç": s.role, "Menzil": s.range }[k] ?? s.specs[k]);
