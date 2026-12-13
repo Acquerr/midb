@@ -84,7 +84,7 @@ Views.compare = (app, first) => {
     const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.yearLabel && s.yearLabel !== "Hizmete giriş" && s.year ? `${s.year} (${s.yearLabel.toLocaleLowerCase("tr")})` : s.year, "Amaç": s.role, "Menzil": s.range }[k] ?? s.specs[k]);
     const keys = [...new Set(["Kategori", "Ülke", "Üretici", "Hizmete giriş", "Amaç", "Menzil", ...Object.keys(x.specs), ...Object.keys(y.specs)])];
     app.querySelector("#out").innerHTML = `<table><tr><th></th><td><b>${U.esc(x.name)}</b></td><td><b>${U.esc(y.name)}</b></td></tr>${
-      keys.map(k => `<tr${U.val(get(x, k)) !== U.val(get(y, k)) ? ' class="diff"' : ""}><th>${U.esc(k)}</th><td>${U.val(get(x, k))}</td><td>${U.val(get(y, k))}</td></tr>`).join("")}</table>`;
+      keys.filter(k => [x, y].every(s => ![null, undefined, ""].includes(get(s, k)))).map(k => `<tr${U.val(get(x, k)) !== U.val(get(y, k)) ? ' class="diff"' : ""}><th>${U.esc(k)}</th><td>${U.val(get(x, k))}</td><td>${U.val(get(y, k))}</td></tr>`).join("")}</table>`;
   };
   app.querySelectorAll("select").forEach(el => el.onchange = run);
   run();
