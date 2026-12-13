@@ -12,6 +12,9 @@ function clean(node) {
   c.querySelectorAll("br, li, p, div").forEach(x => x.append(" · "));
   return c.textContent.replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").replace(/\s*·(\s*·)*\s*/g, " · ").replace(/^[ ·]+|[ ·]+$/g, "");
 }
+// Belirsiz parçalar ("unknown", "see variants", "?" içeren) değerden çıkarılır; geriye bir şey kalmazsa satır gösterilmez.
+const VAGUE = /\b(unknown|unconfirmed|unspecified|classified|estimated|est\.|possibly|probably|reportedly|allegedly|tbd|tba|n\/a)(?![a-z])|\bsee\b|\?|:\s*[-–—]*$/i;
+const certain = v => v.replace(/\((see|refer to)\b[^)]*\)/gi, "").split(" · ").map(p => p.trim()).filter(p => p && !EMPTY.test(p) && !VAGUE.test(p)).join(" · ");
 // Ülke adlarını ve "present" sözcüğünü Türkçeleştirir.
 const turkish = v => v.split(/( · | \/ )/).map(part => COUNTRY_TR.get(part) || part).join("").replace(/\bpresent\b/g, "günümüz");
 // Bilgi kutusu satırları + (uçaklar için) "Specifications" bölümündeki maddeler.
@@ -19,7 +22,8 @@ function readSpecs(doc) {
   const rows = new Map();
   const add = (k, v) => {
     k = k.replace(/\s+/g, " ").replace(/:$/, "").trim();
-    if (!k || !v || k.length > 40 || EMPTY.test(v)) return;
+    v = certain(v || "");
+    if (!k || !v || k.length > 40) return;
     const label = LABELS[k.toLowerCase()] || k;
     v = turkish(v);
     if (!rows.has(label)) rows.set(label, v.length > 260 ? v.slice(0, 260) + "…" : v);

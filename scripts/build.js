@@ -117,11 +117,11 @@ fs.writeFileSync("dist/index.html", page("Military Intelligence Database", "Aske
 for (const s of DB.systems) {
   const rows = [["Üretici", U.val(s.maker)], ["Ülke", U.val(s.country)], [s.yearLabel || "Hizmete giriş", U.val(s.year)], ["Kullanım amacı", U.val(s.role)], ["Kamuya açık menzil", U.val(s.range)],
     ...Object.entries(s.specs).map(([k, v]) => [U.esc(k), U.val(v)]),
-    ["Kullanıcı ülkeler", U.val(s.users.join(", ")) + (s.usersNote ? ` (${U.esc(s.usersNote)})` : s.users.length ? " (liste eksik olabilir)" : "")]];
+    ["Kullanıcı ülkeler", s.users.length ? U.val(s.users.join(", ")) + (s.usersNote ? ` (${U.esc(s.usersNote)})` : " (liste eksik olabilir)") : ""]];
   const peers = U.inCategory(s.category), at = peers.findIndex(x => x.id === s.id);
   const link = (x, label) => `<a href="/sistem-${x.id}"><small>${label}</small>${U.esc(x.name)}</a>`;
   const facts = [["Ülke", s.country], [s.yearLabel || "Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
-  const known = rows.filter(r => !r[1].startsWith("Bilgi yok"));
+  const known = rows.filter(r => r[1]);
   const main = `<main><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
 <figure><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}"><figcaption>Görsel: ${U.esc([s.credit.by, s.credit.license].filter(Boolean).join(", ") || "Wikimedia Commons")}. <a href="${U.esc(s.credit.page)}" target="_blank" rel="noopener">Kaynak ve lisans</a></figcaption></figure>
 <div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div>

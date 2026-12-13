@@ -5,7 +5,7 @@ const DB = {
 };
 const U = {
   esc: s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
-  val: v => (v === null || v === undefined || v === "") ? "Bilgi yok" : U.esc(v),
+  val: v => (v === null || v === undefined || v === "") ? "" : U.esc(v),
   cat: id => (DB.categories.find(c => c.id === id) || { name: id }).name,
   groups: () => [...new Set(DB.categories.map(c => c.group))],
   find: id => DB.systems.find(s => s.id === id),
