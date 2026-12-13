@@ -26,7 +26,7 @@ for (const [cat, text] of LISTS) {
     while (ids.has(id)) id += "-2";
     ids.add(id);
     const country = codes.split(" / ").map(k => { if (!ULKE[k]) throw new Error("Ülke kodu: " + line); return ULKE[k]; }).join(" / ");
-    c.systems.push({ id, name, country, year: year ? +year : null, yearLabel, maker: maker || "", role, wiki: wiki === "-" ? "" : wiki || name, sources: [source] });
+    c.systems.push({ id, name, country, year: year ? +year : null, yearLabel, maker: maker || "", role, wiki: wiki === "-" ? "" : wiki || name, sources: [source === "wiki" ? "https://en.wikipedia.org/wiki/" + encodeURIComponent((wiki && wiki !== "-" ? wiki : name).replace(/ /g, "_")) : source] });
   }
 }
 `;

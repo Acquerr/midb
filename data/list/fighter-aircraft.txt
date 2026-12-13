@@ -164,3 +164,94 @@ Rogožarski IK-3|YU|1940||
 VL Myrsky|FI|1943||
 IAR 80|RO|1941||
 MÁVAG Héja|HU|1941||
+#kaynak wiki
+#tur Savaş uçağı
+MiG-29|RU|||Mikoyan MiG-29
+MiG-31|RU|||Mikoyan MiG-31
+MiG-35|RU|||Mikoyan MiG-35
+Su-30|RU|||Sukhoi Su-30
+Su-33|RU|||Sukhoi Su-33
+Su-34|RU|||Sukhoi Su-34
+Su-57|RU|||Sukhoi Su-57
+Su-75 Checkmate|RU|||Sukhoi Su-75 Checkmate
+MiG-23|SU|||Mikoyan-Gurevich MiG-23
+MiG-25|SU|||Mikoyan-Gurevich MiG-25
+MiG-27|SU|||Mikoyan MiG-27
+Su-7|SU|||Sukhoi Su-7
+Su-9|SU|||Sukhoi Su-9
+Su-11|SU|||Sukhoi Su-11
+Su-15|SU|||Sukhoi Su-15
+Su-17|SU|||Sukhoi Su-17
+Su-24|SU|||Sukhoi Su-24
+Su-25|SU|||Sukhoi Su-25
+Su-27|SU|||Sukhoi Su-27
+Yak-15|SU|||Yakovlev Yak-15
+Yak-25|SU|||Yakovlev Yak-25
+Yak-38|SU|||Yakovlev Yak-38
+Yak-141|SU|||Yakovlev Yak-141
+La-15|SU|||Lavochkin La-15
+Tu-128|SU|||Tupolev Tu-128
+Shenyang J-6|CN|||
+Chengdu J-7|CN|||
+Shenyang J-8|CN|||
+Chengdu J-10|CN|||
+Shenyang J-11|CN|||
+Shenyang J-15|CN|||
+Shenyang J-16|CN|||
+Chengdu J-20|CN|||
+Shenyang J-35|CN|||
+Xian JH-7|CN|||
+Nanchang Q-5|CN|||
+JF-17 Thunder|CN / PK|||CAC/PAC JF-17 Thunder
+A-4 Skyhawk|US|||Douglas A-4 Skyhawk
+A-6 Intruder|US|||Grumman A-6 Intruder
+A-7 Corsair II|US|||LTV A-7 Corsair II
+A-10 Thunderbolt II|US|||Fairchild Republic A-10 Thunderbolt II
+A-37 Dragonfly|US|||Cessna A-37 Dragonfly
+AV-8B Harrier II|US|||McDonnell Douglas AV-8B Harrier II
+F-15EX Eagle II|US|||Boeing F-15EX Eagle II
+F-80 Shooting Star|US|||Lockheed P-80 Shooting Star
+P-38 Lightning|US|||Lockheed P-38 Lightning
+P-61 Black Widow|US|||Northrop P-61 Black Widow
+A-1 Skyraider|US|||Douglas A-1 Skyraider
+A-26 Invader|US|||Douglas A-26 Invader
+AC-130|US|||Lockheed AC-130
+Gloster Meteor|GB|||
+de Havilland Vampire|GB|||
+de Havilland Mosquito|GB|||
+Bristol Beaufighter|GB|||
+Hawker Siddeley Harrier|GB|||
+BAE Sea Harrier|GB|||British Aerospace Sea Harrier
+Blackburn Buccaneer|GB|||
+Boulton Paul Defiant|GB|||
+Fairey Fulmar|GB|||
+Fairey Firefly|GB|||
+Gloster Gladiator|GB|||
+Messerschmitt Me 262|DE|||
+Messerschmitt Me 163|DE|||
+Messerschmitt Me 410|DE|||
+Messerschmitt Bf 110|DE|||
+Heinkel He 162|DE|||
+Heinkel He 219|DE|||
+Junkers Ju 388|DE|||
+Dornier Do 335|DE|||
+Panavia Tornado|GB / DE / IT|||
+SEPECAT Jaguar|GB / FR|||
+AMX|IT / BR|||AMX International AMX
+Alenia Aermacchi M-346|IT|||Alenia Aermacchi M-346 Master
+HAL Tejas|IN|||
+HAL HF-24 Marut|IN|||HAL HF-24 Marut
+KAI FA-50|KR|||KAI T-50 Golden Eagle
+KAI KF-21 Boramae|KR|||
+Mitsubishi F-1|JP|||
+Mitsubishi F-2|JP|||
+Kawasaki Ki-45|JP|||
+IAI Kfir|IL|||
+IAI Nesher|IL|||
+IAI Lavi|IL|||
+TAI Kaan|TR|||TAI TF Kaan
+TAI Hürjet|TR|||
+Avro Canada CF-105 Arrow|CA|||
+Atlas Cheetah|ZA|||
+Aero L-39 Albatros|CZ|||
+Aero L-159 Alca|CZ|||

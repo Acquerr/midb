@@ -65,3 +65,32 @@ Hagelberg FH 50|DK||Hagelberg Arms|-
 #tur Keskin nişancı tüfeği
 JNG-90|TR||MKEK|JNG-90
 Kale KN-12|TR||MKE|
+#kaynak wiki
+#tur Keskin nişancı tüfeği
+Heckler & Koch PSG1|DE|||
+Heckler & Koch MSG90|DE|||
+Mauser SR 93|DE|||
+Walther WA 2000|DE|||
+M21|US|||M21 Sniper Weapon System
+M39 EMR|US|||M39 Enhanced Marksman Rifle
+M40|US|||M40 rifle
+M110 SASS|US|||M110 Semi-Automatic Sniper System
+SR-25|US|||Knight's Armament Company SR-25
+Remington MSR|US|||
+Sako TRG|FI|||
+SV-98|RU|||
+ORSIS T-5000|RU|||
+VSS Vintorez|RU|||
+VKS|RU|||VKS sniper rifle
+QBU-88|CN|||
+QBU-10|CN|||QBU-10
+Steyr SSG 69|AT|||
+Steyr HS .50|AT|||
+SIG Sauer SSG 3000|CH|||
+Zastava M93 Black Arrow|RS|||
+Zastava M76|RS|||
+L96|GB|||Accuracy International Arctic Warfare
+L42A1|GB|||L42A1
+IWI Dan|IL|||
+Alex-338|PL|||Alex (sniper rifle)
+Snipex Alligator|UA|||

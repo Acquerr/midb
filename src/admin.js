@@ -8,11 +8,21 @@ let token = "", site = { systems: [], categories: [], stats: {} }, edits = { sys
 
 try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
 
+// GitHub hatasını ne yapılacağını söyleyen bir cümleye çevirir.
+function reason(status, detail) {
+  if (status === 401) return "anahtar geçersiz veya süresi dolmuş, çıkış yapıp yeni anahtarla gir";
+  if (status === 403 && !/rate limit/i.test(detail)) return "anahtarın yazma izni yok; GitHub'da anahtarı düzenle: Repository permissions → Contents → Read and write";
+  if (status === 404) return "anahtar midb deposunu görmüyor; Repository access altında midb seçili olmalı";
+  return "GitHub " + status + (detail ? ": " + detail : "");
+}
 async function github(url, options = {}) {
   const headers = { accept: "application/vnd.github+json" };
   if (token) headers.authorization = "Bearer " + token;
   const res = await fetch(url, { ...options, headers, cache: "no-store" });
-  if (!res.ok) throw Object.assign(new Error("GitHub " + res.status), { status: res.status });
+  if (!res.ok) {
+    const detail = (await res.json().catch(() => ({}))).message || "";
+    throw Object.assign(new Error(reason(res.status, detail)), { status: res.status });
+  }
   return res.json();
 }
 const encode = text => btoa(Array.from(new TextEncoder().encode(text), b => String.fromCharCode(b)).join(""));
@@ -34,22 +44,27 @@ function toast(text, keep) {
   clearTimeout(toastTimer);
   $("msg").textContent = text;
   $("msg").hidden = false;
-  if (!keep) toastTimer = setTimeout(() => $("msg").hidden = true, 5000);
+  if (!keep) toastTimer = setTimeout(() => $("msg").hidden = true, text.startsWith("Kaydedilemedi") ? 20000 : 5000);
 }
 // Kaydetmeden önce dosyanın son halini okur, yalnızca bu değişikliği uygular.
 async function save(change, message) {
   toast("Kaydediliyor…", true);
-  try {
+  const write = async () => {
     const { sha, data } = await readEdits();
     change(data);
     await github(FILE, { method: "PUT", body: JSON.stringify({ message, branch: "main", sha, content: encode(JSON.stringify(data, null, 1) + "\n") }) });
+    return data;
+  };
+  try {
+    // Dosya bu arada değiştiyse (409) güncel haliyle bir kez daha denenir.
+    const data = await write().catch(e => { if (e.status === 409) return write(); throw e; });
     edits = data;
     toast("Kaydedildi. Site birkaç dakika içinde güncellenir.");
     refresh();
     deployStatus();
     return true;
   } catch (e) {
-    toast("Kaydedilemedi (" + e.message + "). Tekrar dene.");
+    toast("Kaydedilemedi: " + e.message + ".");
     return false;
   }
 }
@@ -91,24 +106,32 @@ $("peek").onclick = () => {
   $("token").type = show ? "text" : "password";
   $("peek").textContent = show ? "Gizle" : "Göster";
 };
-$("login").onsubmit = async e => {
-  e.preventDefault();
+// Anahtar bu cihazda saklanır ki sayfa yenilenince tekrar sorulmasın; "Çıkış yap" siler.
+// Siteye reklam gibi dış betikler eklenirse bu saklama yeniden düşünülmeli.
+async function signIn(key) {
   const note = $("gateMsg");
-  token = $("token").value.trim();
-  if (!token) return note.textContent = "GitHub anahtarını yapıştır.";
+  token = key;
   note.textContent = "Kontrol ediliyor…";
   try {
     const repo = await github(REPO);
     if (!repo.permissions || !repo.permissions.push) throw new Error("yazma izni yok");
     edits = (await readEdits()).data;
-    try { localStorage.setItem("nocount", "1"); } catch (x) {}
+    try { localStorage.setItem("nocount", "1"); localStorage.setItem("adminKey", token); } catch (x) {}
     $("token").value = note.textContent = "";
     $("gate").hidden = true;
     $("panel").hidden = false;
     loadPanel();
   } catch (err) {
     token = "";
-    note.textContent = "Giriş yapılamadı (" + err.message + ").";
+    if (err.status === 401) forget();
+    note.textContent = "Giriş yapılamadı: " + err.message + ".";
   }
+}
+const forget = () => { try { localStorage.removeItem("adminKey"); } catch (e) {} };
+$("login").onsubmit = e => {
+  e.preventDefault();
+  const key = $("token").value.trim();
+  if (!key) return $("gateMsg").textContent = "GitHub anahtarını yapıştır.";
+  signIn(key);
 };
-$("logout").onclick = () => location.reload();
+$("logout").onclick = () => { forget(); location.reload(); };

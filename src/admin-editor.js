@@ -77,3 +77,7 @@ function openEditor(s) {
 $("new").onclick = () => openEditor(null);
 $("sheet").addEventListener("cancel", e => { e.preventDefault(); closeEditor(); });
 addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+try {
+  const saved = localStorage.getItem("adminKey");
+  if (saved) signIn(saved);
+} catch (e) {}

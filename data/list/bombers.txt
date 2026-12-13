@@ -66,3 +66,50 @@ Tupolev Tu-22M|SU|1969|Tupolev
 Ilyushin DB-3|SU|1935|Ilyushin
 Petlyakov Pe-2|SU|1939|Petlyakov
 Ilyushin Il-4|SU|1936|Ilyushin
+#kaynak wiki
+#tur Bombardıman uçağı
+Tupolev Tu-22|SU|||
+Tupolev SB|SU|||
+Tupolev TB-3|SU|||
+Tupolev Tu-2|SU|||
+Ilyushin Il-28|SU|||
+Myasishchev M-4|SU|||
+Yakovlev Yak-28|SU|||
+Petlyakov Pe-8|SU|||
+Sukhoi Su-2|SU|||
+Yermolaev Yer-2|SU|||
+Harbin H-5|CN|||
+Xian H-20|CN|||
+Dassault Mirage IV|FR|||
+Amiot 354|FR|||
+Lioré et Olivier LeO 45|FR|||
+Bloch MB.210|FR|||
+Breguet 693|FR|||
+Savoia-Marchetti SM.79|IT|||
+Savoia-Marchetti SM.81|IT|||
+CANT Z.1007|IT|||
+Piaggio P.108|IT|||
+Fiat BR.20 Cicogna|IT|||
+Dornier Do 17|DE|||
+Junkers Ju 86|DE|||
+Heinkel He 115|DE|||
+Henschel Hs 129|DE|||
+PZL.37 Łoś|PL|||
+PZL.23 Karaś|PL|||
+B-10|US|||Martin B-10
+B-23 Dragon|US|||Douglas B-23 Dragon
+A-20 Havoc|US|||Douglas A-20 Havoc
+B-57 Canberra|US|||Martin B-57 Canberra
+B-34 Ventura|US|||Lockheed Ventura
+SB2U Vindicator|US|||Vought SB2U Vindicator
+Fairey Swordfish|GB|||
+Fairey Albacore|GB|||
+Bristol Beaufort|GB|||
+Avro Anson|GB|||
+Nakajima B5N|JP|||
+Nakajima B6N|JP|||
+Yokosuka D4Y|JP|||
+Mitsubishi G3M|JP|||
+Kawasaki Ki-48|JP|||
+Fokker T.V|NL|||
+GAF Canberra|AU|||GAF Canberra

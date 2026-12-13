@@ -13,7 +13,10 @@ async function deployStatus() {
   const box = $("deploy");
   try {
     const commits = await github(REPO + "/commits?per_page=5");
-    const run = (await github(REPO + "/commits/" + commits[0].sha + "/check-runs")).check_runs[0];
+    const url = REPO + "/commits/" + commits[0].sha + "/check-runs";
+    // Bazı anahtarlar bu bilgiyi okuyamaz; depo herkese açık olduğu için anahtarsız da sorulabilir.
+    const checks = await github(url).catch(() => fetch(url).then(r => r.ok ? r.json() : { check_runs: [] }));
+    const run = checks.check_runs[0];
     const [text, tone] = !run || run.status !== "completed" ? ["Yayınlanıyor…", "run"] : run.conclusion === "success" ? ["Site güncel", "ok"] : ["Son yayın başarısız, eski site açık", "bad"];
     box.className = "status " + tone;
     box.innerHTML = `<b>${text}</b><ul>${commits.map(c => `<li><span>${esc(c.commit.message.split("\n")[0])}</span><span>${esc(new Date(c.commit.committer.date).toLocaleString("tr", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</span></li>`).join("")}</ul>`;

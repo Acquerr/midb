@@ -66,3 +66,47 @@ Westland Apache|GB||Westland|AgustaWestland Apache
 #yil Yıl (listeye göre)
 #tur Genel maksat helikopteri
 T625 Gökbey|TR||TUSAŞ|TAI T625 Gökbey
+#kaynak wiki
+#tur Askeri helikopter
+Harbin Z-9|CN|||
+Changhe Z-8|CN|||
+CAIC Z-10|CN|||
+Harbin Z-19|CN|||
+Harbin Z-20|CN|||
+HAL Dhruv|IN|||
+HAL Rudra|IN|||
+HAL Prachand|IN|||
+HAL Chetak|IN|||
+Kamov Ka-50|RU|||
+Kamov Ka-60|RU|||
+Mil Mi-38|RU|||
+Ansat|RU|||Kazan Ansat
+Mil Mi-1|SU|||
+Mil Mi-2|SU|||
+Mil Mi-10|SU|||
+Mil V-12|SU|||
+Kamov Ka-15|SU|||
+V-22 Osprey|US|||Bell Boeing V-22 Osprey
+V-280 Valor|US|||Bell V-280 Valor
+UH-72 Lakota|US|||Eurocopter UH-72 Lakota
+MH-60R Seahawk|US|||Sikorsky SH-60 Seahawk
+HH-60 Pave Hawk|US|||Sikorsky HH-60 Pave Hawk
+AH-1Z Viper|US|||Bell AH-1Z Viper
+UH-1Y Venom|US|||Bell UH-1Y Venom
+CH-53K King Stallion|US|||Sikorsky CH-53K King Stallion
+Eurocopter AS565 Panther|FR / DE|||
+Eurocopter EC725|FR / DE|||
+Eurocopter AS532 Cougar|FR / DE|||
+Eurocopter EC135|FR / DE|||
+MBB Bo 105|DE|||
+AgustaWestland AW139|IT|||
+AgustaWestland AW149|IT|||
+AgustaWestland AW249|IT|||
+PZL W-3 Sokół|PL|||
+Denel Rooivalk|ZA|||
+KAI Surion|KR|||
+T929 ATAK 2|TR|||TAI T929 ATAK 2
+Bristol Sycamore|GB|||
+Bristol Belvedere|GB|||
+Westland Scout|GB|||
+Westland Wasp|GB|||
