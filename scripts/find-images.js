@@ -73,9 +73,11 @@ async function fromArticles(systems, found) {
   // Yazar ve lisans bilgisi
   const byFile = new Map();
   for (const f of found.values()) (byFile.get(f.file) || byFile.set(f.file, []).get(f.file)).push(f);
-  const files = [...byFile.keys()];
+  // Künyesi önceki yayından gelen görseller yeniden sorulmaz.
+  const files = [...byFile.keys()].filter(f => f && byFile.get(f).some(x => !x.by && !x.license));
   for (let i = 0; i < files.length; i += 50) {
-    const q = (await api(WIKI, { prop: "imageinfo", iiprop: "url|extmetadata", iiextmetadatafilter: "Artist|LicenseShortName", titles: files.slice(i, i + 50).join("|") })).query || {};
+    let q = {};
+    try { q = (await api(WIKI, { prop: "imageinfo", iiprop: "url|extmetadata", iiextmetadatafilter: "Artist|LicenseShortName", titles: files.slice(i, i + 50).join("|") })).query || {}; } catch (e) { /* künye sonraki yayında tamamlanır */ }
     const back = new Map((q.normalized || []).map(x => [x.to, x.from]));
     for (const p of Object.values(q.pages || {})) {
       const info = (p.imageinfo || [])[0];

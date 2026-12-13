@@ -7,9 +7,11 @@ const WIKI = process.env.WIKI_API || "https://en.wikipedia.org/w/api.php";
 async function pages(base, titles, params) {
   const result = new Map();
   let at = 0;
-  await Promise.all(Array.from({ length: 4 }, async () => { while (at < titles.length) {
+  const deadline = Date.now() + 3 * 60e3;
+  await Promise.all(Array.from({ length: 4 }, async () => { while (at < titles.length && Date.now() < deadline) {
     const i = at; at += 20;
     const part = titles.slice(i, i + 20), found = new Map(), moved = new Map();
+    try {
     let next = {};
     do {
       const data = await api(base, { redirects: 1, titles: part.join("|"), ...params, ...next });
@@ -18,6 +20,7 @@ async function pages(base, titles, params) {
       Object.values(q.pages || {}).forEach(p => found.set(p.title, { ...found.get(p.title), ...p }));
       next = data.continue;
     } while (next);
+    } catch (e) { /* bu paket sonraki yayında tamamlanır */ }
     for (const asked of part) {
       let title = asked;
       for (let n = 0; n < 3 && moved.has(title); n++) title = moved.get(title);

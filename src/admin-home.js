@@ -107,7 +107,8 @@ async function loadPanel() {
     if (!res.ok) throw new Error(res.status);
     site = await res.json();
     $("category").innerHTML = '<option value="">Tüm kategoriler</option>' + site.categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
-    $("built").textContent = "Son derleme: " + new Date(site.stats.built).toLocaleString("tr") + ".";
+    const c = site.stats.crawl;
+    $("built").textContent = "Son derleme: " + new Date(site.stats.built).toLocaleString("tr") + "." + (c ? ` Tarama: ${c.categories} kategori, ${c.items} toplu madde (${c.cached} önceki yayından), ${c.errors} hata.` : "");
   } catch (e) {
     $("built").textContent = "Sistem listesi okunamadı (" + e.message + "). Sayfayı yenile.";
   }

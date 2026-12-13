@@ -1,5 +1,5 @@
 // Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
-const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js");
+const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), cache = require("./cache.js");
 
 (async () => {
 const BASE = "https://midb.aberattascii.workers.dev";
@@ -32,7 +32,9 @@ for (const [cat, text] of LISTS) {
 `;
 const lists = fs.readdirSync("data/list").sort().map(f => [f.replace(".txt", ""), fs.readFileSync("data/list/" + f, "utf8")]);
 catalog += "\nconst LISTS = " + JSON.stringify(lists) + ";" + loader;
-catalog += "\nconst IMPORTS = " + JSON.stringify(await importSystems()) + ";" + `
+const known = await cache.load();
+const crawl = await importSystems(known);
+catalog += "\nconst IMPORTS = " + JSON.stringify(crawl.list) + ";" + `
 {
   const slug = t => t.toLowerCase().replace(/ı/g,"i").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const all = CATALOG.flatMap(x => x.systems), ids = new Set(all.map(s => s.id));
@@ -44,10 +46,12 @@ catalog += "\nconst IMPORTS = " + JSON.stringify(await importSystems()) + ";" + 
     let id = full.slice(0, 70) || short;
     while (ids.has(id)) id += "-2";
     ids.add(id);
-    c.systems.push({ id, name: x.name, country: x.country, year: null, maker: "", role: x.role, wiki: x.wiki, thumb: x.thumb, sources: ["https://en.wikipedia.org/wiki/" + encodeURIComponent(x.wiki.replace(/ /g, "_"))] });
+    c.systems.push({ id, name: x.name, country: x.country, year: null, maker: "", role: x.role, wiki: x.wiki, qid: x.qid, thumb: x.thumb, sources: ["https://en.wikipedia.org/wiki/" + encodeURIComponent(x.wiki.replace(/ /g, "_"))] });
   }
 }
 `;
+// Wikidata'daki yaygın ülke adları sitedeki kısa adlarla eşlenir.
+const COUNTRY_NAMES = { "Amerika Birleşik Devletleri": "ABD", "Sovyetler Birliği": "SSCB", "Birleşik Arap Emirlikleri": "BAE" };
 ctx.applyEdits = applyEdits;
 ctx.EDITS = JSON.parse(fs.readFileSync("data/edits.json", "utf8"));
 catalog += "\napplyEdits(CATALOG, EDITS);\n";
@@ -64,19 +68,44 @@ for (const s of DB.systems) {
 // Görseli olmayan sistemler yayından çıkarılır.
 DB.systems.forEach(s => { s.query = U.query(s); });
 const active = DB.systems.filter(s => !s.off);
+// Daha önce indirilen açıklama ve Wikidata bilgileri yeniden kullanılır.
+for (const s of active) {
+  const old = s.wiki && known[s.wiki];
+  if (!old) continue;
+  if (!s.about && old.text) { s.text = old.text; Object.assign(s, old.text); }
+  if (old.extra) s.extra = old.extra;
+  s.qid = s.qid || old.qid;
+}
 const { found, errors } = await findImages(active.filter(s => !s.img));
 active.filter(s => s.img).forEach(s => found.set(s.id, { src: s.img, ...s.credit }));
 // Aynı görseli kullanan toplu kayıt, elle yazılan bir sistemin kopyasıdır (yönlendirme maddeleri).
 const curated = new Set(active.filter(s => !s.thumb && found.has(s.id)).map(s => found.get(s.id).src));
 active.filter(s => s.thumb && curated.has((found.get(s.id) || {}).src)).forEach(s => found.delete(s.id));
-await findText(active.filter(s => found.has(s.id)));
+// Elle yazılanlar önce işlenir.
+const needText = active.filter(s => found.has(s.id) && !s.about).sort((a, b) => !!a.thumb - !!b.thumb);
+await findText(needText);
+needText.filter(s => s.about && s.aboutSource).forEach(s => { s.text = { about: s.about, aboutLang: s.aboutLang, aboutSource: s.aboutSource }; });
+await enrich(active.filter(s => found.has(s.id) && s.about && !s.extra).sort((a, b) => !!a.thumb - !!b.thumb), name => COUNTRY_NAMES[name] || "");
+// Yalnızca boş alanlar doldurulur; elle yazılan ve panelden girilen bilgi önceliklidir.
+for (const s of active) {
+  const x = s.extra;
+  if (!x) continue;
+  if (!s.year && x.year) Object.assign(s, { year: x.year, yearLabel: x.yearLabel });
+  s.maker = s.maker || x.maker || "";
+  s.range = s.range || x.range || "";
+  if (!(s.users || []).length && x.users) s.users = x.users;
+  s.specs = { ...x.specs, ...s.specs };
+}
 // Görseli veya açıklaması olmayan sistem yayınlanmaz ve panelde listelenmez.
 DB.systems.forEach(s => { if (s.off || !s.about) found.delete(s.id); });
+// Kaynak sorunu yüzünden sayı belirgin düşerse eski site yayında kalır.
+const before = Object.keys(known).length;
+if (before && found.size < before * 0.8) throw new Error(`Sistem sayısı düştü: ${before} → ${found.size}`);
 if (found.size < active.length * 0.25) throw new Error("Açıklama/görsel kaynaklarına ulaşılamadı: " + found.size);
 // Yönetim panelinin okuduğu durum ve sistem listesi. Panelden eklenenler eksik olsa da görünür.
 const listed = DB.systems.filter(s => found.has(s.id) || s.off || s.added);
 const admin = {
-  stats: { built: new Date().toISOString(), published: found.size, off: DB.systems.filter(s => s.off).length, errors, announcement: String((ctx.EDITS.settings || {}).announcement || "") },
+  stats: { built: new Date().toISOString(), published: found.size, crawl: crawl.report, off: DB.systems.filter(s => s.off).length, errors, announcement: String((ctx.EDITS.settings || {}).announcement || "") },
   categories: DB.categories.map(c => ({ id: c.id, name: c.name })),
   systems: listed.map(s => {
     const img = found.get(s.id);
@@ -84,13 +113,22 @@ const admin = {
       img: img ? img.src : s.img || "", credit: img ? { by: img.by, license: img.license, page: img.page } : {}, featured: !!s.featured, category: s.category, status: s.off ? "Elle gizlendi" : img ? "Yayında" : "Yayınlanmadı (görsel veya açıklama yok)" };
   })
 };
+const store = {};
+for (const s of DB.systems) {
+  if (!s.wiki || !found.has(s.id)) continue;
+  store[s.wiki] = { qid: s.qid, text: s.text, extra: s.extra };
+  if (s.thumb) {
+    const { src, page, by, license, file } = found.get(s.id);
+    Object.assign(store[s.wiki], { cat: s.category, role: s.role, name: s.name, wiki: s.wiki, country: s.country, thumb: { src, page, by, license, file } });
+  }
+}
 const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.group, systems: c.systems.filter(s => found.has(s.id)).map(s => {
   const { src, page, by, license } = found.get(s.id);
   return { ...s, query: undefined, img: src, credit: { page, by, license } };
 }) })).filter(c => c.systems.length);
 DB.categories.splice(0, DB.categories.length, ...published);
 DB.systems.splice(0, DB.systems.length, ...published.flatMap(c => c.systems.map(s => ({ specs: {}, users: [], sources: [], ...s, category: c.id }))));
-const drop = { about: undefined, aboutLang: undefined, aboutSource: undefined, thumb: undefined, credit: undefined, wiki: undefined, sources: undefined };
+const drop = { extra: undefined, text: undefined, qid: undefined, about: undefined, aboutLang: undefined, aboutSource: undefined, thumb: undefined, credit: undefined, wiki: undefined, sources: undefined };
 const data = "const CATALOG = " + JSON.stringify(published.map(c => ({ ...c, systems: c.systems.map(s => ({ ...s, ...drop })) }))) + ";";
 const byCategory = new Map(), byCountry = new Map();
 for (const s of DB.systems) for (const [map, key] of [[byCategory, s.category], [byCountry, s.country]]) (map.get(key) || map.set(key, []).get(key)).push(s);
@@ -129,6 +167,7 @@ fs.mkdirSync("dist");
 for (const f of fs.readdirSync("assets")) fs.copyFileSync("assets/" + f, "dist/" + f);
 fs.writeFileSync("dist/systems.js", data);
 fs.writeFileSync("dist/admin.json", JSON.stringify(admin));
+cache.save("dist", store);
 for (const f of fs.readdirSync("styles")) fs.copyFileSync("styles/" + f, "dist/" + f);
 for (const f of fs.readdirSync("src")) fs.copyFileSync("src/" + f, "dist/" + f);
 
