@@ -6,7 +6,9 @@ const WIKI = process.env.WIKI_API || "https://en.wikipedia.org/w/api.php";
 // Başlıkları 20'şer sorgular; yönlendirmeleri izleyip istenen başlık → sayfa eşlemesi döndürür.
 async function pages(base, titles, params) {
   const result = new Map();
-  for (let i = 0; i < titles.length; i += 20) {
+  let at = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => { while (at < titles.length) {
+    const i = at; at += 20;
     const part = titles.slice(i, i + 20), found = new Map(), moved = new Map();
     let next = {};
     do {
@@ -22,7 +24,7 @@ async function pages(base, titles, params) {
       if (found.has(title)) result.set(asked, found.get(title));
     }
     await sleep(100);
-  }
+  } }));
   return result;
 }
 // İlk iki paragraf, en fazla ~600 karakter, cümle sonunda kesilir.

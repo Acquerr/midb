@@ -1,5 +1,5 @@
 // Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
-const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js");
+const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js");
 
 (async () => {
 const BASE = "https://midb.aberattascii.workers.dev";
@@ -32,6 +32,22 @@ for (const [cat, text] of LISTS) {
 `;
 const lists = fs.readdirSync("data/list").sort().map(f => [f.replace(".txt", ""), fs.readFileSync("data/list/" + f, "utf8")]);
 catalog += "\nconst LISTS = " + JSON.stringify(lists) + ";" + loader;
+catalog += "\nconst IMPORTS = " + JSON.stringify(await importSystems()) + ";" + `
+{
+  const slug = t => t.toLowerCase().replace(/ı/g,"i").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const all = CATALOG.flatMap(x => x.systems), ids = new Set(all.map(s => s.id));
+  const names = new Set(all.flatMap(s => [slug(s.name), slug(s.wiki || s.name)]));
+  for (const x of IMPORTS) {
+    const c = CATALOG.find(k => k.id === x.cat), short = slug(x.name), full = slug(x.wiki);
+    if (!c || !short || names.has(short) || names.has(full)) continue;
+    names.add(short); names.add(full);
+    let id = full.slice(0, 70) || short;
+    while (ids.has(id)) id += "-2";
+    ids.add(id);
+    c.systems.push({ id, name: x.name, country: x.country, year: null, maker: "", role: x.role, wiki: x.wiki, thumb: x.thumb, sources: ["https://en.wikipedia.org/wiki/" + encodeURIComponent(x.wiki.replace(/ /g, "_"))] });
+  }
+}
+`;
 ctx.applyEdits = applyEdits;
 ctx.EDITS = JSON.parse(fs.readFileSync("data/edits.json", "utf8"));
 catalog += "\napplyEdits(CATALOG, EDITS);\n";
@@ -50,6 +66,9 @@ DB.systems.forEach(s => { s.query = U.query(s); });
 const active = DB.systems.filter(s => !s.off);
 const { found, errors } = await findImages(active.filter(s => !s.img));
 active.filter(s => s.img).forEach(s => found.set(s.id, { src: s.img, ...s.credit }));
+// Aynı görseli kullanan toplu kayıt, elle yazılan bir sistemin kopyasıdır (yönlendirme maddeleri).
+const curated = new Set(active.filter(s => !s.thumb && found.has(s.id)).map(s => found.get(s.id).src));
+active.filter(s => s.thumb && curated.has((found.get(s.id) || {}).src)).forEach(s => found.delete(s.id));
 await findText(active.filter(s => found.has(s.id)));
 // Görseli veya açıklaması olmayan sistem yayınlanmaz ve panelde listelenmez.
 DB.systems.forEach(s => { if (s.off || !s.about) found.delete(s.id); });
@@ -61,7 +80,7 @@ const admin = {
   categories: DB.categories.map(c => ({ id: c.id, name: c.name })),
   systems: listed.map(s => {
     const img = found.get(s.id);
-    return { id: s.id, added: s.added, hidden: s.off || undefined, name: s.name, country: s.country, year: s.year || "", maker: s.maker || "", role: s.role || "", range: s.range || "", about: s.about || "", wiki: s.wiki || "", sources: s.sources.slice(0, 1),
+    return { id: s.id, added: s.added, hidden: s.off || undefined, name: s.name, country: s.country, year: s.year || "", maker: s.maker || "", role: s.role || "", range: s.range || "", about: s.thumb ? "" : s.about || "", wiki: s.wiki || "", sources: s.sources.slice(0, 1),
       img: img ? img.src : s.img || "", credit: img ? { by: img.by, license: img.license, page: img.page } : {}, featured: !!s.featured, category: s.category, status: s.off ? "Elle gizlendi" : img ? "Yayında" : "Yayınlanmadı (görsel veya açıklama yok)" };
   })
 };
@@ -71,7 +90,10 @@ const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.gro
 }) })).filter(c => c.systems.length);
 DB.categories.splice(0, DB.categories.length, ...published);
 DB.systems.splice(0, DB.systems.length, ...published.flatMap(c => c.systems.map(s => ({ specs: {}, users: [], sources: [], ...s, category: c.id }))));
-const data = "const CATALOG = " + JSON.stringify(published) + ";";
+const drop = { about: undefined, aboutLang: undefined, aboutSource: undefined, thumb: undefined, credit: undefined, wiki: undefined, sources: undefined };
+const data = "const CATALOG = " + JSON.stringify(published.map(c => ({ ...c, systems: c.systems.map(s => ({ ...s, ...drop })) }))) + ";";
+const byCategory = new Map(), byCountry = new Map();
+for (const s of DB.systems) for (const [map, key] of [[byCategory, s.category], [byCountry, s.country]]) (map.get(key) || map.set(key, []).get(key)).push(s);
 
 const icons = {
   "": "M3 11l9-8 9 8M5 10v10h14V10",
@@ -118,11 +140,12 @@ for (const s of DB.systems) {
   const rows = [["Üretici", U.val(s.maker)], ["Ülke", U.val(s.country)], [s.yearLabel || "Hizmete giriş", U.val(s.year)], ["Kullanım amacı", U.val(s.role)], ["Kamuya açık menzil", U.val(s.range)],
     ...Object.entries(s.specs).map(([k, v]) => [U.esc(k), U.val(v)]),
     ["Kullanıcı ülkeler", s.users.length ? U.val(s.users.join(", ")) + (s.usersNote ? ` (${U.esc(s.usersNote)})` : " (liste eksik olabilir)") : ""]];
-  const peers = U.inCategory(s.category), at = peers.findIndex(x => x.id === s.id);
+  const peers = byCategory.get(s.category), at = peers.findIndex(x => x.id === s.id);
   const link = (x, label) => `<a href="/sistem-${x.id}"><small>${label}</small>${U.esc(x.name)}</a>`;
   const facts = [["Ülke", s.country], [s.yearLabel || "Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
   const known = rows.filter(r => r[1]);
-  const local = DB.systems.filter(x => x.id !== s.id && x.category !== s.category && x.country === s.country);
+  const local = [];
+  for (const x of byCountry.get(s.country)) { if (x.category !== s.category) local.push(x); if (local.length === 6) break; }
   const main = `<main><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
 <figure><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}"><figcaption>Görsel: ${U.esc([s.credit.by, s.credit.license].filter(Boolean).join(", ") || "Wikimedia Commons")}. <a href="${U.esc(s.credit.page)}" target="_blank" rel="noopener">Kaynak ve lisans</a></figcaption></figure>
 <div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div>

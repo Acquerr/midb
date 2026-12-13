@@ -3,7 +3,7 @@
 const WIKI = process.env.WIKI_API || "https://en.wikipedia.org/w/api.php";
 const COMMONS = process.env.COMMONS_API || "https://commons.wikimedia.org/w/api.php";
 const AGENT = "MilIntelDB/1.0 (https://midb.aberattascii.workers.dev; aberattascii@gmail.com)";
-const MILITARY = /\b(weapons?|rifles?|guns?|pistols?|carbines?|firearms?|handguns?|tanks?|vehicles?|carriers?|howitzers?|artillery|mortars?|aircraft|airplanes?|monoplanes?|autogyros?|fighters?|bombers?|helicopters?|rotorcraft|drones?|uavs?|unmanned|ships?|submarines?|frigates?|destroyers?|corvettes?|cruisers?|cutters?|missiles?|rockets?|launchers?|military|armou?red|air defen[cs]e|interceptors?|warships?)\b/i;
+const MILITARY = /\b(weapons?|rifles?|guns?|pistols?|carbines?|firearms?|handguns?|tanks?|vehicles?|carriers?|howitzers?|artillery|mortars?|aircraft|airplanes?|monoplanes?|autogyros?|fighters?|bombers?|helicopters?|rotorcraft|drones?|uavs?|unmanned|ships?|submarines?|frigates?|destroyers?|corvettes?|cruisers?|cutters?|missiles?|rockets?|launchers?|military|armou?red|air defen[cs]e|interceptors?|warships?|revolvers?|cannons?|autocannons?|tankettes?|radars?|seaplanes?|biplanes?|triplanes?|flying boats?|half-tracks?|torpedo boats?|patrol boats?|missile boats?|minesweepers?|minelayers?|ironclads?|sloops?|battleships?|gunboats?|autogiros?)\b/i;
 const NOT_A_SYSTEM = /\b(politician|actor|actress|singer|footballer|cricketer|author|businessman|born|given name|surname|village|town|city|district|river|film|album|song|band|genus|species|plant|animal)\b/i;
 // Commons dosyasının başlığı/açıklaması/kategorileri sistemin türünü doğrulamalı.
 const HINTS = { "assault-rifles": /rifle|carbine/i, "sniper-rifles": /rifle|sniper/i, "machine-guns": /machine[ -]?gun/i, pistols: /pistol|handgun/i, tanks: /\btanks?\b/i, "armored-vehicles": /armou?red|infantry fighting|personnel carrier|military vehicle|\bapc\b|\bifv\b/i, artillery: /howitzer|artillery|self-propelled gun|field gun|obusier|haubits|cannon/i, "fighter-aircraft": /aircraft|fighter|\bjets?\b/i, bombers: /aircraft|bomber/i, helicopters: /helicopter/i, drones: /drone|\buav\b|unmanned/i, "naval-systems": /warship|submarine|frigate|destroyer|corvette|cruiser|aircraft carrier|navy ship/i, "missile-defense": /missile|air[ -]defen[cs]e|anti-aircraft|launcher/i };
@@ -45,7 +45,9 @@ function sameModel(title, system, context) {
 }
 
 async function fromArticles(systems, found) {
-  const list = systems.filter(s => s.wiki);
+  // Toplu maddelerin görseli tarama sırasında alınmıştır.
+  systems.filter(s => s.thumb).forEach(s => found.set(s.id, { ...s.thumb }));
+  const list = systems.filter(s => s.wiki && !s.thumb);
   for (let i = 0; i < list.length; i += 50) {
     const part = list.slice(i, i + 50), titles = [...new Set(part.map(s => s.wiki))];
     const pages = [], moved = new Map();
@@ -69,7 +71,9 @@ async function fromArticles(systems, found) {
     await sleep(100);
   }
   // Yazar ve lisans bilgisi
-  const files = [...new Set([...found.values()].map(f => f.file))];
+  const byFile = new Map();
+  for (const f of found.values()) (byFile.get(f.file) || byFile.set(f.file, []).get(f.file)).push(f);
+  const files = [...byFile.keys()];
   for (let i = 0; i < files.length; i += 50) {
     const q = (await api(WIKI, { prop: "imageinfo", iiprop: "url|extmetadata", iiextmetadatafilter: "Artist|LicenseShortName", titles: files.slice(i, i + 50).join("|") })).query || {};
     const back = new Map((q.normalized || []).map(x => [x.to, x.from]));
@@ -77,7 +81,7 @@ async function fromArticles(systems, found) {
       const info = (p.imageinfo || [])[0];
       if (!info) continue;
       const asked = back.get(p.title) || p.title;
-      for (const f of found.values()) if (f.file === asked) Object.assign(f, credit(info.extmetadata || {}), { page: info.descriptionurl });
+      for (const f of byFile.get(asked) || []) Object.assign(f, credit(info.extmetadata || {}), { page: info.descriptionurl });
     }
     await sleep(100);
   }
