@@ -33,7 +33,8 @@ for (const [cat, text] of LISTS) {
 const lists = fs.readdirSync("data/list").sort().map(f => [f.replace(".txt", ""), fs.readFileSync("data/list/" + f, "utf8")]);
 catalog += "\nconst LISTS = " + JSON.stringify(lists) + ";" + loader;
 const known = await cache.load();
-const crawl = await importSystems(known);
+const curatedCount = Object.fromEntries(vm.runInNewContext(catalog + ";CATALOG.map(c => [c.id, c.systems.length])"));
+const crawl = await importSystems(known, curatedCount);
 catalog += "\nconst IMPORTS = " + JSON.stringify(crawl.list) + ";" + `
 {
   const slug = t => t.toLowerCase().replace(/ı/g,"i").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -99,7 +100,9 @@ for (const s of active) {
 // Görseli veya açıklaması olmayan sistem yayınlanmaz ve panelde listelenmez.
 DB.systems.forEach(s => { if (s.off || !s.about) found.delete(s.id); });
 // Kaynak sorunu yüzünden sayı belirgin düşerse eski site yayında kalır.
-const before = Object.keys(known).length;
+// Kategori sınırı yüzünden bilerek çıkarılanlar düşüş sayılmaz.
+const kept = new Set(crawl.list.map(x => x.wiki));
+const before = Object.entries(known).filter(([k, x]) => !x.cat || kept.has(k)).length;
 if (before && found.size < before * 0.8) throw new Error(`Sistem sayısı düştü: ${before} → ${found.size}`);
 if (found.size < active.length * 0.25) throw new Error("Açıklama/görsel kaynaklarına ulaşılamadı: " + found.size);
 // Yönetim panelinin okuduğu durum ve sistem listesi. Panelden eklenenler eksik olsa da görünür.

@@ -3,17 +3,18 @@
 const { api, sleep } = require("./find-images.js");
 const { claims, labels, values } = require("./enrich.js");
 const WIKI = process.env.WIKI_API || "https://en.wikipedia.org/w/api.php";
-const LIMIT = 13000, DEPTH = 5, MINUTES = 6, WORKERS = 4;
+// Kategoriler dengeli kalsın diye her birinde en fazla CAP sistem olur.
+const CAP = 500, DEPTH = 5, MINUTES = 6, WORKERS = 4;
 
 // [kategori, tür adı, tanımda aranan, kök Wikipedia kategorileri]
 const SOURCES = [
-  ["sniper-rifles", "Keskin nişancı / anti-materyal tüfeği", /sniper|anti-materiel|anti-tank rifle|marksman rifle/i, "Sniper rifles|Anti-materiel rifles|Anti-tank rifles"],
+  ["sniper-rifles", "Keskin nişancı / anti-materyal tüfeği", /sniper|anti-materiel|anti-tank rifle|marksman rifle|\brifle\b/i, "Sniper rifles|Designated marksman rifles|Anti-materiel rifles|Anti-tank rifles"],
   ["machine-guns", "Makineli silah", /machine[ -]?gun/i, "Machine guns|Submachine guns"],
   ["pistols", "Tabanca", /pistol|revolver|handgun/i, "Semi-automatic pistols|Revolvers|Machine pistols"],
   ["assault-rifles", "Tüfek", /\b(rifle|carbine)s?\b/i, "Assault rifles|Battle rifles|Carbines|Rifles by country|Bolt-action rifles|Semi-automatic rifles"],
-  ["helicopters", "Askeri helikopter", /helicopter|rotorcraft|autogyro|tiltrotor/i, "Military helicopters"],
-  ["drones", "İnsansız hava aracı", /unmanned (aerial|combat|air|helicopter)|\buavs?\b|\bdrone|loitering munition/i, "Unmanned military aircraft|Unmanned aerial vehicles by country"],
-  ["bombers", "Bombardıman uçağı", /bomber/i, "Bomber aircraft"],
+  ["helicopters", "Askeri helikopter", /helicopter|rotorcraft|autogyro|tiltrotor/i, "Military helicopters|Attack helicopters|Military transport helicopters|Anti-submarine helicopters"],
+  ["drones", "İnsansız hava aracı", /unmanned (aerial|combat|air|helicopter)|\buavs?\b|\bdrone|loitering munition/i, "Unmanned military aircraft|Unmanned aerial vehicles by country|Loitering munitions|Target drones|Unmanned military aircraft of the United States"],
+  ["bombers", "Bombardıman uçağı", /bomber/i, "Bomber aircraft|World War II bombers|Strategic bombers|Dive bombers|Torpedo bombers"],
   ["fighter-aircraft", "Askeri uçak", /(fighter|attack|strike|interceptor|trainer|reconnaissance|military|patrol|observation|liaison|transport|surveillance|electronic warfare|tanker)\b.*(aircraft|airplane|aeroplane|monoplane|biplane|triplane|flying boat|floatplane|seaplane|\bjet\b)|\bfighter\b/i, "Fighter aircraft|Attack aircraft|Military trainer aircraft|Military reconnaissance aircraft|Military transport aircraft|Military aircraft by country"],
   ["naval-systems", "Savaş gemisi sınıfı", /class of .*(ship|destroyer|frigate|submarine|corvette|cruiser|battleship|carrier|boat|craft|sweeper|sloop|vessel|monitor|ironclad|minelayer|hunter)|(ship|destroyer|frigate|submarine|corvette|cruiser|battleship|carrier|gunboat|minesweeper|boat|vessel) class/i, "Frigate classes|Destroyer classes|Submarine classes|Cruiser classes|Battleship classes|Corvette classes|Aircraft carrier classes|Patrol boat classes|Mine warfare vessel classes|Amphibious warfare vessel classes|Ship classes of the Royal Navy|Ship classes of the United States Navy"],
   ["tanks", "Tank", /(?<!fuel |storage |water )\btanks?\b(?! (engine|car|locomotive))|tankette|tank destroyer/i, "Tanks by country|Tank destroyers"],
@@ -30,9 +31,13 @@ const SKIP_CATEGORY = /people|operators|units|battles|manufacturers|compan|films
 
 const countries = text => COUNTRIES.filter(([re]) => re.test(text)).map(c => c[1]).slice(0, 3);
 
-module.exports = async function importSystems(known) {
-  // Önceki yayında bulunanlar hazır gelir; tarama yalnızca yenilerini ekler.
-  const items = new Map(Object.entries(known).filter(([, x]) => x.cat)), pending = new Map(), visited = new Set();
+module.exports = async function importSystems(known, curated) {
+  // Önceki yayında bulunanlar hazır gelir; tarama yalnızca eksik kategorileri tamamlar.
+  const items = new Map(), pending = new Map(), visited = new Set(), count = { ...curated };
+  const room = cat => (count[cat] || 0) < CAP;
+  const add = x => { if (!items.has(x.wiki) && room(x.cat)) { items.set(x.wiki, x); count[x.cat] = (count[x.cat] || 0) + 1; } };
+  // Gemi sınıfları tek tek gemilerden önce yer alır.
+  Object.values(known).filter(x => x.cat).sort((a, b) => (a.role === "Savaş gemisi") - (b.role === "Savaş gemisi")).forEach(add);
   const cached = items.size;
   let queue = [], errors = 0, deadline;
 
@@ -46,14 +51,14 @@ module.exports = async function importSystems(known) {
     } while (next && Date.now() < deadline);
     for (const p of found.values()) {
       const desc = p.description || "";
-      if (items.size >= LIMIT || items.has(p.title) || pending.has(p.title) || !p.thumbnail || BAD_IMAGE.test(p.pageimage)) continue;
+      if (!room(job.cat) || items.has(p.title) || pending.has(p.title) || !p.thumbnail || BAD_IMAGE.test(p.pageimage)) continue;
       if (!job.match.test(desc) || NOT.test(desc) || /^list of/i.test(p.title)) continue;
       // Ülke maddenin tanımından, yoksa kategori adından ("German fighter aircraft") alınır.
       const from = countries(desc), origin = from.length ? from : countries(job.name);
       const item = { cat: job.cat, role: job.role, wiki: p.title, name: p.title.replace(/\s*\([^)]*\)$/, "").replace(/-class (.+)$/, " sınıfı ($1)"), country: origin.join(" / "), qid: (p.pageprops || {}).wikibase_item,
         thumb: { src: p.thumbnail.source, file: "File:" + p.pageimage, page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(p.pageimage), by: "", license: "" } };
       // Ülkesi metinde yazmayanlar sonra Wikidata'dan sorulur.
-      if (origin.length) items.set(p.title, item); else if (item.qid) pending.set(p.title, item);
+      if (origin.length) add(item); else if (item.qid) pending.set(p.title, item);
     }
   }
   async function subcategories(job) {
@@ -72,8 +77,11 @@ module.exports = async function importSystems(known) {
     queue = sources.flatMap(([cat, role, match, roots]) => roots.split("|").map(name => ({ name: "Category:" + name, depth: 0, cat, role, match })));
     let busy = 0;
     await Promise.all(Array.from({ length: WORKERS }, async () => {
-      while ((queue.length || busy) && Date.now() < deadline && items.size < LIMIT && errors < 200) {
-        const low = Math.min(...queue.map(j => j.depth)), same = queue.filter(j => j.depth === low);
+      while ((queue.length || busy) && Date.now() < deadline && errors < 200) {
+        // Sıradaki iş, o anda en az sistemi olan kategoriden seçilir.
+        queue = queue.filter(j => room(j.cat));
+        const rank = j => (count[j.cat] || 0) * 10 + j.depth;
+        const low = Math.min(...queue.map(rank)), same = queue.filter(j => rank(j) === low);
         const job = same[Math.floor(Math.random() * same.length)];
         if (!job) { await sleep(50); continue; }
         queue.splice(queue.indexOf(job), 1);
@@ -94,7 +102,7 @@ module.exports = async function importSystems(known) {
   const names = await labels(waiting.flatMap(origin), "en");
   for (const x of waiting) {
     const found = [...new Set(origin(x).flatMap(id => countries(names.get(id) || "")))].slice(0, 3);
-    if (found.length && items.size < LIMIT) items.set(x.wiki, { ...x, country: found.join(" / ") });
+    if (found.length) add({ ...x, country: found.join(" / ") });
   }
   const report = { categories: visited.size, items: items.size, cached, errors };
   console.log("Kategori taraması:", JSON.stringify(report));
