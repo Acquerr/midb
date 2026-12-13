@@ -24,6 +24,8 @@
       <div class="status" id="deploy">Yayın durumu yükleniyor…</div>
       <div class="kpis" id="stats"></div>
       <p class="muted" id="built"></p>
+      <h2>Ziyaretçi bildirimleri</h2>
+      <div class="group pad" id="reports"></div>
       <h2>Ziyaretler</h2>
       <div class="kpis" id="visits"></div>
       <div class="columns" id="days"></div>
@@ -48,7 +50,7 @@
       </div>
       <div class="pair">
         <select id="category" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
-        <select id="sort" aria-label="Sıralama"><option value="name">Ada göre</option><option value="new">En yeni yıl</option><option value="old">En eski yıl</option></select>
+        <select id="sort" aria-label="Sıralama"><option value="name">Ada göre</option><option value="new">En yeni yıl</option><option value="old">En eski yıl</option><option value="views">En çok bakılan</option></select>
       </div>
       <div class="listhead"><span id="count"></span><button type="button" class="small" id="select">Seç</button></div>
       <div class="group" id="results"></div>
@@ -100,5 +102,6 @@
 <script src="/admin.js"></script>
 <script src="/admin-home.js"></script>
 <script src="/admin-systems.js"></script>
+<script src="/admin-reports.js"></script>
 <script src="/admin-editor.js"></script>
 </body></html>

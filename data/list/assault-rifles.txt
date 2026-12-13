@@ -95,3 +95,31 @@ Karabiner 98k|DE|||Karabiner 98k
 #tur Saldırı tüfeği
 MPT-76|TR||MKE|MPT-76
 Kale KCR|TR||Kale|KCR556
+#kaynak wiki
+#tur Piyade tüfeği
+M27 IAR|US|||M27 infantry automatic rifle
+XM7|US|||SIG MCX Spear
+M14|US|||M14 rifle
+Ruger Mini-14|US|||
+AK-12|RU|||
+AK-15|RU|||
+AK-9|RU|||
+AK-101|RU|||
+HK417|DE|||
+HK G3|DE|||
+StG 45|DE|||
+FN FAL|BE|||
+FN CAL|BE|||
+L1A1|GB|||L1A1 Self-Loading Rifle
+EM-2|GB|||EM-2 rifle
+IWI ACE|IL|||
+QBZ-191|CN|||
+SIG SG 540|CH|||
+Stgw 57|CH|||SIG SG 510
+CETME rifle|ES|||
+Beretta BM 59|IT|||
+MAS-49|FR|||
+SAR-80|SG|||
+SR-88|SG|||
+Vektor R4|ZA|||
+CZ Bren 2|CZ|||CZ BREN 2

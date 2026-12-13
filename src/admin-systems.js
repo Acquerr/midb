@@ -15,14 +15,14 @@ function matches() {
   const year = s => Number(s.year) || (order === "new" ? -Infinity : Infinity);
   return allSystems()
     .filter(s => (!category || s.category === category) && (!filter || FILTERS[filter](s)) && `${s.name} ${s.country} ${s.maker || ""}`.toLocaleLowerCase("tr").includes(q))
-    .sort((a, b) => order === "name" ? a.name.localeCompare(b.name, "tr") : order === "new" ? year(b) - year(a) : year(a) - year(b));
+    .sort((a, b) => order === "views" ? (views[b.id] || 0) - (views[a.id] || 0) || a.name.localeCompare(b.name, "tr") : order === "name" ? a.name.localeCompare(b.name, "tr") : order === "new" ? year(b) - year(a) : year(a) - year(b));
 }
 function list() {
   const hits = matches();
   $("count").textContent = hits.length + " sistem";
   $("results").innerHTML = hits.slice(0, shown).map(s => {
     const [text, tone] = statusOf(s);
-    return `<button type="button" class="item" data-id="${esc(s.id)}"${selecting ? ` aria-pressed="${picked.has(s.id)}"` : ""}>${selecting ? '<span class="tick"></span>' : ""}${s.img ? `<img src="${esc(s.img)}" alt="" loading="lazy">` : "<i></i>"}<span><b>${esc(s.name)}</b><small>${esc([s.country, s.year].filter(Boolean).join(", "))}</small><small><em class="${tone}">${text}</em>${s.featured ? ", öne çıkan" : ""}${s.changed ? ", değiştirildi" : ""}</small></span></button>`;
+    return `<button type="button" class="item" data-id="${esc(s.id)}"${selecting ? ` aria-pressed="${picked.has(s.id)}"` : ""}>${selecting ? '<span class="tick"></span>' : ""}${s.img ? `<img src="${esc(s.img)}" alt="" loading="lazy">` : "<i></i>"}<span><b>${esc(s.name)}</b><small>${esc([s.country, s.year].filter(Boolean).join(", "))}</small><small><em class="${tone}">${text}</em>${s.featured ? ", öne çıkan" : ""}${s.changed ? ", değiştirildi" : ""}${views[s.id] ? `, ${views[s.id]} görüntülenme` : ""}</small></span></button>`;
   }).join("");
   $("more").hidden = hits.length <= shown;
   $("bulk").hidden = !selecting;

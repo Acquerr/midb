@@ -215,3 +215,162 @@ Richelieu sınıfı (zırhlı)|FR|||Richelieu-class battleship
 Suffren sınıfı (ağır kruvazör)|FR|||Suffren-class heavy cruiser
 Le Fantasque sınıfı (muhrip)|FR|||Le Fantasque-class destroyer
 Kirov sınıfı (kruvazör)|SU|||Kirov-class cruiser
+#kaynak wiki
+#tur Savaş gemisi / denizaltı
+Los Angeles sınıfı|US|||Los Angeles-class submarine
+Seawolf sınıfı|US|||Seawolf-class submarine
+Ohio sınıfı|US|||Ohio-class submarine
+Columbia sınıfı|US|||Columbia-class submarine
+Wasp sınıfı|US|||Wasp-class amphibious assault ship
+America sınıfı|US|||America-class amphibious assault ship
+San Antonio sınıfı|US|||San Antonio-class amphibious transport dock
+Constellation sınıfı|US|||Constellation-class frigate
+Forrestal sınıfı|US|||Forrestal-class aircraft carrier
+Enterprise (CVN-65)|US|||USS Enterprise (CVN-65)
+Spruance sınıfı|US|||Spruance-class destroyer
+Astute sınıfı|GB|||Astute-class submarine
+Vanguard sınıfı|GB|||Vanguard-class submarine
+Trafalgar sınıfı|GB|||Trafalgar-class submarine
+Invincible sınıfı|GB|||Invincible-class aircraft carrier
+Type 26|GB|||Type 26 frigate
+River sınıfı|GB|||River-class patrol vessel
+Yasen sınıfı|RU|||Yasen-class submarine
+Borei sınıfı|RU|||Borei-class submarine
+Admiral Gorshkov sınıfı|RU|||Admiral Gorshkov-class frigate
+Admiral Grigorovich sınıfı|RU|||Admiral Grigorovich-class frigate
+Buyan sınıfı|RU|||Buyan-class corvette
+Steregushchiy sınıfı|RU|||Steregushchiy-class corvette
+Typhoon sınıfı|SU|||Typhoon-class submarine
+Akula sınıfı|SU|||Akula-class submarine
+Oscar sınıfı|SU|||Oscar-class submarine
+Alfa sınıfı|SU|||Alfa-class submarine
+Delta sınıfı|SU|||Delta-class submarine
+Kiev sınıfı|SU|||Kiev-class aircraft carrier
+Fujian uçak gemisi|CN|||Chinese aircraft carrier Fujian
+Liaoning uçak gemisi|CN|||Chinese aircraft carrier Liaoning
+Shandong uçak gemisi|CN|||Chinese aircraft carrier Shandong
+Type 075|CN|||Type 075 landing helicopter dock
+Type 071|CN|||Type 071 amphibious transport dock
+Type 056|CN|||Type 056 corvette
+Type 093|CN|||Type 093 submarine
+Type 094|CN|||Type 094 submarine
+Ada sınıfı|TR|||Ada-class corvette
+İstif sınıfı|TR|||Istif-class frigate
+Reis sınıfı|TR|||Reis-class submarine
+Le Triomphant sınıfı|FR|||Triomphant-class submarine
+Suffren denizaltı|FR|||Suffren-class submarine
+Mistral sınıfı|FR|||Mistral-class amphibious assault ship
+Trieste|IT|||Italian ship Trieste (L9890)
+Juan Carlos I|ES|||Spanish amphibious assault ship Juan Carlos I
+Izumo sınıfı|JP|||Izumo-class multi-purpose destroyer
+Hyūga sınıfı|JP|||Hyūga-class helicopter destroyer
+Mogami firkateyni|JP|||Mogami-class frigate
+Taigei sınıfı|JP|||Taigei-class submarine
+Dokdo sınıfı|KR|||Dokdo-class amphibious assault ship
+Dosan Ahn Changho sınıfı|KR|||Dosan Ahn Changho-class submarine
+Vikrant|IN|||INS Vikrant (2013)
+Visakhapatnam sınıfı|IN|||Visakhapatnam-class destroyer
+Arihant sınıfı|IN|||Arihant-class submarine
+#kaynak wiki
+#tur Savaş gemisi / denizaltı
+Sturgeon sınıfı|US|||Sturgeon-class submarine
+Permit sınıfı|US|||Permit-class submarine
+Skipjack sınıfı|US|||Skipjack-class submarine
+George Washington denizaltı|US|||George Washington-class submarine
+Lafayette sınıfı|US|||Lafayette-class submarine
+USS Nautilus|US|||USS Nautilus (SSN-571)
+Tang sınıfı|US|||Tang-class submarine
+Charles F. Adams sınıfı|US|||Charles F. Adams-class destroyer
+Forrest Sherman sınıfı|US|||Forrest Sherman-class destroyer
+Garcia sınıfı|US|||Garcia-class frigate
+California sınıfı|US|||California-class cruiser
+Virginia kruvazörü|US|||Virginia-class cruiser
+Leahy sınıfı|US|||Leahy-class cruiser
+Belknap sınıfı|US|||Belknap-class cruiser
+Long Beach|US|||USS Long Beach (CGN-9)
+Kitty Hawk sınıfı|US|||Kitty Hawk-class aircraft carrier
+Midway sınıfı|US|||Midway-class aircraft carrier
+Tarawa sınıfı|US|||Tarawa-class amphibious assault ship
+Iwo Jima sınıfı|US|||Iwo Jima-class amphibious assault ship
+Whidbey Island sınıfı|US|||Whidbey Island-class dock landing ship
+Cyclone sınıfı|US|||Cyclone-class patrol ship
+Freedom sınıfı|US|||Freedom-class littoral combat ship
+LCS Independence|US|||Independence-class littoral combat ship
+Avenger mayın gemisi|US|||Avenger-class mine countermeasures ship
+Ark Royal|GB|||HMS Ark Royal (R09)
+Centaur sınıfı|GB|||Centaur-class aircraft carrier
+Audacious sınıfı|GB|||Audacious-class aircraft carrier
+Valiant denizaltı|GB|||Valiant-class submarine
+Swiftsure sınıfı|GB|||Swiftsure-class submarine
+Resolution sınıfı|GB|||Resolution-class submarine
+Oberon sınıfı|GB|||Oberon-class submarine
+Upholder sınıfı|GB|||Upholder/Victoria-class submarine
+Daring sınıfı (1949)|GB|||Daring-class destroyer (1949)
+Battle sınıfı|GB|||Battle-class destroyer
+Albion sınıfı|GB|||Albion-class landing platform dock
+HMS Ocean|GB|||HMS Ocean (L12)
+Hunt sınıfı|GB|||Hunt-class mine countermeasures vessel
+Dreadnought (1906)|GB|||HMS Dreadnought (1906)
+Sverdlov sınıfı|SU|||Sverdlov-class cruiser
+Kynda sınıfı|SU|||Kynda-class cruiser
+Kresta I|SU|||Kresta I-class cruiser
+Kresta II|SU|||Kresta II-class cruiser
+Kara sınıfı|SU|||Kara-class cruiser
+Moskva helikopter gemisi|SU|||Moskva-class helicopter carrier
+Kotlin sınıfı|SU|||Kotlin-class destroyer
+Skoryy sınıfı|SU|||Skoryy-class destroyer
+Riga sınıfı|SU|||Riga-class frigate
+Whiskey sınıfı|SU|||Whiskey-class submarine
+Zulu sınıfı|SU|||Zulu-class submarine
+Foxtrot sınıfı|SU|||Foxtrot-class submarine
+Tango sınıfı|SU|||Tango-class submarine
+November sınıfı|SU|||November-class submarine
+Victor sınıfı|SU|||Victor-class submarine
+Charlie sınıfı|SU|||Charlie-class submarine
+Yankee sınıfı|SU|||Yankee-class submarine
+Sierra sınıfı|SU|||Sierra-class submarine
+Golf sınıfı|SU|||Golf-class submarine
+Hotel sınıfı|SU|||Hotel-class submarine
+Osa hücumbot|SU|||Osa-class missile boat
+Komar sınıfı|SU|||Komar-class missile boat
+Nanuchka sınıfı|SU|||Nanuchka-class corvette
+Tarantul sınıfı|SU|||Tarantul-class corvette
+Ivan Rogov sınıfı|SU|||Ivan Rogov-class landing ship
+Zubr sınıfı|SU|||Zubr-class LCAC
+Type 091|CN|||Type 091 submarine
+Type 092|CN|||Type 092 submarine
+Type 022|CN|||Type 022 missile boat
+Type XXI|DE|||Type XXI submarine
+Type VII U-bot|DE|||Type VII submarine
+Type IX U-bot|DE|||Type IX submarine
+Baden-Württemberg sınıfı|DE|||F125-class frigate
+Braunschweig sınıfı|DE|||Braunschweig-class corvette
+Clemenceau sınıfı|FR|||Clemenceau-class aircraft carrier
+Jeanne d'Arc|FR|||French cruiser Jeanne d'Arc (1961)
+Redoutable denizaltı|FR|||Redoutable-class submarine
+Rubis sınıfı|FR|||Rubis-class submarine
+Daphné sınıfı|FR|||Daphné-class submarine
+Aquitaine sınıfı|FR|||FREMM multipurpose frigate
+Vittorio Veneto|IT|||Italian cruiser Vittorio Veneto
+Minerva sınıfı|IT|||Minerva-class corvette
+Thaon di Revel sınıfı|IT|||Thaon di Revel-class offshore patrol vessel
+Príncipe de Asturias|ES|||Spanish aircraft carrier Príncipe de Asturias
+Haruna sınıfı|JP|||Haruna-class destroyer
+Shirane sınıfı|JP|||Shirane-class destroyer
+Maya sınıfı|JP|||Maya-class destroyer
+Asahi sınıfı|JP|||Asahi-class destroyer
+Harushio sınıfı|JP|||Harushio-class submarine
+MİLGEM|TR|||MILGEM project
+Yavuz sınıfı|TR|||Yavuz-class frigate
+Barbaros sınıfı|TR|||Barbaros-class frigate
+Gabya sınıfı|TR|||G-class frigate
+Gür sınıfı|TR|||Gür-class submarine
+Preveze sınıfı|TR|||Preveze-class submarine
+Holland sınıfı|NL|||Holland-class offshore patrol vessel
+Rotterdam gemisi|NL|||HNLMS Rotterdam (L800)
+Visby sınıfı|SE|||Visby-class corvette
+Skjold sınıfı|NO|||Skjold-class corvette
+Hamina sınıfı|FI|||Hamina-class missile boat
+Sa'ar 5|IL|||Sa'ar 5-class corvette
+Sa'ar 6|IL|||Sa'ar 6-class corvette
+São Paulo gemisi|BR|||Brazilian aircraft carrier São Paulo

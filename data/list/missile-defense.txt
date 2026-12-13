@@ -109,3 +109,48 @@ Bofors 40 mm|SE|||Bofors 40 mm L/60 gun
 Oerlikon GDF|CH|||Oerlikon 35 mm twin cannon
 Flakpanzer Gepard|DE|||
 MANTIS|DE|||MANTIS (air defence system)
+#kaynak wiki
+#tur Füze / hava savunma sistemi
+Sentinel radarı|US|||AN/MPQ-64 Sentinel
+AN/TPY-2|US|||AN/TPY-2 transportable radar
+AN/SPY-1|US|||AN/SPY-1
+AN/FPS-115 PAVE PAWS|US|||PAVE PAWS
+Sprint|US|||Sprint (missile)
+Spartan|US|||LIM-49 Spartan
+Safeguard|US|||Safeguard Program
+M163 Vulcan|US|||M163 VADS
+M42 Duster|US|||M42 Duster
+M247 Sergeant York|US|||
+ZSU-23-4 Shilka|SU|||ZSU-23-4 Shilka
+ZSU-57-2|SU|||
+ZU-23-2|SU|||
+ZPU|SU|||ZPU
+S-60|SU|||57 mm AZP S-60
+A-35|SU|||A-35 anti-ballistic missile system
+A-135|SU|||A-135 anti-ballistic missile system
+Nebo-M|RU|||Nebo-M
+S-300F|RU|||S-300F
+A-235|RU|||A-235 anti-ballistic missile system
+Flak 38|DE|||2 cm Flak 30/38/Flakvierling
+Ozelot|DE|||LeFlaSys
+AMX-13 DCA|FR|||AMX-13 DCA
+Marksman|GB|||Marksman anti-aircraft system
+Tracked Rapier|GB|||Tracked Rapier
+Skyguard|IT|||Skyguard
+OTOMATIC|IT|||Otomatic
+SIDAM 25|IT|||SIDAM 25
+Iron Beam|IL|||
+Barak MX|IL|||Barak MX
+Green Pine|IL|||EL/M-2080 Green Pine
+HQ-6|CN|||LY-60
+LD-2000|CN|||LD-2000
+Type 95 SPAAG|CN|||Type 95 SPAAG
+Type 87 SPAAG|JP|||Type 87 self-propelled anti-aircraft gun
+Lvkv 90|SE|||Lvkv 90
+RBS 23|SE|||RBS 23
+K30 Biho|KR|||K30 Biho
+Ashoka PAD|IN|||Prithvi Air Defence
+AAD|IN|||Advanced Air Defence
+Bavar-373|IR|||
+Khordad 15|IR|||Khordad 15 (air defense system)
+Raad|IR|||Raad (air defense system)

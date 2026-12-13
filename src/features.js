@@ -27,6 +27,13 @@ function getRecent() {
   try { localStorage.setItem("recent", JSON.stringify([id, ...getRecent().filter(x => x !== id)].slice(0, 4))); } catch (e) {}
 })();
 document.addEventListener("click", async e => {
+  const reason = e.target.closest("[data-report] button");
+  if (reason) {
+    const box = reason.closest("[data-report]");
+    let ok = false;
+    try { ok = (await fetch("/api/report", { method: "POST", body: JSON.stringify({ id: box.dataset.report, reason: reason.value }) })).ok; } catch (err) {}
+    box.innerHTML = `<summary>${ok ? "Teşekkürler, bildirildi" : "Gönderilemedi, sayfayı yenileyip tekrar dene"}</summary>`;
+  }
   const fav = e.target.closest("[data-fav]");
   if (fav) {
     const list = getFavorites(), id = fav.dataset.fav;

@@ -12,9 +12,16 @@ Views.home = app => {
     <div id="rest">
       <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
       <h2>Öne çıkanlar</h2><div class="rail">${DB.systems.filter(s => s.featured).map(slide).join("")}</div>
+      <div id="popular"></div>
       <h2>Kategoriler</h2>${domains}
       ${recent.length ? `<h2>Son baktıkların</h2>${U.cards(recent)}` : ""}
     </div>`;
+  // Son 30 günde en çok açılan sistemler.
+  fetch("/api/stats").then(r => r.ok ? r.json() : null).then(data => {
+    const top = data ? data.pages.map(p => U.find(p.path.replace("/sistem-", ""))).filter(Boolean).slice(0, 4) : [];
+    const box = app.querySelector("#popular");
+    if (box && top.length >= 3) box.innerHTML = "<h2>Çok bakılanlar</h2>" + U.cards(top);
+  }).catch(() => {});
   app.querySelector("#random").onclick = () => {
     location.href = "/sistem-" + DB.systems[Math.floor(Math.random() * DB.systems.length)].id;
   };

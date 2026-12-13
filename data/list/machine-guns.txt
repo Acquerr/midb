@@ -108,3 +108,22 @@ PPD-40|SU|||PPD-40
 MMT-76|TR||MKEK|
 PMT-76|TR||MKEK|
 SAR 109T|TR||Sarsılmaz|
+#kaynak wiki
+#tur Makineli tüfek
+M240|US|||M240 machine gun
+M250|US|||XM250
+M134 Minigun|US|||
+Mk 48|US|||Mk 48 machine gun
+MG 34|DE|||
+MG 42|DE|||
+Rheinmetall MG 3|DE|||MG 3
+RPK|SU|||
+RPK-74|SU|||
+RPD|SU|||RPD machine gun
+SG-43 Goryunov|SU|||
+NSV|SU|||NSV machine gun
+PKP Pecheneg|RU|||
+QJY-88|CN|||
+QJZ-89|CN|||
+L7A2|GB|||L7 GPMG
+IMI Negev NG7|IL|||

@@ -7,6 +7,7 @@ function chart(el, rows) {
 const tally = list => Object.entries(list.reduce((sum, key) => (sum[key] = (sum[key] || 0) + 1, sum), {})).sort((a, b) => b[1] - a[1]);
 const kpis = (el, rows) => el.innerHTML = rows.map(([label, n]) => `<div><b>${esc(n)}</b><span>${esc(label)}</span></div>`).join("");
 
+const views = {}; // sistem kimliği → son 30 günde görüntülenme
 let deployTimer;
 async function deployStatus() {
   clearTimeout(deployTimer);
@@ -48,6 +49,8 @@ async function visitorStats() {
     $("days").querySelectorAll("i").forEach((bar, k) => bar.style.height = days[k].views / max * 75 + "%");
     $("visitNote").textContent = `Toplam ${v.total.views} sayfa görüntüleme. Sütunlar günlük görüntüleme. Giriş yaptığın cihaz sayılmaz.`;
     const title = path => path === "/" ? "Ana sayfa" : (site.systems.find(s => "/sistem-" + s.id === path) || { name: path }).name;
+    v.pages.forEach(p => views[p.path.replace("/sistem-", "")] = p.views);
+    list();
     chart($("pages"), v.pages.slice(0, 10).map(p => [title(p.path), p.views]));
   } catch (e) {
     $("visitNote").textContent = "Ziyaret sayacı yanıt vermiyor (" + e.message + ").";
@@ -110,4 +113,5 @@ async function loadPanel() {
   }
   refresh();
   visitorStats();
+  reportList();
 }

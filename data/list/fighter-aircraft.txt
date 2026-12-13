@@ -255,3 +255,61 @@ Avro Canada CF-105 Arrow|CA|||
 Atlas Cheetah|ZA|||
 Aero L-39 Albatros|CZ|||
 Aero L-159 Alca|CZ|||
+#kaynak wiki
+#tur Savaş uçağı
+P-6 Hawk|US|||Curtiss P-6 Hawk
+F4B|US|||Boeing P-12
+F3F|US|||Grumman F3F
+F7F Tigercat|US|||Grumman F7F Tigercat
+P-82 Twin Mustang|US|||North American F-82 Twin Mustang
+P-59 Airacomet|US|||Bell P-59 Airacomet
+XB-42 Mixmaster|US|||Douglas XB-42 Mixmaster
+OV-10 Bronco|US|||North American Rockwell OV-10 Bronco
+A-29 Super Tucano|US|||Embraer EMB 314 Super Tucano
+T-38 Talon|US|||Northrop T-38 Talon
+X-32|US|||Boeing X-32
+Hawker Fury|GB|||
+Gloster Gauntlet|GB|||
+Bristol Bulldog|GB|||
+Westland Whirlwind|GB|||Westland Whirlwind (fighter)
+Fairey Flycatcher|GB|||
+Sopwith Camel|GB|||
+Royal Aircraft Factory S.E.5|GB|||
+Sopwith Pup|GB|||
+Sopwith Snipe|GB|||
+BAE Hawk|GB|||BAE Systems Hawk
+SPAD S.XIII|FR|||
+Nieuport 17|FR|||
+Potez 630|FR|||
+Dassault MD 450|FR|||
+Fokker Dr.I|DE|||
+Fokker D.VII|DE|||
+Albatros D.III|DE|||
+Heinkel He 51|DE|||
+Arado Ar 68|DE|||
+Dornier Do 27|DE|||
+Alpha Jet|DE|||Dassault/Dornier Alpha Jet
+Polikarpov I-15|SU|||
+Polikarpov I-153|SU|||
+MiG-AT|SU|||Mikoyan MiG-AT
+Yak-130|SU|||Yakovlev Yak-130
+Mikoyan 1.44|SU|||Mikoyan Project 1.44
+Su-47|SU|||Sukhoi Su-47
+Su-37|SU|||Sukhoi Su-37
+Fiat CR.32|IT|||
+Fiat CR.42|IT|||
+Aermacchi MB-339|IT|||
+SIAI-Marchetti SF.260|IT|||
+Kawasaki Ki-10|JP|||
+Nakajima A6M2-N|JP|||
+Mitsubishi X-2|JP|||Mitsubishi X-2 Shinshin
+Kawasaki T-4|JP|||
+Saab J 22|SE|||FFVS J 22
+Soko J-22 Orao|YU|||
+Soko G-4 Super Galeb|YU|||
+FMA IA 58 Pucará|AR|||
+FMA IA 63 Pampa|AR|||
+Hongdu JL-8|CN|||Hongdu JL-8
+Hongdu L-15|CN|||Hongdu JL-10
+Embraer EMB 312 Tucano|BR|||
+PZL I-22 Iryda|PL|||

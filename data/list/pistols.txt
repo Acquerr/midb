@@ -66,3 +66,24 @@ SAR 9|TR||Sarsılmaz|Sarsılmaz SAR 9
 Canik TP9|TR||Canik|
 Sarsılmaz Kılınç 2000|TR||Sarsılmaz|Sarsılmaz Kılınç 2000
 Yavuz 16|TR||Girsan, MKEK|
+#kaynak wiki
+#tur Tabanca
+Glock 26|AT|||
+Glock 21|AT|||
+Colt Python|US|||
+Desert Eagle|US|||IMI Desert Eagle
+MP-443 Grach|RU|||
+GSh-18|RU|||
+SR-1 Vektor|RU|||
+TT-33|SU|||TT pistol
+PSS silent pistol|SU|||
+CZ P-10 C|CZ|||
+Walther PP|DE|||
+Walther PDP|DE|||
+HK VP9|DE|||Heckler & Koch VP9
+Beretta APX|IT|||
+Beretta 8000|IT|||
+FN FNP|BE|||
+QSZ-92|CN|||
+PB wz. 64|PL|||P-64 CZAK
+P-83 Wanad|PL|||

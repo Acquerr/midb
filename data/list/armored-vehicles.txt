@@ -111,3 +111,109 @@ BMC Vuran|TR||BMC|
 Nurol Ejder|TR||Nurol|
 Otokar Cobra|TR||Otokar|
 Otokar Cobra II|TR||Otokar|
+#kaynak wiki
+#tur Zırhlı araç
+BMP-1|SU|||
+BMP-2|SU|||
+BTR-40|SU|||
+BTR-50|SU|||
+BTR-60|SU|||
+BTR-70|SU|||
+BTR-152|SU|||
+BRDM-1|SU|||
+BRDM-2|SU|||
+BMD-1|SU|||
+BMP-3|RU|||
+BTR-82A|RU|||
+BTR-90|RU|||
+Kurganets-25|RU|||
+Bumerang|RU|||VPK-7829 Bumerang
+T-15 Armata|RU|||T-15 (Armata)
+BMPT Terminator|RU|||
+AAV-7A1|US|||Assault Amphibious Vehicle
+M-ATV|US|||Oshkosh M-ATV
+JLTV|US|||Joint Light Tactical Vehicle
+Cougar MRAP|US|||Cougar (vehicle)
+M3 half-track|US|||M3 half-track
+Warrior|GB|||Warrior tracked armoured vehicle
+FV432|GB|||
+Ajax|GB|||Ajax (vehicle)
+Saxon|GB|||Saxon (vehicle)
+Universal Carrier|GB|||
+Marder|DE|||Marder (IFV)
+Puma IFV|DE|||Puma (German infantry fighting vehicle)
+TPz Fuchs|DE|||
+Wiesel|DE|||Wiesel AWC
+Fennek|DE|||
+Sd.Kfz. 251|DE|||
+Sd.Kfz. 250|DE|||
+Pbv 302|SE|||
+ZBD-04|CN|||
+ZBD-05|CN|||
+ZBL-08|CN|||ZBL-08
+VBCI|FR|||
+VAB|FR|||Véhicule de l'Avant Blindé
+Griffon|FR|||Griffon (armoured vehicle)
+Jaguar EBRC|FR|||
+Panhard AML|FR|||
+AMX-10P|FR|||
+K21|KR|||K21 (infantry fighting vehicle)
+Type 89 IFV|JP|||Type 89 IFV
+Type 96 APC|JP|||Type 96 armored personnel carrier
+BMR-600|ES|||
+Ratel|ZA|||Ratel IFV
+Casspir|ZA|||
+RG-31 Nyala|ZA|||
+FNSS Tulpar|TR|||Tulpar (IFV)
+Otokar Arma|TR|||
+BMC Amazon|TR|||
+#kaynak wiki
+#tur Zırhlı araç
+M59|US|||M59 armored personnel carrier
+M75|US|||M75 armored personnel carrier
+LVTP-5|US|||
+M88|US|||M88 recovery vehicle
+M1117|US|||M1117 armored security vehicle
+M1126 Buffalo|US|||Buffalo (mine protected vehicle)
+M8 Greyhound|US|||
+M20|US|||M20 armored utility car
+M5 half-track|US|||
+Daimler Armoured Car|GB|||
+AEC Armoured Car|GB|||
+Humber Armoured Car|GB|||
+Daimler Dingo|GB|||Daimler Dingo
+Coventry Armoured Car|GB|||
+Saracen|GB|||Alvis Saracen
+FV103 Spartan|GB|||
+FV105 Sultan|GB|||
+Mastiff|GB|||Mastiff (vehicle)
+Foxhound|GB|||Foxhound (vehicle)
+Panther CLV|GB|||Panther Command and Liaison Vehicle
+Panhard EBR|FR|||
+Panhard VBL|FR|||
+Panhard ERC 90|FR|||ERC 90 Sagaie
+Serval|FR|||VBMR-L Serval
+Sd.Kfz. 222|DE|||Leichter Panzerspähwagen
+Sd.Kfz. 234|DE|||Sd.Kfz. 234
+Schützenpanzer Lang HS.30|DE|||
+Schützenpanzer SPz 11-2|DE|||Schützenpanzer SPz 11-2 Kurz
+Condor APC|DE|||Condor (armoured personnel carrier)
+Dingo ATF|DE|||ATF Dingo
+BA-10|SU|||
+BA-20|SU|||
+BA-64|SU|||
+BTR-D|SU|||
+MOWAG Roland|CH|||
+OT-810|CZ|||
+EE-9 Cascavel|BR|||
+EE-11 Urutu|BR|||
+Eland|ZA|||Eland Mk7
+Rooikat|ZA|||
+Buffel|ZA|||
+RG-19|ZA|||RG-19
+Centauro|IT|||B1 Centauro
+Autoblinda 41|IT|||AB 41
+Otter Light Armoured Car|CA|||
+Fox Armoured Car|CA|||Fox armoured car
+39M Csaba|HU|||
+Terrängbil m/42|SE|||

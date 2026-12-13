@@ -97,3 +97,54 @@ Soltam M-71|IL|||Soltam M-71
 #tur Topçu sistemi
 Boran|TR||MKE|Boran (howitzer)
 T-107 ÇNRA|TR||Roketsan|T-107 (multiple rocket launcher)
+#kaynak wiki
+#tur Topçu / roket sistemi
+M270 MLRS|US|||M270 Multiple Launch Rocket System
+M110 howitzer|US|||
+M107 self-propelled gun|US|||
+M119|US|||M119 howitzer
+BM-21 Grad|SU|||
+BM-27 Uragan|SU|||
+BM-30 Smerch|SU|||
+2S1 Gvozdika|SU|||
+2S3 Akatsiya|SU|||
+2S4 Tyulpan|SU|||
+2S5 Giatsint-S|SU|||
+2S7 Pion|SU|||
+2S9 Nona|SU|||
+D-30|SU|||122 mm howitzer 2A18 (D-30)
+MT-12|SU|||T-12 antitank gun
+ZiS-3|SU|||76 mm divisional gun M1942 (ZiS-3)
+TOS-1|RU|||
+2S19 Msta|RU|||
+2S35 Koalitsiya-SV|RU|||
+Tornado MLRS|RU|||Tornado (multiple rocket launcher)
+2S31 Vena|RU|||
+PHL-03|CN|||
+PHL-16|CN|||PCL191
+PLZ-05|CN|||
+PLZ-45|CN|||PLZ-45
+Type 63 MLRS|CN|||Type 63 multiple rocket launcher
+T-122 Sakarya|TR|||T-122 Sakarya
+TRG-300 Kaplan|TR|||
+Nebelwerfer|DE|||
+8.8 cm Flak|DE|||8.8 cm Flak 18/36/37/41
+AS-90|GB|||
+FV433 Abbot|GB|||
+QF 6-pounder|GB|||Ordnance QF 6-pounder
+QF 17-pounder|GB|||Ordnance QF 17-pounder
+K9 Thunder|KR|||K9 Thunder
+K239 Chunmoo|KR|||
+Type 99 155 mm|JP|||Type 99 155 mm self-propelled howitzer
+Type 75 155 mm|JP|||Type 75 155 mm self-propelled howitzer
+AMX 30 AuF1|FR|||GCT 155mm
+AMX Mk F3|FR|||
+Palmaria|IT|||Palmaria (howitzer)
+Bandkanon 1|SE|||
+RM-70|CZ|||RM-70 multiple rocket launcher
+PULS|IL|||PULS (multiple rocket launcher)
+LAR-160|IL|||
+Pinaka|IN|||Pinaka multi-barrel rocket launcher
+ASTROS II|BR|||
+M-77 Oganj|YU|||
+WR-40 Langusta|PL|||

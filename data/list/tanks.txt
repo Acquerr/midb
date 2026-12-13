@@ -156,3 +156,78 @@ Toldi|HU|||Toldi (tank)
 Ram|CA|||Ram tank
 Sentinel|AU|||Sentinel tank
 Nahuel|AR|||Nahuel DL 43
+#kaynak wiki
+#tur Tank
+M41 Walker Bulldog|US|||
+M103|US|||M103 (heavy tank)
+M551 Sheridan|US|||
+M10 Booker|US|||
+IS-3|SU|||
+PT-76|SU|||
+T-10|SU|||T-10 tank
+BT-7|SU|||
+T-50|SU|||T-50 tank
+SU-76|SU|||
+SU-85|SU|||
+SU-122|SU|||
+Jagdpanther|DE|||
+Jagdtiger|DE|||
+Marder III|DE|||
+Nashorn|DE|||
+Hetzer|DE|||Hetzer
+Jagdpanzer IV|DE|||
+Challenger 3|GB|||
+Conqueror|GB|||Conqueror (tank)
+Charioteer|GB|||Charioteer (tank)
+Archer tank destroyer|GB|||Archer (tank destroyer)
+Achilles|GB|||M10 tank destroyer
+AMX-13|FR|||
+ARL 44|FR|||
+AMX-50|FR|||
+AMX-10 RC|FR|||
+Semovente 75/18|IT|||Semovente da 75/18
+Stridsvagn 74|SE|||
+Stridsvagn 122|SE|||
+Stridsvagn m/42|SE|||
+Type 62|CN|||
+Type 63|CN|||
+Type 69|CN|||
+Type 80|CN|||
+Type 96|CN|||
+Type 15|CN|||Type 15 tank
+Type 16 MCV|JP|||Type 16 maneuver combat vehicle
+Zulfiqar|IR|||Zulfiqar (tank)
+Karrar|IR|||Karrar (tank)
+Chonma-ho|KP|||
+Pokpung-ho|KP|||
+TKS|PL|||
+TR-85|RO|||
+TR-580|RO|||
+M-84|YU|||
+M-95 Degman|YU|||
+Zorawar|IN|||Zorawar light tank
+SK-105 Kürassier|AT|||
+#kaynak wiki
+#tur Tank
+M5 Stuart|US|||M5 Stuart
+T28 süper ağır tank|US|||T28 Super Heavy Tank
+T95 orta tank|US|||T95 medium tank
+Mark I tank|GB|||Mark I tank
+Mark IV tank|GB|||Mark IV tank
+Mark V tank|GB|||Mark V tank
+Medium Mark A Whippet|GB|||
+Mark VIII (Liberty)|GB|||Mark VIII (tank)
+Schneider CA1|FR|||
+Saint-Chamond|FR|||Saint-Chamond (tank)
+A7V|DE|||A7V
+E-100|DE|||Panzerkampfwagen E-100
+Sturer Emil|DE|||
+T-18|SU|||T-18 tank
+T-37A|SU|||T-37 tank
+T-38|SU|||T-38 tank
+T-40|SU|||T-40 tank
+SMK|SU|||SMK tank
+T-100|SU|||T-100 tank
+Object 279|SU|||Object 279
+IS-4|SU|||
+IS-7|SU|||
