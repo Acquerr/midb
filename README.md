@@ -12,7 +12,7 @@
 ## Yönetim paneli
 `/admin` adresinde. Değişiklikler `data/edits.json` dosyasına yazılır.
 
-Kendi şifrenle giriş için Cloudflare'de iki "Secret" ekle: `ADMIN_PASSWORD` (en az 10 karakter) ve `GITHUB_TOKEN` (yalnızca bu depoya Contents okuma/yazma izni). Değerleri depoya yazma.
+Giriş, yalnızca bu depoya yazma izni olan GitHub anahtarıyla yapılır. Anahtarı depoya yazma.
 
 Görseli veya açıklaması bulunamayan sistem yayınlanmaz.
 

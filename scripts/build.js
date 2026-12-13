@@ -107,7 +107,7 @@ fs.mkdirSync("dist");
 for (const f of fs.readdirSync("assets")) fs.copyFileSync("assets/" + f, "dist/" + f);
 fs.writeFileSync("dist/systems.js", data);
 fs.writeFileSync("dist/admin.json", JSON.stringify(admin));
-fs.copyFileSync("styles/style.css", "dist/style.css");
+for (const f of fs.readdirSync("styles")) fs.copyFileSync("styles/" + f, "dist/" + f);
 for (const f of fs.readdirSync("src")) fs.copyFileSync("src/" + f, "dist/" + f);
 
 fs.writeFileSync("dist/index.html", page("Military Intelligence Database", "Askeri teknolojiler için kaynaklı Türkçe bilgi ansiklopedisi.",

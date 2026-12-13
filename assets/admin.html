@@ -2,60 +2,107 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https: data:; manifest-src 'self'">
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Yönetim paneli</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/icon.png"></head>
-<body><header class="top"><a class="brand" href="/">MilIntel</a><span>Yönetim</span></header>
-<main>
-  <h1>Yönetim paneli</h1>
-  <h2>Site durumu</h2>
-  <div class="facts" id="stats"></div>
-  <p id="built" class="muted"></p>
-  <div id="deploy" class="box">Yayın durumu yükleniyor…</div>
+<title>Yönetim paneli</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css"><link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png"></head>
+<body class="admin">
 
-  <h2>Ziyaretçiler</h2>
-  <div class="facts" id="visits"></div>
-  <p class="muted" id="visitNote">Yükleniyor…</p>
-  <details><summary>Son 14 gün</summary><div class="days" id="days"></div></details>
-  <details><summary>En çok bakılan sayfalar (30 gün)</summary><div id="pages"></div></details>
-
-  <h2>İçerik</h2>
-  <details><summary>Kategorilere göre</summary><div class="days" id="byCategory"></div></details>
-  <details><summary>Ülkelere göre (ilk 15)</summary><div class="days" id="byCountry"></div></details>
-
-  <h2>Giriş</h2>
+<main id="gate">
+  <img src="/icon.png" alt="" width="72" height="72">
+  <h1>Yönetim</h1>
   <form id="login" class="stack">
-    <input type="text" name="username" value="Acquerr" autocomplete="username" aria-label="Kullanıcı adı">
-    <input type="password" id="token" autocomplete="current-password" placeholder="Şifre" aria-label="Şifre">
+    <input type="text" name="username" value="Acquerr" autocomplete="username" hidden>
+    <div class="secret"><input type="password" id="token" autocomplete="current-password" placeholder="GitHub anahtarı (github_pat_…)" aria-label="GitHub anahtarı"><button type="button" id="peek">Göster</button></div>
     <button class="primary">Giriş yap</button>
   </form>
-  <details><summary>Şifre nasıl belirlenir?</summary>
-    <p>1. GitHub anahtarı al: github.com → Settings → Developer settings → Fine-grained tokens → yalnızca Acquerr/midb, Contents: Read and write.</p>
-    <p>2. dash.cloudflare.com → Workers &amp; Pages → midb → Settings → Variables and Secrets → Add. Tür olarak "Secret" seç.</p>
-    <p>3. İki kayıt ekle: ADMIN_PASSWORD (kendi şifren, en az 10 karakter) ve GITHUB_TOKEN (1. adımdaki anahtar). Sonra Deploy'a bas.</p>
-    <p>Şifreni ve anahtarını kimseyle paylaşma.</p>
+  <p id="gateMsg" role="status"></p>
+  <details><summary>Anahtar nasıl alınır?</summary>
+    <p>github.com → Settings → Developer settings → Fine-grained tokens → yalnızca Acquerr/midb, Contents: Read and write.</p>
+    <p>iPhone'un şifre kaydetme önerisini kabul edersen her seferinde yazmazsın. Anahtarı kimseyle paylaşma.</p>
   </details>
-  <p id="msg" role="status"></p>
-
-  <section id="panel" hidden>
-    <h2>Duyuru</h2>
-    <form id="announce" class="stack">
-      <input id="announcement" maxlength="200" placeholder="Tüm sayfalarda görünecek kısa yazı (boş: yok)" aria-label="Duyuru">
-      <button class="primary">Duyuruyu kaydet</button>
-    </form>
-    <h2>Araçlar</h2>
-    <div class="actions">
-      <button type="button" id="mine">Değişikliklerim</button>
-      <button type="button" id="rebuild">Yeniden yayınla</button>
-      <button type="button" id="backup">Yedek indir</button>
-    </div>
-    <h2>Sistem düzenle</h2>
-    <div class="stack">
-      <input type="search" id="find" placeholder="Sistem adı yaz" aria-label="Sistem ara">
-      <select id="filter" aria-label="Duruma göre süz"><option value="">Tüm durumlar</option><option>Yayında</option><option value="Yayınlanmadı">Yayınlanmadı (eklediklerim)</option><option>Elle gizlendi</option><option>Değiştirildi</option></select>
-      <button type="button" id="new">Yeni sistem ekle</button>
-    </div>
-    <div id="results"></div>
-    <form id="edit" class="stack" hidden></form>
-  </section>
+  <a class="muted" href="/">Siteye dön</a>
 </main>
+
+<div id="panel" hidden>
+  <header class="top"><h1 id="title">Özet</h1><a class="btn small" href="/" target="_blank" rel="noopener">Siteyi aç</a></header>
+  <main>
+    <section data-view="home">
+      <div class="status" id="deploy">Yayın durumu yükleniyor…</div>
+      <div class="kpis" id="stats"></div>
+      <p class="muted" id="built"></p>
+      <h2>Ziyaretler</h2>
+      <div class="kpis" id="visits"></div>
+      <div class="columns" id="days"></div>
+      <p class="muted" id="visitNote">Yükleniyor…</p>
+      <h2>En çok bakılanlar</h2>
+      <div class="group pad" id="pages"></div>
+      <h2>Kategoriler</h2>
+      <div class="group pad" id="byCategory"></div>
+      <h2>Ülkeler</h2>
+      <div class="group pad" id="byCountry"></div>
+    </section>
+
+    <section data-view="systems" hidden>
+      <input type="search" id="find" placeholder="Sistem, ülke veya üretici ara" aria-label="Sistem ara">
+      <div class="chips" id="chips">
+        <button type="button" data-f="" aria-pressed="true">Tümü</button>
+        <button type="button" data-f="live">Yayında</button>
+        <button type="button" data-f="hidden">Gizli</button>
+        <button type="button" data-f="featured">Öne çıkan</button>
+        <button type="button" data-f="changed">Değiştirdiklerim</button>
+        <button type="button" data-f="waiting">Eksik veya bekleyen</button>
+      </div>
+      <div class="pair">
+        <select id="category" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
+        <select id="sort" aria-label="Sıralama"><option value="name">Ada göre</option><option value="new">En yeni yıl</option><option value="old">En eski yıl</option></select>
+      </div>
+      <div class="listhead"><span id="count"></span><button type="button" class="small" id="select">Seç</button></div>
+      <div class="group" id="results"></div>
+      <button type="button" id="more" hidden>Daha fazla göster</button>
+      <div class="bulk" id="bulk" hidden>
+        <b id="picked"></b>
+        <button type="button" data-bulk="hide">Gizle</button>
+        <button type="button" data-bulk="show">Göster</button>
+        <button type="button" data-bulk="feature">Öne çıkar</button>
+        <button type="button" data-bulk="unfeature">Öne çıkarmayı kaldır</button>
+      </div>
+    </section>
+
+    <section data-view="settings" hidden>
+      <h2>Duyuru</h2>
+      <form id="announce" class="stack">
+        <input id="announcement" maxlength="200" placeholder="Tüm sayfalarda görünecek kısa yazı (boş: yok)" aria-label="Duyuru">
+        <p class="notice" id="noticePreview" hidden></p>
+        <button class="primary">Duyuruyu kaydet</button>
+      </form>
+      <h2>Yayın</h2>
+      <div class="group menu">
+        <button type="button" id="rebuild">Siteyi yeniden yayınla<small>Görseller ve açıklamalar tekrar aranır</small></button>
+        <button type="button" id="mine">Değiştirdiklerim<small id="mineCount"></small></button>
+      </div>
+      <h2>Veriler</h2>
+      <div class="group menu">
+        <button type="button" id="backup">Yedek indir<small>Panelden yaptığın tüm değişiklikler</small></button>
+        <button type="button" id="restore">Yedekten geri yükle<small>Mevcut değişikliklerin yerine geçer</small></button>
+        <button type="button" id="csv">Sistem listesini indir<small>Excel veya Numbers ile açılır</small></button>
+      </div>
+      <input type="file" id="file" accept="application/json,.json" hidden>
+      <h2>Oturum</h2>
+      <div class="group menu"><button type="button" id="logout">Çıkış yap</button></div>
+    </section>
+  </main>
+
+  <p id="msg" role="status" hidden></p>
+  <nav class="tabs">
+    <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Özet</button>
+    <button type="button" data-tab="systems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Sistemler</button>
+    <button type="button" id="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Yeni ekle</button>
+    <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg>Ayarlar</button>
+  </nav>
+</div>
+
+<dialog id="sheet"><form id="edit" novalidate></form></dialog>
+
 <script src="/admin.js"></script>
+<script src="/admin-home.js"></script>
+<script src="/admin-systems.js"></script>
+<script src="/admin-editor.js"></script>
 </body></html>
