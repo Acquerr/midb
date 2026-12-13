@@ -9,6 +9,9 @@
 | `assets/` | Simge ve uygulama bilgisi |
 | `scripts/` | Sayfaları üreten `build.js` |
 
+## Yönetim paneli
+`/admin` adresinde. Değişiklikler `data/edits.json` dosyasına yazılır.
+
 ## Yeni sistem ekleme
 `data/` içindeki ilgili kategori dosyasına bir satır ekle ve kaydet:
 

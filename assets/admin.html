@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https: data:; manifest-src 'self'">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yönetim paneli</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/icon.png"></head>
+<body><header class="top"><a class="brand" href="/">MilIntel</a><span>Yönetim</span></header>
+<main>
+  <h1>Yönetim paneli</h1>
+  <h2>Site durumu</h2>
+  <div class="facts" id="stats"></div>
+  <p id="built" class="muted"></p>
+  <div id="deploy" class="box">Yayın durumu yükleniyor…</div>
+
+  <h2>Giriş</h2>
+  <form id="login" class="stack">
+    <input type="text" name="username" value="Acquerr" autocomplete="username" aria-label="Kullanıcı adı">
+    <input type="password" id="token" autocomplete="current-password" placeholder="GitHub anahtarı (github_pat_…)" aria-label="GitHub anahtarı">
+    <button class="primary">Giriş yap</button>
+  </form>
+  <details><summary>Anahtar nasıl alınır?</summary>
+    <p>github.com → profil resmi → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</p>
+    <p>"Repository access": Only select repositories → Acquerr/midb. "Permissions": Repository permissions → Contents → Read and write. Başka izin verme.</p>
+    <p>Anahtar yalnızca bu sayfa açıkken bellekte tutulur. Kimseyle paylaşma.</p>
+  </details>
+  <p id="msg" role="status"></p>
+
+  <section id="panel" hidden>
+    <h2>Sistem düzenle</h2>
+    <div class="stack">
+      <input type="search" id="find" placeholder="Sistem adı yaz" aria-label="Sistem ara">
+      <select id="filter" aria-label="Duruma göre süz"><option value="">Tüm durumlar</option><option>Yayında</option><option>Görsel yok</option><option>Elle gizlendi</option><option>Değiştirildi</option></select>
+      <button type="button" id="new">Yeni sistem ekle</button>
+    </div>
+    <div id="results"></div>
+    <form id="edit" class="stack" hidden></form>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body></html>

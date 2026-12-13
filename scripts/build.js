@@ -1,5 +1,5 @@
 // Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
-const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js");
+const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), applyEdits = require("./apply-edits.js");
 
 (async () => {
 const BASE = "https://midb.aberattascii.workers.dev";
@@ -32,20 +32,36 @@ for (const [cat, text] of LISTS) {
 `;
 const lists = fs.readdirSync("data/list").sort().map(f => [f.replace(".txt", ""), fs.readFileSync("data/list/" + f, "utf8")]);
 catalog += "\nconst LISTS = " + JSON.stringify(lists) + ";" + loader;
+ctx.applyEdits = applyEdits;
+ctx.EDITS = JSON.parse(fs.readFileSync("data/edits.json", "utf8"));
+catalog += "\napplyEdits(CATALOG, EDITS);\n";
 vm.runInContext(catalog + fs.readFileSync("src/core.js", "utf8") + ";this.DB=DB;this.U=U", ctx);
 const { DB, U } = ctx;
 
 const seen = new Set();
 for (const s of DB.systems) {
   if (!/^[a-z0-9-]+$/.test(s.id) || seen.has(s.id)) throw new Error("Geçersiz veya tekrarlanan id: " + s.id);
-  if (!s.name || !s.country || !s.sources.length) throw new Error("Eksik zorunlu alan: " + s.id);
+  if (!s.name || !s.country || (!s.sources.length && !s.added)) throw new Error("Eksik zorunlu alan: " + s.id);
   seen.add(s.id);
 }
 
 // Görseli olmayan sistemler yayından çıkarılır.
 DB.systems.forEach(s => { s.query = U.query(s); });
-const { found, source, errors } = await findImages(DB.systems);
-const hidden = DB.systems.filter(s => !found.has(s.id));
+const active = DB.systems.filter(s => !s.off);
+const { found, source, errors } = await findImages(active.filter(s => !s.img));
+active.filter(s => s.img).forEach(s => found.set(s.id, { src: s.img, ...s.credit }));
+DB.systems.forEach(s => { if (s.off) found.delete(s.id); });
+const hidden = active.filter(s => !found.has(s.id));
+// Yönetim panelinin okuduğu durum ve sistem listesi.
+const admin = {
+  stats: { built: new Date().toISOString(), published: found.size, noImage: hidden.length, off: DB.systems.length - active.length, errors },
+  categories: DB.categories.map(c => ({ id: c.id, name: c.name })),
+  systems: DB.systems.map(s => {
+    const img = found.get(s.id);
+    return { id: s.id, added: s.added, hidden: s.off || undefined, name: s.name, country: s.country, year: s.year || "", maker: s.maker || "", role: s.role || "", range: s.range || "", about: s.about || "", wiki: s.wiki || "", sources: s.sources.slice(0, 1),
+      img: img ? img.src : "", credit: img ? { by: img.by, license: img.license, page: img.page } : {}, status: s.off ? "Elle gizlendi" : img ? "Yayında" : "Görsel yok" };
+  })
+};
 const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.group, systems: c.systems.filter(s => found.has(s.id)).map(s => {
   const { src, page, by, license } = found.get(s.id);
   return { ...s, query: undefined, img: src, credit: { page, by, license } };
@@ -85,6 +101,7 @@ fs.rmSync("dist", { recursive: true, force: true });
 fs.mkdirSync("dist");
 for (const f of fs.readdirSync("assets")) fs.copyFileSync("assets/" + f, "dist/" + f);
 fs.writeFileSync("dist/systems.js", data);
+fs.writeFileSync("dist/admin.json", JSON.stringify(admin));
 fs.copyFileSync("styles/style.css", "dist/style.css");
 for (const f of fs.readdirSync("src")) fs.copyFileSync("src/" + f, "dist/" + f);
 
@@ -119,7 +136,7 @@ for (const s of DB.systems) {
 
 const urls = ["/", ...DB.systems.map(s => `/sistem-${s.id}`)];
 fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
+fs.writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${BASE}/sitemap.xml\n`);
 const summary = `Yayında ${DB.systems.length} sistem. Görsel kaynağı: Wikipedia ${source.wikipedia}, Commons ${source.commons}. Görsel bulunamadığı için gizlenen: ${hidden.length}. Arama hatası: ${errors}.`;
 fs.writeFileSync("dist/durum.html", page("Görsel durumu", summary, `<main><h1>Görsel durumu</h1><p>${summary}</p><h2>Gizlenen sistemler</h2><p>${hidden.map(s => U.esc(s.name)).join(", ") || "Yok"}</p></main>`, ""));
 console.log(summary);

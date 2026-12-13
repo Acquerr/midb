@@ -87,3 +87,12 @@ svg.flag{width:48px;height:52px}
 .flags b{font-size:13px;font-weight:600;line-height:1.25;margin-top:6px}.flags small{color:var(--muted);font-size:12px}
 
 .para{margin-bottom:12px}#more .src{margin-top:12px;color:var(--muted);font-size:13px}
+
+/* Yönetim paneli */
+.stack{display:flex;flex-direction:column;gap:10px}.stack[hidden]{display:none}
+.stack label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.stack label.check{flex-direction:row;align-items:center;font-size:16px;color:var(--text)}.check input{width:22px;height:22px}
+textarea{font:inherit;font-size:16px;background:var(--panel);color:var(--text);border:0;border-radius:12px;padding:11px 14px;width:100%}
+.muted{color:var(--muted);font-size:13px;margin:6px 0}
+.list button.row{display:block;width:100%;text-align:left;border-radius:0;box-shadow:0 .5px 0 var(--line)}.row small{display:block;color:var(--muted)}
+.preview{max-width:100%;max-height:200px;object-fit:contain;border-radius:12px}
