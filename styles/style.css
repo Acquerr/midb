@@ -96,3 +96,6 @@ textarea{font:inherit;font-size:16px;background:var(--panel);color:var(--text);b
 .muted{color:var(--muted);font-size:13px;margin:6px 0}
 .list button.row{display:block;width:100%;text-align:left;border-radius:0;box-shadow:0 .5px 0 var(--line)}.row small{display:block;color:var(--muted)}
 .preview{max-width:100%;max-height:200px;object-fit:contain;border-radius:12px}
+
+.notice{max-width:920px;margin:4px auto 8px;padding:10px 16px;background:var(--panel);border-radius:14px;font-size:14px;width:calc(100% - 40px)}
+.days .bar{grid-template-columns:96px 1fr 44px}

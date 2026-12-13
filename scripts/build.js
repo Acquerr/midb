@@ -54,12 +54,12 @@ DB.systems.forEach(s => { if (s.off) found.delete(s.id); });
 const hidden = active.filter(s => !found.has(s.id));
 // Yönetim panelinin okuduğu durum ve sistem listesi.
 const admin = {
-  stats: { built: new Date().toISOString(), published: found.size, noImage: hidden.length, off: DB.systems.length - active.length, errors },
+  stats: { built: new Date().toISOString(), published: found.size, noImage: hidden.length, off: DB.systems.length - active.length, errors, announcement: String((ctx.EDITS.settings || {}).announcement || "") },
   categories: DB.categories.map(c => ({ id: c.id, name: c.name })),
   systems: DB.systems.map(s => {
     const img = found.get(s.id);
     return { id: s.id, added: s.added, hidden: s.off || undefined, name: s.name, country: s.country, year: s.year || "", maker: s.maker || "", role: s.role || "", range: s.range || "", about: s.about || "", wiki: s.wiki || "", sources: s.sources.slice(0, 1),
-      img: img ? img.src : "", credit: img ? { by: img.by, license: img.license, page: img.page } : {}, status: s.off ? "Elle gizlendi" : img ? "Yayında" : "Görsel yok" };
+      img: img ? img.src : "", credit: img ? { by: img.by, license: img.license, page: img.page } : {}, featured: !!s.featured, category: s.category, status: s.off ? "Elle gizlendi" : img ? "Yayında" : "Görsel yok" };
   })
 };
 const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.group, systems: c.systems.filter(s => found.has(s.id)).map(s => {
@@ -80,6 +80,7 @@ const icons = {
 const nav = [["", "Keşfet"], ["kategoriler", "Kategoriler"], ["ara", "Ara"], ["karsilastir", "Karşılaştır"], ["favoriler", "Favoriler"]]
   .map(([p, t]) => `<a href="/#/${p}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[p]}"/></svg>${t}</a>`).join("");
 
+const notice = String((ctx.EDITS.settings || {}).announcement || "").slice(0, 200);
 const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">${head}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
@@ -89,6 +90,7 @@ const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <meta name="description" content="${U.esc(description)}">
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="top"><a class="brand" href="/">MilIntel</a><button type="button" data-theme-toggle aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
+${notice ? `<p class="notice">${U.esc(notice)}</p>` : ""}
 ${main}
 <nav class="tabs">${nav}</nav>
 <footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez. Fotoğraflar Wikimedia Commons'tan (özgür lisanslı); yazar ve lisans bilgisi sistem sayfasında.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a> · <a href="/durum">Görsel durumu</a></footer>

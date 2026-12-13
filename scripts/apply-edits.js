@@ -12,6 +12,7 @@ function patch(s, e) {
     s.credit = { by: text(e.by), license: text(e.license), page: https(e.page) || https(e.img) };
   }
   if (https(e.source)) s.sources = [https(e.source)];
+  if ("featured" in e) s.featured = !!e.featured;
   s.off = !!e.hidden;
 }
 

@@ -11,6 +11,16 @@
   <p id="built" class="muted"></p>
   <div id="deploy" class="box">Yayın durumu yükleniyor…</div>
 
+  <h2>Ziyaretçiler</h2>
+  <div class="facts" id="visits"></div>
+  <p class="muted" id="visitNote">Yükleniyor…</p>
+  <details><summary>Son 14 gün</summary><div class="days" id="days"></div></details>
+  <details><summary>En çok bakılan sayfalar (30 gün)</summary><div id="pages"></div></details>
+
+  <h2>İçerik</h2>
+  <details><summary>Kategorilere göre</summary><div class="days" id="byCategory"></div></details>
+  <details><summary>Ülkelere göre (ilk 15)</summary><div class="days" id="byCountry"></div></details>
+
   <h2>Giriş</h2>
   <form id="login" class="stack">
     <input type="text" name="username" value="Acquerr" autocomplete="username" aria-label="Kullanıcı adı">
@@ -25,6 +35,18 @@
   <p id="msg" role="status"></p>
 
   <section id="panel" hidden>
+    <h2>Duyuru</h2>
+    <form id="announce" class="stack">
+      <input id="announcement" maxlength="200" placeholder="Tüm sayfalarda görünecek kısa yazı (boş: yok)" aria-label="Duyuru">
+      <button class="primary">Duyuruyu kaydet</button>
+    </form>
+    <h2>Araçlar</h2>
+    <div class="actions">
+      <button type="button" id="missing">Görselsizleri göster</button>
+      <button type="button" id="mine">Değişikliklerim</button>
+      <button type="button" id="rebuild">Yeniden yayınla</button>
+      <button type="button" id="backup">Yedek indir</button>
+    </div>
     <h2>Sistem düzenle</h2>
     <div class="stack">
       <input type="search" id="find" placeholder="Sistem adı yaz" aria-label="Sistem ara">

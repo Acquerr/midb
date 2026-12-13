@@ -18,7 +18,7 @@ async function readEdits() {
   try {
     const file = await github(FILE + "?ref=main");
     const data = JSON.parse(decode(file.content));
-    return { sha: file.sha, data: { systems: data.systems || {}, added: data.added || [] } };
+    return { sha: file.sha, data: { ...data, systems: data.systems || {}, added: data.added || [] } };
   } catch (e) {
     if (e.status === 404) return { data: { systems: {}, added: [] } };
     throw e;
@@ -77,6 +77,7 @@ function open(s) {
     ${isNew ? `<label>Kategori<select name="category">${site.categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></label>` : ""}
     ${now.img ? `<img class="preview" src="${esc(now.img)}" alt="">` : ""}
     ${INPUTS.map(([k, label]) => `<label>${label}${k === "about" ? `<textarea name="${k}" rows="4">${esc(now[k])}</textarea>` : `<input name="${k}" value="${esc(now[k])}">`}</label>`).join("")}
+    <label class="check"><input type="checkbox" name="featured" ${now.featured ? "checked" : ""}> Ana sayfada öne çıkar</label>
     <label class="check"><input type="checkbox" name="hidden" ${now.hidden ? "checked" : ""}> Siteden gizle</label>
     <div class="actions"><button class="primary">Kaydet</button>${!isNew && s.changed ? `<button type="button" id="undo">${s.added ? "Sistemi sil" : "Değişiklikleri geri al"}</button>` : ""}<button type="button" id="cancel">Vazgeç</button></div>`;
   form.hidden = false;
@@ -85,9 +86,10 @@ function open(s) {
     e.preventDefault();
     const values = Object.fromEntries(new FormData(form));
     values.hidden = !!values.hidden;
+    values.featured = !!values.featured;
     for (const k of ["source", "img", "page"]) if (values[k] && !/^https:\/\/\S+$/.test(values[k])) return $("msg").textContent = "Adresler https:// ile başlamalı.";
     // Yalnızca değişen alanlar saklanır.
-    const changed = Object.fromEntries(Object.entries(values).filter(([k, v]) => k === "category" || (k === "hidden" ? v !== !!now.hidden : v.trim() !== String(now[k] ?? ""))));
+    const changed = Object.fromEntries(Object.entries(values).filter(([k, v]) => k === "category" || (typeof v === "boolean" ? v !== !!now[k] : v.trim() !== String(now[k] ?? ""))));
     if (values.img !== String(now.img ?? "") && !values.license.trim()) return $("msg").textContent = "Yeni görsel için lisans alanını doldur.";
     if (changed.img || changed.by !== undefined || changed.license !== undefined || changed.page !== undefined) Object.assign(changed, { img: values.img, by: values.by, license: values.license, page: values.page });
     if (isNew) {
@@ -120,6 +122,8 @@ $("login").onsubmit = async e => {
     const repo = await github(REPO);
     if (!token || !repo.permissions || !repo.permissions.push) throw new Error("yazma izni yok");
     edits = (await readEdits()).data;
+    $("announcement").value = (edits.settings || {}).announcement || "";
+    try { localStorage.setItem("nocount", "1"); } catch (x) {}
     $("panel").hidden = false;
     $("msg").textContent = "Giriş yapıldı.";
     deployStatus();
@@ -129,6 +133,53 @@ $("login").onsubmit = async e => {
   }
 };
 $("find").oninput = $("filter").onchange = list;
+$("announce").onsubmit = e => {
+  e.preventDefault();
+  const announcement = $("announcement").value.trim();
+  save(d => d.settings = { ...d.settings, announcement }, "Panel: duyuru güncellendi");
+};
+const show = filter => { $("find").value = ""; $("filter").value = filter; list(); $("results").scrollIntoView(); };
+$("missing").onclick = () => show("Görsel yok");
+$("mine").onclick = () => show("Değiştirildi");
+$("rebuild").onclick = () => {
+  if (confirm("Site yeniden derlenip görseller tekrar aransın mı?")) save(d => d.rebuild = new Date().toISOString(), "Panel: yeniden yayınla");
+};
+$("backup").onclick = () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(edits, null, 1)], { type: "application/json" }));
+  link.download = "midb-degisiklikler.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+
+// Basit yatay çubuk listesi.
+function chart(el, rows) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  el.innerHTML = rows.map(([label, n]) => `<div class="bar"><span>${esc(label)}</span><i></i><span>${n}</span></div>`).join("") || '<p class="muted">Henüz veri yok.</p>';
+  el.querySelectorAll("i").forEach((bar, k) => bar.style.width = rows[k][1] / max * 100 + "%");
+}
+const tally = list => Object.entries(list.reduce((sum, key) => (sum[key] = (sum[key] || 0) + 1, sum), {})).sort((a, b) => b[1] - a[1]);
+function contentCharts() {
+  const live = site.systems.filter(s => s.status === "Yayında");
+  const names = Object.fromEntries(site.categories.map(c => [c.id, c.name]));
+  chart($("byCategory"), tally(live.map(s => names[s.category] || s.category)));
+  chart($("byCountry"), tally(live.flatMap(s => s.country.split(" / "))).slice(0, 15));
+}
+async function visitorStats() {
+  try {
+    const res = await fetch("/api/stats", { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    const v = await res.json();
+    $("visits").innerHTML = [["Bugün", v.today], ["7 gün", v.week], ["30 gün", v.month], ["Toplam", v.total]]
+      .map(([k, x]) => `<div><b>${x.visits}</b><span>${k}, ${x.views} görüntüleme</span></div>`).join("");
+    $("visitNote").textContent = "Büyük sayı ziyaret (tarayıcı oturumu). Giriş yaptığın cihaz sayılmaz.";
+    chart($("days"), v.days.map(d => [d.day.slice(5), d.views]));
+    const title = path => path === "/" ? "Ana sayfa" : (site.systems.find(s => "/sistem-" + s.id === path) || { name: path }).name;
+    chart($("pages"), v.pages.map(p => [title(p.path), p.views]));
+  } catch (e) {
+    $("visitNote").textContent = "Ziyaret sayacı henüz yanıt vermiyor (" + e.message + ").";
+  }
+}
 $("new").onclick = () => open(null);
 $("results").onclick = e => {
   const row = e.target.closest("[data-id]");
@@ -140,6 +191,7 @@ fetch("/admin.json", { cache: "no-store" }).then(r => r.json()).then(data => {
   const t = data.stats;
   $("stats").innerHTML = [["Yayında", t.published], ["Görselsiz", t.noImage], ["Elle gizli", t.off], ["Arama hatası", t.errors]]
     .map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");
-  $("built").textContent = "Son derleme: " + new Date(t.built).toLocaleString("tr") + ". Ziyaretçi sayıları Cloudflare panelinde (Workers → midb → Metrics).";
-}).catch(() => $("built").textContent = "Durum dosyası okunamadı.");
+  $("built").textContent = "Son derleme: " + new Date(t.built).toLocaleString("tr") + ".";
+  contentCharts();
+}).catch(() => $("built").textContent = "Durum dosyası okunamadı.").finally(visitorStats);
 deployStatus();

@@ -12,6 +12,8 @@
 ## Yönetim paneli
 `/admin` adresinde. Değişiklikler `data/edits.json` dosyasına yazılır.
 
+`worker/` ziyaret sayacıdır (Cloudflare Durable Object).
+
 ## Yeni sistem ekleme
 `data/` içindeki ilgili kategori dosyasına bir satır ekle ve kaydet:
 

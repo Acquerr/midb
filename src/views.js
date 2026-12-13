@@ -117,6 +117,6 @@ Views.timeline = app => {
 Views.about = app => {
   app.innerHTML = `<h1>Hakkında ve gizlilik</h1>
     <div class="box"><p>Bu site kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler sunar. Silah veya parça satmaz, satışa yönlendirmez.</p>
-    <h2>Gizlilik</h2><p>Site hesap, form veya reklam çerezi kullanmaz. Favoriler, son bakılanlar ve tema seçimi yalnızca cihazında saklanır. Görseller ve ayrıntılı bilgiler Wikipedia ve Wikimedia Commons sunucularından yüklenir; bu sırada IP adresin Wikimedia'ya iletilir. Reklam eklenirse bu metin güncellenecektir.</p>
+    <h2>Gizlilik</h2><p>Site hesap, form veya reklam çerezi kullanmaz. Favoriler, son bakılanlar ve tema seçimi yalnızca cihazında saklanır. Kaç kez görüntülendiğini bilmek için her sayfanın adresi ve günlük adedi sayılır; IP adresi, çerez veya kimlik kaydedilmez. Görseller ve ayrıntılı bilgiler Wikipedia ve Wikimedia Commons sunucularından yüklenir; bu sırada IP adresin Wikimedia'ya iletilir. Reklam eklenirse bu metin güncellenecektir.</p>
     <h2>İletişim</h2><p><a href="mailto:aberattascii@gmail.com">aberattascii@gmail.com</a></p></div>`;
 };

@@ -1,6 +1,9 @@
 {
   "name": "midb",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
   "build": { "command": "node scripts/build.js" },
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }]
 }
