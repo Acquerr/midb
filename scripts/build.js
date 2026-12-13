@@ -137,7 +137,7 @@ ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" 
   const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true }).replace(/</g, "\\u003c");
   const img = `<script>loadDetails(${info}, document.querySelector("#more"));</script>`;
   fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
-    js("systems.js", "core.js", "features.js", "countries-tr.js", "operators.js", "details.js") + img));
+    js("systems.js", "core.js", "features.js", "countries-tr.js", "operators.js", "sources.js", "details.js") + img));
 }
 
 const urls = ["/", ...DB.systems.map(s => `/sistem-${s.id}`)];

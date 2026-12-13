@@ -3,30 +3,30 @@ const LABELS = { "type": "Tür", "place of origin": "Menşe", "in service": "Hiz
 const MILITARY = /\b(weapons?|rifles?|guns?|pistols?|carbines?|firearms?|handguns?|tanks?|vehicles?|howitzers?|artillery|aircraft|fighters?|bombers?|helicopters?|drones?|uavs?|unmanned|ships?|submarines?|frigates?|destroyers?|carriers?|corvettes?|cruisers?|missiles?|launchers?|military|armou?red|warships?)\b/i;
 // Bilgi vermeyen değerler hiç gösterilmez ("See operators", "Unknown" vb.).
 const EMPTY = /^(see|refer to)\b|^(n\/?a|unknown|tbd|tba|classified|none|\?+|[-–—]+)$/i;
-// Wikidata özellikleri: kullanan, menşe, üretici, ilk uçuş, hizmete giriş.
-const CLAIMS = { P137: "Kullananlar", P495: "Menşe", P176: "Üretici", P606: "İlk uçuş", P729: "Hizmete giriş" };
-
 function clean(node) {
   const c = node.cloneNode(true);
   c.querySelectorAll("sup, style, .noprint").forEach(x => x.remove());
   c.querySelectorAll("br, li, p, div").forEach(x => x.append(" · "));
   return c.textContent.replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").replace(/\s*·(\s*·)*\s*/g, " · ").replace(/^[ ·]+|[ ·]+$/g, "");
 }
-// Belirsiz parçalar ("unknown", "see variants", "?" içeren) değerden çıkarılır; geriye bir şey kalmazsa satır gösterilmez.
-const VAGUE = /\b(unknown|unconfirmed|unspecified|classified|estimated|est\.|possibly|probably|reportedly|allegedly|tbd|tba|n\/a)(?![a-z])|\bsee\b|\?|:\s*[-–—]*$/i;
-const certain = v => v.replace(/\((see|refer to)\b[^)]*\)/gi, "").split(" · ").map(p => p.trim()).filter(p => p && !EMPTY.test(p) && !VAGUE.test(p)).join(" · ");
+// Bilgi taşımayan parçalar ("unknown", "see variants", "?") atılır; boş kalan satır diğer kaynaklardan doldurulur.
+const certain = v => v.replace(/\((see|refer to)\b[^)]*\)/gi, "").split(" · ").map(p => p.trim())
+  .filter(p => p && !EMPTY.test(p) && !/:\s*(unknown|n\/?a|tbd|tba|\?+|[-–—]+)?$/i.test(p)).join(" · ");
 // Ülke adlarını ve "present" sözcüğünü Türkçeleştirir.
 const turkish = v => v.split(/( · | \/ )/).map(part => COUNTRY_TR.get(part) || part).join("").replace(/\bpresent\b/g, "günümüz");
 // Bilgi kutusu satırları + (uçaklar için) "Specifications" bölümündeki maddeler.
-function readSpecs(doc) {
+function readSpecs(doc, labels = LABELS) {
   const rows = new Map();
   const add = (k, v) => {
     k = k.replace(/\s+/g, " ").replace(/:$/, "").trim();
     v = certain(v || "");
     if (!k || !v || k.length > 40) return;
-    const label = LABELS[k.toLowerCase()] || k;
+    const label = labels[k.toLocaleLowerCase(labels === LABELS ? "en" : "tr")];
+    // Türkçe kutudan yalnızca karşılığı bilinen satırlar alınır.
+    if (!label && labels !== LABELS) return;
+    const name = label || k;
     v = turkish(v);
-    if (!rows.has(label)) rows.set(label, v.length > 260 ? v.slice(0, 260) + "…" : v);
+    if (!rows.has(name)) rows.set(name, v.length > 260 ? v.slice(0, 260) + "…" : v);
   };
   doc.querySelectorAll("table.infobox tr").forEach(tr => {
     const [a, b] = tr.children;
@@ -43,30 +43,6 @@ function readSpecs(doc) {
   }
   return rows;
 }
-async function wiki(host, params) {
-  const res = await fetch(`https://${host}/w/api.php?format=json&origin=*&` + new URLSearchParams(params));
-  return res.json();
-}
-const parsePage = async title => (await wiki("en.wikipedia.org", { action: "parse", redirects: 1, prop: "text|langlinks|properties", page: title })).parse;
-const toDoc = page => new DOMParser().parseFromString(page.text["*"], "text/html");
-
-// Wikidata'daki doğrulanabilir bilgiler; adlar varsa Türkçe etiketleriyle.
-async function wikidata(page) {
-  const id = ((page.properties || []).find(p => p.name === "wikibase_item") || {})["*"];
-  if (!id) return { id: "", values: {} };
-  const claims = ((await wiki("www.wikidata.org", { action: "wbgetentities", ids: id, props: "claims" })).entities[id] || {}).claims || {};
-  const read = p => (claims[p] || []).filter(c => c.rank !== "deprecated").map(c => ((c.mainsnak || {}).datavalue || {}).value).filter(Boolean);
-  const ids = [...new Set(Object.keys(CLAIMS).flatMap(read).map(v => v.id).filter(Boolean))].slice(0, 50);
-  const names = ids.length ? (await wiki("www.wikidata.org", { action: "wbgetentities", ids: ids.join("|"), props: "labels", languages: "tr|en" })).entities : {};
-  const label = i => { const l = (names[i] || {}).labels || {}; return ((l.tr || l.en) || {}).value; };
-  const values = {};
-  for (const p of Object.keys(CLAIMS)) {
-    const list = read(p).map(v => v.id ? label(v.id) : (String(v.time || "").match(/^\+(\d{4})/) || [])[1]).filter(Boolean);
-    if (list.length) values[p] = [...new Set(list)].map(x => COUNTRY_TR.get(x) || x);
-  }
-  return { id, values };
-}
-
 async function loadDetails(system, el) {
   if (!system.wiki) return;
   try {
@@ -85,8 +61,10 @@ async function loadDetails(system, el) {
       if (extract) { text = extract.split("\n").filter(Boolean).slice(0, 4); lang = "tr"; }
     }
     const specs = readSpecs(doc);
+    // İngilizce maddede olmayan satırlar önce Türkçe maddeden, sonra Wikidata'dan tamamlanır.
+    const trPage = tr ? await parsePage(tr["*"], "tr.wikipedia.org").catch(() => null) : null;
+    if (trPage) for (const [k, v] of readSpecs(toDoc(trPage), TR_LABELS)) if (!specs.has(k)) specs.set(k, v);
     const data = await wikidata(page).catch(() => ({ id: "", values: {} }));
-
     let { current, former } = readOperators(doc);
     const listTitle = operatorArticle(doc);
     if (listTitle && current.size < 3) {
@@ -100,6 +78,7 @@ async function loadDetails(system, el) {
     if (!current.size && !former.size) current = new Set(data.values.P137 || []);
     for (const [p, label] of Object.entries(CLAIMS))
       if (p !== "P137" && data.values[p] && !specs.has(label)) specs.set(label, data.values[p].join(" · "));
+    if (!specs.has("Kullananlar") && data.values.P137) specs.set("Kullananlar", data.values.P137.join(" · "));
     // Kullananlar ayrı bölümde gösterilir.
     if (current.size || former.size) specs.delete("Kullananlar");
 
