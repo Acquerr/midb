@@ -122,7 +122,7 @@ for (const s of DB.systems) {
     Object.assign(store[s.wiki], { cat: s.category, role: s.role, name: s.name, wiki: s.wiki, country: s.country, thumb: { src, page, by, license, file } });
   }
 }
-const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.group, systems: c.systems.filter(s => found.has(s.id)).map(s => {
+const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.group, systems: DB.systems.filter(s => s.category === c.id && found.has(s.id)).map(s => {
   const { src, page, by, license } = found.get(s.id);
   return { ...s, query: undefined, img: src, credit: { page, by, license } };
 }) })).filter(c => c.systems.length);
@@ -178,7 +178,7 @@ fs.writeFileSync("dist/index.html", page("Military Intelligence Database", "Aske
 for (const s of DB.systems) {
   const rows = [["Üretici", U.val(s.maker)], ["Ülke", U.val(s.country)], [s.yearLabel || "Hizmete giriş", U.val(s.year)], ["Kullanım amacı", U.val(s.role)], ["Kamuya açık menzil", U.val(s.range)],
     ...Object.entries(s.specs).map(([k, v]) => [U.esc(k), U.val(v)]),
-    ["Kullanıcı ülkeler", s.users.length ? U.val(s.users.join(", ")) + (s.usersNote ? ` (${U.esc(s.usersNote)})` : " (liste eksik olabilir)") : ""]];
+    ["Kullanıcı ülkeler", s.users.length && !(s.extra && s.extra.users === s.users) ? U.val(s.users.join(", ")) + (s.usersNote ? ` (${U.esc(s.usersNote)})` : " (liste eksik olabilir)") : ""]];
   const peers = byCategory.get(s.category), at = peers.findIndex(x => x.id === s.id);
   const link = (x, label) => `<a href="/sistem-${x.id}"><small>${label}</small>${U.esc(x.name)}</a>`;
   const facts = [["Ülke", s.country], [s.yearLabel || "Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
@@ -205,6 +205,9 @@ ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.
     js("systems.js", "core.js", "features.js", "countries-tr.js", "operators.js", "sources.js", "details.js") + img));
 }
 
+// Boş açıklama veya "undefined" içeren sayfa yayınlanmaz.
+const broken = DB.systems.filter(s => !s.about || !s.name || !s.country || !s.img);
+if (broken.length) throw new Error("Eksik sayfa: " + broken.length + " " + broken[0].id);
 const urls = ["/", ...DB.systems.map(s => `/sistem-${s.id}`)];
 fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${BASE}/sitemap.xml\n`);

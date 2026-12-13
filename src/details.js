@@ -43,13 +43,16 @@ function readSpecs(doc, labels = LABELS) {
   }
   return rows;
 }
+// Türkçe ülke adları (Wikidata etiketleri zaten Türkçe gelebilir).
+const KNOWN = new Set(["Amerika Birleşik Devletleri", "Sovyetler Birliği", "Birleşik Krallık", "Güney Kore", "Kuzey Kore"].concat(["TR","DE","FR","IT","ES","PL","GR","NL","BE","NO","DK","SE","FI","CH","AT","PT","CZ","SK","HU","RO","BG","HR","RS","UA","RU","IL","EG","SA","AE","QA","BH","KW","OM","JO","LB","IQ","IR","PK","IN","BD","CN","JP","TW","TH","MY","SG","ID","PH","VN","AU","NZ","CA","MX","BR","AR","CL","CO","PE","ZA","MA","DZ","TN","NG","KE","ET","AZ","KZ","UZ","AF","LT","LV","EE","SI","AL","MK","BA","ME","CY","IE","LU","IS"].map(c => new Intl.DisplayNames(["tr"], { type: "region" }).of(c))));
+
 async function loadDetails(system, el) {
   if (!system.wiki) return;
   try {
     const page = await parsePage(system.wiki);
     if (!page) return;
     const doc = toDoc(page);
-    const intro = [...doc.querySelectorAll(".mw-parser-output > p")].map(clean).filter(t => t.length > 60).slice(0, 3);
+    const intro = [...doc.querySelectorAll(".mw-parser-output p")].filter(p => !p.closest("table, figure, .navbox, .hatnote")).map(clean).filter(t => t.length > 60).slice(0, 3);
     // Ad başka bir konuya denk geldiyse hiçbir şey gösterme.
     if (!MILITARY.test(intro.join(" "))) return;
 
@@ -67,7 +70,7 @@ async function loadDetails(system, el) {
     const data = await wikidata(page).catch(() => ({ id: "", values: {} }));
     let { current, former } = readOperators(doc);
     const listTitle = operatorArticle(doc);
-    if (listTitle && current.size < 3) {
+    if (listTitle) {
       const list = await parsePage(listTitle).catch(() => null);
       if (list) {
         const more = readOperators(toDoc(list), true);
@@ -75,12 +78,16 @@ async function loadDetails(system, el) {
         more.former.forEach(c => former.add(c));
       }
     }
-    if (!current.size && !former.size) current = new Set(data.values.P137 || []);
+    // Wikidata'da kayıtlı ülkeler de eklenir (yalnızca ülke adı olanlar).
+    for (const name of data.values.P137 || []) {
+      const country = COUNTRY_TR.get(name) || (KNOWN.has(name) ? name : "");
+      if (country && !former.has(country)) current.add(country);
+    }
     for (const [p, label] of Object.entries(CLAIMS))
       if (p !== "P137" && data.values[p] && !specs.has(label)) specs.set(label, data.values[p].join(" · "));
-    if (!specs.has("Kullananlar") && data.values.P137) specs.set("Kullananlar", data.values.P137.join(" · "));
     // Kullananlar ayrı bölümde gösterilir.
-    if (current.size || former.size) specs.delete("Kullananlar");
+    if (current.size > 2 || former.size > 2) ["Kullananlar", "Ana kullanıcı", "Ana kullanıcılar"].forEach(k => specs.delete(k));
+    if (specs.get("Durum")) specs.set("Durum", specs.get("Durum").replace(/^In service/i, "Hizmette").replace(/^Retired/i, "Hizmetten çekildi"));
 
     const enc = t => encodeURIComponent(t.replace(/ /g, "_"));
     const sources = [["Wikipedia (İngilizce)", "https://en.wikipedia.org/wiki/" + enc(page.title)]];
