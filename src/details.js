@@ -44,6 +44,7 @@ function readSpecs(doc, labels = LABELS) {
   return rows;
 }
 // Türkçe ülke adları (Wikidata etiketleri zaten Türkçe gelebilir).
+// system.users: elle yazılan ve önceden derlenen kullanıcılar; listeyle birleştirilir.
 const KNOWN = new Set(["Amerika Birleşik Devletleri", "Sovyetler Birliği", "Birleşik Krallık", "Güney Kore", "Kuzey Kore"].concat(["TR","DE","FR","IT","ES","PL","GR","NL","BE","NO","DK","SE","FI","CH","AT","PT","CZ","SK","HU","RO","BG","HR","RS","UA","RU","IL","EG","SA","AE","QA","BH","KW","OM","JO","LB","IQ","IR","PK","IN","BD","CN","JP","TW","TH","MY","SG","ID","PH","VN","AU","NZ","CA","MX","BR","AR","CL","CO","PE","ZA","MA","DZ","TN","NG","KE","ET","AZ","KZ","UZ","AF","LT","LV","EE","SI","AL","MK","BA","ME","CY","IE","LU","IS"].map(c => new Intl.DisplayNames(["tr"], { type: "region" }).of(c))));
 
 async function loadDetails(system, el) {
@@ -80,9 +81,10 @@ async function loadDetails(system, el) {
     }
     // Wikidata'da kayıtlı ülkeler de eklenir (yalnızca ülke adı olanlar).
     for (const name of data.values.P137 || []) {
-      const country = COUNTRY_TR.get(name) || (KNOWN.has(name) ? name : "");
+      const country = COUNTRY_TR.get(name) || (KNOWN.has(name) ? COUNTRY_TR.canon(name) : "");
       if (country && !former.has(country)) current.add(country);
     }
+    for (const name of system.users || []) if (!former.has(COUNTRY_TR.canon(name))) current.add(COUNTRY_TR.canon(name));
     for (const [p, label] of Object.entries(CLAIMS))
       if (p !== "P137" && data.values[p] && !specs.has(label)) specs.set(label, data.values[p].join(" · "));
     // Kullananlar ayrı bölümde gösterilir.
@@ -103,6 +105,9 @@ async function loadDetails(system, el) {
     });
     const anchor = ([name, url]) => `<p class="src"><a href="${U.esc(url)}" target="_blank" rel="noopener">${U.esc(name)}</a></p>`;
     const users = (title, set) => set.size ? `<h2>${title}</h2><p class="para">${[...set].sort((a, b) => a.localeCompare(b, "tr")).map(U.esc).join(", ")}</p>` : "";
+
+    // Tam liste gösterilirken özet tablosundaki kısa liste kaldırılır.
+    if (current.size) document.querySelector("#users-summary")?.remove();
 
     el.innerHTML = `${text.length && !system.described ? `<h2>Ayrıntılı bilgi</h2>${text.map(p => `<p class="para" lang="${lang}">${U.esc(p)}</p>`).join("")}` : ""}
       ${users("Kullanan ülkeler", current)}${users("Eskiden kullananlar", new Set([...former].filter(c => !current.has(c))))}

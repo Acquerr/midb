@@ -6,20 +6,24 @@ const SKIP = /potential|possible|future|failed|evaluat|cancel|\bbids?\b|rejected
 const END = /^(see also|references|notes|bibliography|external links|further reading|specifications|accidents|aircraft on display|in popular culture|variants)/i;
 const IGNORE = ".navbox, .references, .reflist, .toc, .infobox, .sidebar, .hatnote, .ambox, .gallery, figure";
 
-// Bir satırın başındaki ülke adını bulur ("Turkey – 100 units" → Türkiye).
+// Bir satırın ülkesini bulur: bayrak, ülke adı ya da kurum adı ("Turkish Army" → Türkiye).
 function countryIn(node) {
   const copy = node.cloneNode(true);
   copy.querySelectorAll("ul, ol, sup, style").forEach(x => x.remove());
   const text = copy.textContent.replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
-  if (/\bnot (adopted|purchased|selected)|rejected|cancelled|for (evaluation|testing)/i.test(text)) return "";
+  if (/\bnot (adopted|purchased|selected)|rejected|cancell?ed order|order (was )?cancell?ed|for (evaluation|testing)|(showed|expressed) interest/i.test(text)) return "";
+  const flag = copy.querySelector(".flagicon a[title], .flagicon img[alt]:not([alt=''])");
+  const flagged = flag && COUNTRY_TR.get(flag.getAttribute("title") || flag.getAttribute("alt"));
+  if (flagged) return flagged;
+  const lead = text.split(/[:–—(,]|-\s|\s-/)[0];
   const link = copy.querySelector("a:not(.mw-file-description)");
-  return COUNTRY_TR.get(text.split(/[:–—(,]| - /)[0]) || (link ? COUNTRY_TR.get(link.textContent) : "");
+  return COUNTRY_TR.get(lead) || (link ? COUNTRY_TR.get(link.textContent) : "") || COUNTRY_TR.from(lead);
 }
 // all: belgenin tamamı kullanıcı listesiyse (ayrı "List of ... operators" maddesi).
 function readOperators(doc, all) {
   const current = new Set(), former = new Set();
   let level = all ? 1 : 0, state = "current", stateLevel = 9;
-  for (const node of doc.querySelectorAll("h2, h3, h4, h5, li, tr")) {
+  for (const node of doc.querySelectorAll("h2, h3, h4, h5, dt, li, tr, p")) {
     if (node.closest(IGNORE)) continue;
     if (/^H\d$/.test(node.tagName)) {
       const depth = Number(node.tagName[1]), title = node.textContent.replace(/\[.*?\]/g, "").trim();
@@ -36,6 +40,8 @@ function readOperators(doc, all) {
       continue;
     }
     if (!level || !state) continue;
+    // Paragraf yalnızca bayraklı ya da kalın yazılmış kısa bir ülke başlığıysa okunur.
+    if (node.tagName === "P" && !(node.querySelector(".flagicon, b") && node.textContent.trim().length < 60)) continue;
     const set = state === "former" ? former : current;
     const cells = node.tagName === "TR" ? [...node.children].slice(0, 2) : [node];
     cells.forEach(cell => { const c = countryIn(cell); if (c) set.add(c); });

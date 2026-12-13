@@ -32,13 +32,15 @@ const SKIP_CATEGORY = /people|operators|units|battles|manufacturers|compan|films
 const countries = text => COUNTRIES.filter(([re]) => re.test(text)).map(c => c[1]).slice(0, 3);
 
 module.exports = async function importSystems(known, curated) {
-  // Önceki yayında bulunanlar hazır gelir; tarama yalnızca eksik kategorileri tamamlar.
+  // Önceki yayında bulunanlar hazır gelir.
   const items = new Map(), pending = new Map(), visited = new Set(), count = { ...curated };
   const room = cat => (count[cat] || 0) < CAP;
   const add = x => { if (!items.has(x.wiki) && room(x.cat)) { items.set(x.wiki, x); count[x.cat] = (count[x.cat] || 0) + 1; } };
   // Gemi sınıfları tek tek gemilerden önce yer alır.
   Object.values(known).filter(x => x.cat).sort((a, b) => (a.role === "Savaş gemisi") - (b.role === "Savaş gemisi")).forEach(add);
   const cached = items.size;
+  // Katalog donduruldu: yeni sistem aranmaz. Tarama yalnızca önceki yayın okunamazsa çalışır.
+  if (cached) return { list: [...items.values()], report: { categories: 0, items: cached, cached, errors: 0 } };
   let queue = [], errors = 0, deadline;
 
   async function pages(job) {

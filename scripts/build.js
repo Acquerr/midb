@@ -197,12 +197,12 @@ ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" 
 <p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button></p>
 <details class="complain" data-report="${s.id}"><summary>Hata bildir</summary><p class="actions"><button type="button" value="image">Görsel yanlış</button><button type="button" value="info">Bilgi yanlış</button><button type="button" value="missing">Bilgi eksik</button></p></details>
 <section id="more"></section>
-<h2>Özet</h2><table>${known.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+<h2>Özet</h2><table>${known.map(([k, v]) => `<tr${k === "Kullanıcı ülkeler" ? ' id="users-summary"' : ""}><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
 <h2>Kaynakça</h2>${s.sources.map(u => `<p class="src"><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
 <div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>
 <h2>Benzer sistemler</h2>${U.cards([...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 6))}
 ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.slice(0, 6))}` : ""}</main>`;
-  const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true }).replace(/</g, "\\u003c");
+  const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true, users: s.users }).replace(/</g, "\\u003c");
   const img = `<script>loadDetails(${info}, document.querySelector("#more"));</script>`;
   fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
     js("systems.js", "core.js", "features.js", "countries-tr.js", "operators.js", "sources.js", "details.js") + img));
