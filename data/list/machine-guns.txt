@@ -65,3 +65,46 @@ LAD|SU|1942||-
 LSAT LMG|US|2003|AAI|LSAT light machine gun
 M27 IAR|DE|2008|Heckler & Koch|M27 Infantry Automatic Rifle
 M45 Quadmount|US|1944|W. L. Maxson|M45 Quadmount
+#kaynak https://en.wikipedia-on-ipfs.org/wiki/List_of_common_World_War_II_infantry_weapons
+#yil Yıl (listeye göre)
+#tur Makineli tüfek (2. Dünya Savaşı dönemi)
+Lewis|GB|||Lewis gun
+Vickers|GB|||Vickers machine gun
+Vickers K|GB|||Vickers K machine gun
+Vickers-Berthier|GB|||Vickers–Berthier
+Browning M1917|US|||M1917 Browning machine gun
+M1918 BAR|US|||M1918 Browning Automatic Rifle
+Browning M1919|US|||M1919 Browning machine gun
+Browning M2|US|||M2 Browning
+Johnson M1941 LMG|US|||M1941 Johnson machine gun
+Hotchkiss M1922|FR|||Hotchkiss M1922 machine gun
+Hotchkiss M1914|FR|||Hotchkiss M1914 machine gun
+MAC 24/29|FR|||FM 24/29 light machine gun
+Type 11|JP|||Type 11 light machine gun
+Type 96|JP|||Type 96 light machine gun
+Type 3 ağır makineli|JP|||Type 3 heavy machine gun
+Madsen|DK|||Madsen machine gun
+Lahti-Saloranta M/26|FI|||Lahti-Saloranta M/26
+SIG KE7|CH|||SIG KE7
+ZB vz. 26|CS|||ZB vz. 26
+DP-28|SU|||DP machine gun
+PM M1910|SU|||PM M1910
+Type 24 ağır makineli|CN|||Type 24 heavy machine gun
+#kaynak https://en.wikipedia-on-ipfs.org/wiki/List_of_common_World_War_II_infantry_weapons
+#yil Yıl (listeye göre)
+#tur Hafif makineli tabanca
+M3A1 Grease Gun|US|||M3 submachine gun
+United Defense M42|US|||United Defense M42
+Thompson|US|||Thompson submachine gun
+Sten|GB|||Sten
+Lanchester|GB|||Lanchester submachine gun
+Erma EMP|AT|||EMP 35
+MP 34|AT|||MP 34
+SIG M1920|CH|||SIG M1920
+PPD-40|SU|||PPD-40
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur Makineli tüfek
+MMT-76|TR||MKEK|
+PMT-76|TR||MKEK|
+SAR 109T|TR||Sarsılmaz|

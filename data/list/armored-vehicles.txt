@@ -100,3 +100,14 @@ Cadillac Gage LAV 300|US|||LAV-300
 Humvee|US|||Humvee
 M132 Flamethrower|US|||M132 armored flamethrower
 M58 Wolf|US|||M58 Wolf
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur Zırhlı araç
+ACV-15|TR||FNSS|
+FNSS Pars|TR||FNSS|
+FNSS Kaplan|TR||FNSS|
+BMC Kirpi|TR||BMC|
+BMC Vuran|TR||BMC|
+Nurol Ejder|TR||Nurol|
+Otokar Cobra|TR||Otokar|
+Otokar Cobra II|TR||Otokar|

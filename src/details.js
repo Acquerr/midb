@@ -54,9 +54,9 @@ async function loadDetails(system, el) {
     }
     const specs = readSpecs(doc);
     const link = "https://en.wikipedia.org/wiki/" + encodeURIComponent(page.title.replace(/ /g, "_"));
-    el.innerHTML = `${text.length ? `<h2>Ayrıntılı bilgi</h2>${text.map(p => `<p class="para" lang="${lang === "Türkçe" ? "tr" : "en"}">${U.esc(p)}</p>`).join("")}` : ""}
+    el.innerHTML = `${text.length && !system.described ? `<h2>Ayrıntılı bilgi</h2>${text.map(p => `<p class="para" lang="${lang === "Türkçe" ? "tr" : "en"}">${U.esc(p)}</p>`).join("")}` : ""}
       ${specs.length ? `<h2>Teknik özellikler</h2><table lang="en">${specs.map(([k, v]) => `<tr><th>${U.esc(k)}</th><td>${U.esc(v)}</td></tr>`).join("")}</table>` : ""}
       <p class="src">Metin (${lang}) ve değerler: <a href="${U.esc(link)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0. Değerler özgün dilinde (İngilizce) gösterilir.</p>`;
-    if (text.length) document.querySelectorAll(".auto").forEach(x => x.remove());
+    if (!specs.length) el.innerHTML = "";
   } catch (e) { /* çevrimdışı */ }
 }

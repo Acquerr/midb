@@ -62,3 +62,7 @@ Westland Lynx|GB||Westland
 Westland Sea King|GB||Westland
 Westland Wessex|GB||Westland
 Westland Apache|GB||Westland|AgustaWestland Apache
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur Genel maksat helikopteri
+T625 Gökbey|TR||TUSAŞ|TAI T625 Gökbey

@@ -123,3 +123,95 @@ Yuan sınıfı|CN|||Type 039A submarine
 Yugo sınıfı|KP|||Yugo-class submarine
 Ghadir sınıfı|IR|||Ghadir-class submarine
 Nahang sınıfı|IR|||Nahang-class submarine
+#kaynak https://en.wikipedia.org/wiki/List_of_ship_classes_of_World_War_II
+#yil Yıl (listeye göre)
+#tur Savaş gemisi sınıfı (2. Dünya Savaşı)
+Colorado sınıfı (zırhlı)|US|||Colorado-class battleship
+Florida sınıfı (zırhlı)|US|||Florida-class battleship
+Iowa sınıfı (zırhlı)|US|||Iowa-class battleship
+Nevada sınıfı (zırhlı)|US|||Nevada-class battleship
+New Mexico sınıfı (zırhlı)|US|||New Mexico-class battleship
+New York sınıfı (zırhlı)|US|||New York-class battleship
+North Carolina sınıfı (zırhlı)|US|||North Carolina-class battleship
+Pennsylvania sınıfı (zırhlı)|US|||Pennsylvania-class battleship
+South Dakota sınıfı (zırhlı)|US|||South Dakota-class battleship
+Tennessee sınıfı (zırhlı)|US|||Tennessee-class battleship
+Wyoming sınıfı (zırhlı)|US|||Wyoming-class battleship
+Baltimore sınıfı (ağır kruvazör)|US|||Baltimore-class heavy cruiser
+New Orleans sınıfı (ağır kruvazör)|US|||New Orleans-class heavy cruiser
+Northampton sınıfı (ağır kruvazör)|US|||Northampton-class heavy cruiser
+Pensacola sınıfı (ağır kruvazör)|US|||Pensacola-class heavy cruiser
+Portland sınıfı (ağır kruvazör)|US|||Portland-class heavy cruiser
+Atlanta sınıfı (hafif kruvazör)|US|||Atlanta-class light cruiser
+Brooklyn sınıfı (hafif kruvazör)|US|||Brooklyn-class light cruiser
+Cleveland sınıfı (hafif kruvazör)|US|||Cleveland-class light cruiser
+Omaha sınıfı (hafif kruvazör)|US|||Omaha-class light cruiser
+St. Louis sınıfı (hafif kruvazör)|US|||St. Louis-class light cruiser
+Alaska sınıfı (büyük kruvazör)|US|||Alaska-class large cruiser
+Essex sınıfı (uçak gemisi)|US|||Essex-class aircraft carrier
+Independence sınıfı (uçak gemisi)|US|||Independence-class aircraft carrier
+Lexington sınıfı (uçak gemisi)|US|||Lexington-class aircraft carrier
+Yorktown sınıfı (uçak gemisi)|US|||Yorktown-class aircraft carrier
+Bogue sınıfı (refakat gemisi)|US|||Bogue-class escort carrier
+Casablanca sınıfı (refakat gemisi)|US|||Casablanca-class escort carrier
+Commencement Bay sınıfı (refakat gemisi)|US|||Commencement Bay-class escort carrier
+Allen M. Sumner sınıfı (muhrip)|US|||Allen M. Sumner-class destroyer
+Fletcher sınıfı (muhrip)|US|||Fletcher-class destroyer
+Gearing sınıfı (muhrip)|US|||Gearing-class destroyer
+Gleaves sınıfı (muhrip)|US|||Gleaves-class destroyer
+Wickes sınıfı (muhrip)|US|||Wickes-class destroyer
+Balao sınıfı (denizaltı)|US|||Balao-class submarine
+Gato sınıfı (denizaltı)|US|||Gato-class submarine
+King George V sınıfı (zırhlı)|GB|||King George V-class battleship
+Nelson sınıfı (zırhlı)|GB|||Nelson-class battleship
+Queen Elizabeth sınıfı (zırhlı)|GB|||Queen Elizabeth-class battleship
+Revenge sınıfı (zırhlı)|GB|||Revenge-class battleship
+Renown sınıfı (muharebe kruvazörü)|GB|||Renown-class battlecruiser
+Courageous sınıfı (uçak gemisi)|GB|||Courageous-class aircraft carrier
+Illustrious sınıfı (uçak gemisi)|GB|||Illustrious-class aircraft carrier
+County sınıfı (ağır kruvazör)|GB|||County-class heavy cruiser
+York sınıfı (ağır kruvazör)|GB|||York-class heavy cruiser
+Arethusa sınıfı (hafif kruvazör)|GB|||Arethusa-class light cruiser
+Crown Colony sınıfı (hafif kruvazör)|GB|||Crown Colony-class light cruiser
+Danae sınıfı (hafif kruvazör)|GB|||Danae-class light cruiser
+Dido sınıfı (hafif kruvazör)|GB|||Dido-class light cruiser
+Leander sınıfı (hafif kruvazör)|GB|||Leander-class light cruiser
+Town sınıfı (muhrip)|GB|||Town-class destroyer
+Tribal sınıfı (muhrip)|GB|||Tribal-class destroyer
+Bismarck sınıfı (zırhlı)|DE|||Bismarck-class battleship
+Scharnhorst sınıfı (zırhlı)|DE|||Scharnhorst-class battleship
+Admiral Hipper sınıfı (ağır kruvazör)|DE|||Admiral Hipper-class heavy cruiser
+Deutschland sınıfı (kruvazör)|DE|||Deutschland-class cruiser
+Königsberg sınıfı (hafif kruvazör)|DE|||Königsberg-class light cruiser
+Leipzig sınıfı (hafif kruvazör)|DE|||Leipzig-class light cruiser
+Fusō sınıfı (zırhlı)|JP|||Fusō-class battleship
+Ise sınıfı (zırhlı)|JP|||Ise-class battleship
+Kongō sınıfı (zırhlı)|JP|||Kongō-class battleship
+Nagato sınıfı (zırhlı)|JP|||Nagato-class battleship
+Yamato sınıfı (zırhlı)|JP|||Yamato-class battleship
+Hiyō sınıfı (uçak gemisi)|JP|||Hiyō-class aircraft carrier
+Shōkaku sınıfı (uçak gemisi)|JP|||Shōkaku-class aircraft carrier
+Unryū sınıfı (uçak gemisi)|JP|||Unryū-class aircraft carrier
+Zuihō sınıfı (uçak gemisi)|JP|||Zuihō-class aircraft carrier
+Mogami sınıfı (ağır kruvazör)|JP|||Mogami-class heavy cruiser
+Myōkō sınıfı (ağır kruvazör)|JP|||Myōkō-class heavy cruiser
+Takao sınıfı (ağır kruvazör)|JP|||Takao-class heavy cruiser
+Tone sınıfı (ağır kruvazör)|JP|||Tone-class heavy cruiser
+Kuma sınıfı (hafif kruvazör)|JP|||Kuma-class light cruiser
+Nagara sınıfı (hafif kruvazör)|JP|||Nagara-class light cruiser
+Sendai sınıfı (hafif kruvazör)|JP|||Sendai-class light cruiser
+Fubuki sınıfı (muhrip)|JP|||Fubuki-class destroyer
+Kagerō sınıfı (muhrip)|JP|||Kagerō-class destroyer
+Yūgumo sınıfı (muhrip)|JP|||Yūgumo-class destroyer
+Andrea Doria sınıfı (zırhlı)|IT|||Andrea Doria-class battleship
+Conte di Cavour sınıfı (zırhlı)|IT|||Conte di Cavour-class battleship
+Littorio sınıfı (zırhlı)|IT|||Littorio-class battleship
+Trento sınıfı (ağır kruvazör)|IT|||Trento-class heavy cruiser
+Zara sınıfı (ağır kruvazör)|IT|||Zara-class heavy cruiser
+Condottieri sınıfı (hafif kruvazör)|IT|||Condottieri-class light cruiser
+Courbet sınıfı (zırhlı)|FR|||Courbet-class battleship
+Dunkerque sınıfı (zırhlı)|FR|||Dunkerque-class battleship
+Richelieu sınıfı (zırhlı)|FR|||Richelieu-class battleship
+Suffren sınıfı (ağır kruvazör)|FR|||Suffren-class heavy cruiser
+Le Fantasque sınıfı (muhrip)|FR|||Le Fantasque-class destroyer
+Kirov sınıfı (kruvazör)|SU|||Kirov-class cruiser

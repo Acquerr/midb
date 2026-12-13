@@ -3,12 +3,18 @@ const REPO = "https://api.github.com/repos/Acquerr/midb";
 const FILE = REPO + "/contents/data/edits.json";
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let token = "", site = { systems: [], categories: [], stats: {} }, edits = { systems: {}, added: [] };
+let token = "", password = "", site = { systems: [], categories: [], stats: {} }, edits = { systems: {}, added: [] };
 
+// Şifreyle girişte istekler sitenin kendi sunucusundan geçer; GitHub anahtarı tarayıcıya gelmez.
 async function github(url, options = {}) {
-  const headers = { accept: "application/vnd.github+json", ...(token ? { authorization: "Bearer " + token } : {}) };
+  const headers = { accept: "application/vnd.github+json" };
+  if (password) { url = url.replace(REPO, "/api/gh"); headers["x-admin-key"] = encodeURIComponent(password); }
+  else if (token) headers.authorization = "Bearer " + token;
   const res = await fetch(url, { ...options, headers, cache: "no-store" });
-  if (!res.ok) throw Object.assign(new Error("GitHub " + res.status), { status: res.status });
+  if (!res.ok) {
+    const reason = password ? (await res.json().catch(() => ({}))).error : "";
+    throw Object.assign(new Error(reason || "GitHub " + res.status), { status: res.status });
+  }
   return res.json();
 }
 const encode = text => btoa(Array.from(new TextEncoder().encode(text), b => String.fromCharCode(b)).join(""));
@@ -63,7 +69,7 @@ function list() {
   const q = $("find").value.trim().toLocaleLowerCase("tr"), f = $("filter").value;
   if (!q && !f) return $("results").innerHTML = "";
   const hits = all().filter(s => s.name.toLocaleLowerCase("tr").includes(q) &&
-    (!f || (f === "Değiştirildi" ? s.changed : f === "Elle gizlendi" ? s.hidden : s.status === f)));
+    (!f || (f === "Değiştirildi" ? s.changed : f === "Elle gizlendi" ? s.hidden : s.status.startsWith(f))));
   $("results").innerHTML = `<p class="muted">${hits.length} sistem${hits.length > 30 ? ", ilk 30 gösteriliyor" : ""}</p><div class="list">${hits.slice(0, 30).map(s =>
     `<button type="button" class="row" data-id="${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.country)}, ${esc(s.hidden ? "Elle gizlendi" : s.status)}</small></button>`).join("")}</div>`;
 }
@@ -93,7 +99,7 @@ function open(s) {
     if (values.img !== String(now.img ?? "") && !values.license.trim()) return $("msg").textContent = "Yeni görsel için lisans alanını doldur.";
     if (changed.img || changed.by !== undefined || changed.license !== undefined || changed.page !== undefined) Object.assign(changed, { img: values.img, by: values.by, license: values.license, page: values.page });
     if (isNew) {
-      if (!values.name.trim() || !values.country.trim() || !values.source) return $("msg").textContent = "Yeni sistem için ad, ülke ve kaynak gerekli.";
+      if (!values.name.trim() || !values.country.trim() || !values.source || (!values.about.trim() && !values.wiki.trim())) return $("msg").textContent = "Yeni sistem için ad, ülke, kaynak ve açıklama gerekli.";
       const id = values.name.toLowerCase().replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "sistem";
       return save(d => {
         let free = id;
@@ -116,11 +122,12 @@ function open(s) {
 
 $("login").onsubmit = async e => {
   e.preventDefault();
-  token = $("token").value.trim();
+  const secret = $("token").value.trim();
+  [token, password] = /^(github_pat_|ghp_)/.test(secret) ? [secret, ""] : ["", secret];
   $("msg").textContent = "Kontrol ediliyor…";
   try {
     const repo = await github(REPO);
-    if (!token || !repo.permissions || !repo.permissions.push) throw new Error("yazma izni yok");
+    if (!secret || !repo.permissions || !repo.permissions.push) throw new Error("yazma izni yok");
     edits = (await readEdits()).data;
     $("announcement").value = (edits.settings || {}).announcement || "";
     try { localStorage.setItem("nocount", "1"); } catch (x) {}
@@ -128,7 +135,7 @@ $("login").onsubmit = async e => {
     $("msg").textContent = "Giriş yapıldı.";
     deployStatus();
   } catch (err) {
-    token = "";
+    token = password = "";
     $("msg").textContent = "Giriş yapılamadı (" + err.message + ").";
   }
 };
@@ -139,7 +146,6 @@ $("announce").onsubmit = e => {
   save(d => d.settings = { ...d.settings, announcement }, "Panel: duyuru güncellendi");
 };
 const show = filter => { $("find").value = ""; $("filter").value = filter; list(); $("results").scrollIntoView(); };
-$("missing").onclick = () => show("Görsel yok");
 $("mine").onclick = () => show("Değiştirildi");
 $("rebuild").onclick = () => {
   if (confirm("Site yeniden derlenip görseller tekrar aransın mı?")) save(d => d.rebuild = new Date().toISOString(), "Panel: yeniden yayınla");
@@ -189,7 +195,7 @@ $("results").onclick = e => {
 fetch("/admin.json", { cache: "no-store" }).then(r => r.json()).then(data => {
   site = data;
   const t = data.stats;
-  $("stats").innerHTML = [["Yayında", t.published], ["Görselsiz", t.noImage], ["Elle gizli", t.off], ["Arama hatası", t.errors]]
+  $("stats").innerHTML = [["Yayında", t.published], ["Elle gizli", t.off], ["Arama hatası", t.errors]]
     .map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("");
   $("built").textContent = "Son derleme: " + new Date(t.built).toLocaleString("tr") + ".";
   contentCharts();

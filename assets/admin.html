@@ -24,13 +24,14 @@
   <h2>Giriş</h2>
   <form id="login" class="stack">
     <input type="text" name="username" value="Acquerr" autocomplete="username" aria-label="Kullanıcı adı">
-    <input type="password" id="token" autocomplete="current-password" placeholder="GitHub anahtarı (github_pat_…)" aria-label="GitHub anahtarı">
+    <input type="password" id="token" autocomplete="current-password" placeholder="Şifre" aria-label="Şifre">
     <button class="primary">Giriş yap</button>
   </form>
-  <details><summary>Anahtar nasıl alınır?</summary>
-    <p>github.com → profil resmi → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</p>
-    <p>"Repository access": Only select repositories → Acquerr/midb. "Permissions": Repository permissions → Contents → Read and write. Başka izin verme.</p>
-    <p>Anahtar yalnızca bu sayfa açıkken bellekte tutulur. Kimseyle paylaşma.</p>
+  <details><summary>Şifre nasıl belirlenir?</summary>
+    <p>1. GitHub anahtarı al: github.com → Settings → Developer settings → Fine-grained tokens → yalnızca Acquerr/midb, Contents: Read and write.</p>
+    <p>2. dash.cloudflare.com → Workers &amp; Pages → midb → Settings → Variables and Secrets → Add. Tür olarak "Secret" seç.</p>
+    <p>3. İki kayıt ekle: ADMIN_PASSWORD (kendi şifren, en az 10 karakter) ve GITHUB_TOKEN (1. adımdaki anahtar). Sonra Deploy'a bas.</p>
+    <p>Şifreni ve anahtarını kimseyle paylaşma.</p>
   </details>
   <p id="msg" role="status"></p>
 
@@ -42,7 +43,6 @@
     </form>
     <h2>Araçlar</h2>
     <div class="actions">
-      <button type="button" id="missing">Görselsizleri göster</button>
       <button type="button" id="mine">Değişikliklerim</button>
       <button type="button" id="rebuild">Yeniden yayınla</button>
       <button type="button" id="backup">Yedek indir</button>
@@ -50,7 +50,7 @@
     <h2>Sistem düzenle</h2>
     <div class="stack">
       <input type="search" id="find" placeholder="Sistem adı yaz" aria-label="Sistem ara">
-      <select id="filter" aria-label="Duruma göre süz"><option value="">Tüm durumlar</option><option>Yayında</option><option>Görsel yok</option><option>Elle gizlendi</option><option>Değiştirildi</option></select>
+      <select id="filter" aria-label="Duruma göre süz"><option value="">Tüm durumlar</option><option>Yayında</option><option value="Yayınlanmadı">Yayınlanmadı (eklediklerim)</option><option>Elle gizlendi</option><option>Değiştirildi</option></select>
       <button type="button" id="new">Yeni sistem ekle</button>
     </div>
     <div id="results"></div>

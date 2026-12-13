@@ -41,3 +41,28 @@ Vis wz. 35|PL|1935|Fabryka Broni Radom|FB Vis
 Jericho 941|IL|1990|IWI|IWI Jericho 941
 Zastava CZ99|YU|1990|Zastava
 Type 77|CN|1981|Norinco|Type 77 pistol
+#kaynak https://en.wikipedia-on-ipfs.org/wiki/List_of_common_World_War_II_infantry_weapons
+#yil Yıl (listeye göre)
+#tur Tabanca (2. Dünya Savaşı dönemi)
+Enfield No. 2|GB|||Enfield revolver
+Welrod|GB|||Welrod
+Webley|GB|||Webley Revolver
+Colt M1903|US|||Colt Model 1903 Pocket Hammerless
+M1917 revolver|US|||M1917 revolver
+Colt New Service|US|||Colt New Service
+Colt Official Police|US|||Colt Official Police
+S&W Military & Police|US|||Smith & Wesson Model 10
+Colt Police Positive|US|||Colt Police Positive
+FN M1900|BE|||FN M1900
+FN M1922|BE|||FN Model 1910
+Astra 900|ES|||Astra 900
+Nagant M1895|SU|||Nagant M1895
+Nambu Type 14|JP|||Nambu pistol
+Mauser C96|DE|||Mauser C96
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur Tabanca
+SAR 9|TR||Sarsılmaz|Sarsılmaz SAR 9
+Canik TP9|TR||Canik|
+Sarsılmaz Kılınç 2000|TR||Sarsılmaz|Sarsılmaz Kılınç 2000
+Yavuz 16|TR||Girsan, MKEK|

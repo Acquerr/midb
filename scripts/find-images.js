@@ -112,4 +112,4 @@ module.exports = async function findImages(systems) {
   return { found, source, errors };
 };
 
-module.exports.sameModel = sameModel;
+Object.assign(module.exports, { sameModel, api, getJson, MILITARY, NOT_A_SYSTEM, sleep });

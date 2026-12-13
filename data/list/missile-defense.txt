@@ -62,3 +62,10 @@ Sea Viper|FR / GB / IT|||PAAMS
 SAMP/T|FR / IT|||SAMP/T
 Barak 8|IN / IL|||Barak 8
 Barak 1|IL / IN|||Barak 1
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur Füze / hava savunma sistemi
+OMTAS|TR||Roketsan|
+UMTAS|TR||Roketsan|
+Cirit|TR||Roketsan|Cirit
+Korkut|TR||Aselsan|Korkut (air defense system)

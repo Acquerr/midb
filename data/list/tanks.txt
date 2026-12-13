@@ -55,3 +55,104 @@ Leopard 2A7|DE|2014||Leopard 2
 T-72B3|RU|2013||T-72
 T-80BVM|RU|2018||T-80
 T-90M|RU|2020||T-90
+#kaynak https://military-history.fandom.com/wiki/List_of_armoured_fighting_vehicles_of_World_War_II
+#yil Yıl (listeye göre)
+#tur Tank (2. Dünya Savaşı)
+Cruiser Mk I|GB|||Cruiser Mk I
+Cruiser Mk II|GB|||Cruiser Mk II
+Cruiser Mk III|GB|||Cruiser Mk III
+Cruiser Mk IV|GB|||Cruiser Mk IV
+Covenanter|GB|||Covenanter tank
+Crusader|GB|||Crusader tank
+Cavalier|GB|||Cavalier tank
+Centaur|GB|||Centaur tank
+Cromwell|GB|||Cromwell tank
+Challenger A30|GB|||Challenger (A30)
+Comet|GB|||Comet (tank)
+Churchill|GB|||Churchill tank
+Black Prince|GB|||Black Prince (tank)
+Tortoise|GB|||Tortoise heavy assault tank
+Valiant|GB|||Valiant tank
+Matilda I|GB|||Matilda I (tank)
+Matilda II|GB|||Matilda II
+Valentine|GB|||Valentine tank
+Tetrarch|GB|||Tetrarch (tank)
+Harry Hopkins|GB|||Light Tank Mk VIII
+Vickers Medium Mark II|GB|||Vickers Medium Mark II
+Vickers 6-Ton|GB|||Vickers 6-Ton
+M1 Combat Car|US|||M1 combat car
+M2 hafif tank|US|||M2 light tank
+M2 orta tank|US|||M2 medium tank
+M3 Stuart|US|||M3 Stuart
+M3 Lee|US|||M3 Lee
+M4 Sherman|US|||M4 Sherman
+M6 ağır tank|US|||M6 heavy tank
+M22 Locust|US|||M22 Locust
+M24 Chaffee|US|||M24 Chaffee
+M26 Pershing|US|||M26 Pershing
+T14 ağır tank|US|||T14 heavy tank
+T29 ağır tank|US|||T29 heavy tank
+Marmon-Herrington CTLS|US|||Marmon–Herrington CTLS
+M1917 hafif tank|US|||M1917 light tank
+Panzer I|DE|||Panzer I
+Panzer II|DE|||Panzer II
+Panzer III|DE|||Panzer III
+Panzer IV|DE|||Panzer IV
+Panther|DE|||Panther tank
+Tiger I|DE|||Tiger I
+Tiger II|DE|||Tiger II
+Neubaufahrzeug|DE|||Neubaufahrzeug
+Panzer VIII Maus|DE|||Panzer VIII Maus
+StuG IV|DE|||StuG IV
+Elefant|DE|||Elefant
+Leichttraktor|DE|||Leichttraktor
+Fiat 3000|IT|||Fiat 3000
+L6/40|IT|||L6/40 tank
+M11/39|IT|||M11/39 tank
+M13/40|IT|||M13/40 tank
+M14/41|IT|||M14/41 tank
+M15/42|IT|||M15/42 tank
+P26/40|IT|||P26/40 tank
+L3/33|IT|||L3/33
+L3/35|IT|||L3/35
+Char 2C|FR|||Char 2C
+Char B1|FR|||Char B1
+Char D1|FR|||Char D1
+Char D2|FR|||Char D2
+FCM 36|FR|||FCM 36
+Renault FT|FR|||Renault FT
+Hotchkiss H35|FR|||Hotchkiss H35
+Renault R35|FR|||Renault R35
+Renault R40|FR|||Renault R40
+SOMUA S35|FR|||SOMUA S35
+AMC 34|FR|||AMC 34
+AMC 35|FR|||AMC 35
+AMR 33|FR|||AMR 33
+AMR 35|FR|||AMR 35
+7TP|PL|||7TP
+10TP|PL|||10TP
+LT vz. 34|CS|||LT vz. 34
+LT vz. 35|CS|||Panzer 35(t)
+LT vz. 38|CS|||Panzer 38(t)
+T-26|SU|||T-26
+BT serisi|SU|||BT tank
+T-28|SU|||T-28
+T-34|SU|||T-34
+T-35|SU|||T-35
+T-60|SU|||T-60 tank
+T-70|SU|||T-70
+KV-1|SU|||KV-1
+KV-2|SU|||KV-2
+IS-2|SU|||IS-2
+Stridsvagn m/37|SE|||Strv m/37
+Type 97 Chi-Ha|JP|||Type 97 Chi-Ha medium tank
+Type 95 Ha-Go|JP|||Type 95 Ha-Go light tank
+Type 89 I-Go|JP|||Type 89 I-Go medium tank
+Type 98 Ke-Ni|JP|||Type 98 Ke-Ni light tank
+Type 1 Chi-He|JP|||Type 1 Chi-He medium tank
+Type 3 Chi-Nu|JP|||Type 3 Chi-Nu medium tank
+Turán|HU|||Turán (tank)
+Toldi|HU|||Toldi (tank)
+Ram|CA|||Ram tank
+Sentinel|AU|||Sentinel tank
+Nahuel|AR|||Nahuel DL 43

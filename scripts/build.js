@@ -1,5 +1,5 @@
 // Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
-const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), applyEdits = require("./apply-edits.js");
+const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js");
 
 (async () => {
 const BASE = "https://midb.aberattascii.workers.dev";
@@ -48,18 +48,21 @@ for (const s of DB.systems) {
 // Görseli olmayan sistemler yayından çıkarılır.
 DB.systems.forEach(s => { s.query = U.query(s); });
 const active = DB.systems.filter(s => !s.off);
-const { found, source, errors } = await findImages(active.filter(s => !s.img));
+const { found, errors } = await findImages(active.filter(s => !s.img));
 active.filter(s => s.img).forEach(s => found.set(s.id, { src: s.img, ...s.credit }));
-DB.systems.forEach(s => { if (s.off) found.delete(s.id); });
-const hidden = active.filter(s => !found.has(s.id));
-// Yönetim panelinin okuduğu durum ve sistem listesi.
+await findText(active.filter(s => found.has(s.id)));
+// Görseli veya açıklaması olmayan sistem yayınlanmaz ve panelde listelenmez.
+DB.systems.forEach(s => { if (s.off || !s.about) found.delete(s.id); });
+if (found.size < active.length * 0.25) throw new Error("Açıklama/görsel kaynaklarına ulaşılamadı: " + found.size);
+// Yönetim panelinin okuduğu durum ve sistem listesi. Panelden eklenenler eksik olsa da görünür.
+const listed = DB.systems.filter(s => found.has(s.id) || s.off || s.added);
 const admin = {
-  stats: { built: new Date().toISOString(), published: found.size, noImage: hidden.length, off: DB.systems.length - active.length, errors, announcement: String((ctx.EDITS.settings || {}).announcement || "") },
+  stats: { built: new Date().toISOString(), published: found.size, off: DB.systems.filter(s => s.off).length, errors, announcement: String((ctx.EDITS.settings || {}).announcement || "") },
   categories: DB.categories.map(c => ({ id: c.id, name: c.name })),
-  systems: DB.systems.map(s => {
+  systems: listed.map(s => {
     const img = found.get(s.id);
     return { id: s.id, added: s.added, hidden: s.off || undefined, name: s.name, country: s.country, year: s.year || "", maker: s.maker || "", role: s.role || "", range: s.range || "", about: s.about || "", wiki: s.wiki || "", sources: s.sources.slice(0, 1),
-      img: img ? img.src : "", credit: img ? { by: img.by, license: img.license, page: img.page } : {}, featured: !!s.featured, category: s.category, status: s.off ? "Elle gizlendi" : img ? "Yayında" : "Görsel yok" };
+      img: img ? img.src : s.img || "", credit: img ? { by: img.by, license: img.license, page: img.page } : {}, featured: !!s.featured, category: s.category, status: s.off ? "Elle gizlendi" : img ? "Yayında" : "Yayınlanmadı (görsel veya açıklama yok)" };
   })
 };
 const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.group, systems: c.systems.filter(s => found.has(s.id)).map(s => {
@@ -93,7 +96,7 @@ const page = (title, description, main, scripts, head = "") => `<!doctype html>
 ${notice ? `<p class="notice">${U.esc(notice)}</p>` : ""}
 ${main}
 <nav class="tabs">${nav}</nav>
-<footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez. Fotoğraflar Wikimedia Commons'tan (özgür lisanslı); yazar ve lisans bilgisi sistem sayfasında.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a> · <a href="/durum">Görsel durumu</a></footer>
+<footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez. Fotoğraflar Wikimedia Commons'tan (özgür lisanslı); yazar ve lisans bilgisi sistem sayfasında.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a></footer>
 ${scripts}
 </body></html>
 `;
@@ -123,14 +126,15 @@ for (const s of DB.systems) {
 <figure><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}"><figcaption>Görsel: ${U.esc([s.credit.by, s.credit.license].filter(Boolean).join(", ") || "Wikimedia Commons")}. <a href="${U.esc(s.credit.page)}" target="_blank" rel="noopener">Kaynak ve lisans</a></figcaption></figure>
 <div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div>
 <div class="facts">${facts.map(([k, v]) => `<div><b>${U.esc(v)}</b><span>${k}</span></div>`).join("")}</div>
-<p${s.about ? "" : ' class="auto"'}>${U.esc(s.about || `${s.name}: ${s.country} kayıtlı ${(s.role || "sistem").toLocaleLowerCase("tr")}. Bu kayıtta yalnızca kaynak listedeki temel bilgiler var.`)}</p>
+<p lang="${s.aboutLang || "tr"}">${U.esc(s.about)}</p>
+${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0${s.aboutLang === "en" ? " (İngilizce)" : ""}</p>` : ""}
 <p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button></p>
 <section id="more"></section>
 <h2>Özet</h2><table>${known.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
 <h2>Kaynakça</h2>${s.sources.map(u => `<p class="src"><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
 <div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>
 <h2>Benzer sistemler</h2>${U.cards([...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 6))}</main>`;
-  const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " ") }).replace(/</g, "\\u003c");
+  const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true }).replace(/</g, "\\u003c");
   const img = `<script>loadDetails(${info}, document.querySelector("#more"));</script>`;
   fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
     js("systems.js", "core.js", "features.js", "details.js") + img));
@@ -139,7 +143,5 @@ for (const s of DB.systems) {
 const urls = ["/", ...DB.systems.map(s => `/sistem-${s.id}`)];
 fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${BASE}/sitemap.xml\n`);
-const summary = `Yayında ${DB.systems.length} sistem. Görsel kaynağı: Wikipedia ${source.wikipedia}, Commons ${source.commons}. Görsel bulunamadığı için gizlenen: ${hidden.length}. Arama hatası: ${errors}.`;
-fs.writeFileSync("dist/durum.html", page("Görsel durumu", summary, `<main><h1>Görsel durumu</h1><p>${summary}</p><h2>Gizlenen sistemler</h2><p>${hidden.map(s => U.esc(s.name)).join(", ") || "Yok"}</p></main>`, ""));
-console.log(summary);
+console.log(`Yayında ${DB.systems.length} sistem. Arama hatası: ${errors}.`);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -61,3 +61,11 @@ CL-227 Sentinel|CA|1977|Canadair|Canadair CL-227 Sentinel
 CL-327 Guardian|CA|1996|Canadair|-
 CU-162 Vindicator|CA|2011|Meggitt|-
 DRDO Nishant|IN||DRDO
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur İnsansız hava aracı
+STM Kargu|TR||STM|
+STM Togan|TR||STM|
+TAI Şimşek|TR||TAI|
+Aselsan Serçe|TR||Aselsan|
+Asisguard Songar|TR||Asisguard|Songar

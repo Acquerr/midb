@@ -60,3 +60,8 @@ Grot 762N|PL|2015|Fabryka Broni Radom|-
 H-S Precision HTR|US|2000|H-S Precision|-
 Haenel RS9|DE|2016|C.G. Haenel
 Hagelberg FH 50|DK||Hagelberg Arms|-
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur Keskin nişancı tüfeği
+JNG-90|TR||MKEK|JNG-90
+Kale KN-12|TR||MKE|

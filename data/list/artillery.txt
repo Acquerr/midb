@@ -92,3 +92,8 @@ Dhanush|IN|||Dhanush (howitzer)
 155 GH 52 APU|FI|||155 GH 52 APU
 Soltam M-68|IL|||Soltam M-68
 Soltam M-71|IL|||Soltam M-71
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur Topçu sistemi
+Boran|TR||MKE|Boran (howitzer)
+T-107 ÇNRA|TR||Roketsan|T-107 (multiple rocket launcher)

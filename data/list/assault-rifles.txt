@@ -69,3 +69,29 @@ AR-M1|BG|1998|Arsenal
 Malyuk|UA|2015||Malyuk (rifle)
 Misr|EG|1959|Maadi|-
 Trichy|IN|2017|Ordnance Factory Tiruchirappalli|-
+#kaynak https://en.wikipedia-on-ipfs.org/wiki/List_of_common_World_War_II_infantry_weapons
+#yil Yıl (listeye göre)
+#tur Tüfek (2. Dünya Savaşı dönemi)
+Lee–Enfield|GB|||Lee–Enfield
+Pattern 1914 Enfield|GB|||Pattern 1914 Enfield
+M1 Carbine|US|||M1 carbine
+M1 Garand|US|||M1 Garand
+M1917 Enfield|US|||M1917 Enfield
+Springfield M1903|US|||Springfield M1903
+Johnson M1941|US|||M1941 Johnson rifle
+Remington Model 8|US|||Remington Model 8
+Ross|CA|||Ross rifle
+Carcano|IT|||Carcano
+FN Model 1924|BE|||FN Model 1924
+Mosin–Nagant|SU|||Mosin–Nagant
+Arisaka|JP|||Arisaka
+vz. 24|CS|||Vz. 24
+ZH-29|CH|||ZH-29
+Hanyang 88|CN|||Hanyang 88
+Type 24|CN|||Chiang Kai-shek rifle
+Karabiner 98k|DE|||Karabiner 98k
+#kaynak https://en.wikipedia.org/wiki/List_of_equipment_of_the_Turkish_Land_Forces
+#yil Yıl (listeye göre)
+#tur Saldırı tüfeği
+MPT-76|TR||MKE|MPT-76
+Kale KCR|TR||Kale|KCR556
