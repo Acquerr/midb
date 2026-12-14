@@ -4,7 +4,9 @@ const { api, sleep } = require("./find-images.js");
 const { claims, labels, values } = require("./enrich.js");
 const WIKI = process.env.WIKI_API || "https://en.wikipedia.org/w/api.php";
 // Kategoriler dengeli kalsın diye her birinde en fazla CAP sistem olur.
-const CAP = 850, DEPTH = 5, MINUTES = 6, WORKERS = 4;
+const CAP = 850, DEPTH = 5, MINUTES = 8, WORKERS = 4;
+// Bu sayı artırılıp yayınlanırsa katalog bir kez yeniden taranır, sonra yine donar.
+const ROUND = 1;
 
 // [kategori, tür adı, tanımda aranan, kök Wikipedia kategorileri]
 const SOURCES = [
@@ -26,6 +28,8 @@ const SHIPS = [["naval-systems", "Savaş gemisi", /\b(battleship|battlecruiser|c
 const COUNTRIES = [["south korean?", "Güney Kore"], ["north korean?", "Kuzey Kore"], ["south african?", "Güney Afrika"], ["new zealand", "Yeni Zelanda"], ["west german|east german|german|germany", "Almanya"], ["american|united states|u\\.s\\.|us (navy|army|air force)", "ABD"], ["british|english|royal navy|united kingdom", "Birleşik Krallık"], ["soviet", "SSCB"], ["russian?", "Rusya"], ["chinese|china", "Çin"], ["french|france", "Fransa"], ["italian|italy", "İtalya"], ["swedish|sweden", "İsveç"], ["swiss|switzerland", "İsviçre"], ["austrian?", "Avusturya"], ["belgian|belgium", "Belçika"], ["spanish|spain", "İspanya"], ["polish|poland", "Polonya"], ["czechoslovak(ian|ia)?", "Çekoslovakya"], ["czech", "Çekya"], ["slovak(ian|ia)?", "Slovakya"], ["hungarian|hungary", "Macaristan"], ["finnish|finland", "Finlandiya"], ["dutch|netherlands", "Hollanda"], ["danish|denmark", "Danimarka"], ["israeli?", "İsrail"], ["iranian|iran", "İran"], ["turkish|turkey|türkiye", "Türkiye"], ["japan(ese)?", "Japonya"], ["indian|india", "Hindistan"], ["pakistani?", "Pakistan"], ["canadian|canada", "Kanada"], ["australian?", "Avustralya"], ["brazil(ian)?", "Brezilya"], ["argentin(e|a|ian)", "Arjantin"], ["mexican|mexico", "Meksika"], ["colombian?", "Kolombiya"], ["cuban?", "Küba"], ["egyptian|egypt", "Mısır"], ["emirati|united arab emirates", "BAE"], ["singapor(e|ean)", "Singapur"], ["indonesian?", "Endonezya"], ["burmese|myanmar", "Myanmar"], ["ukrain(e|ian)", "Ukrayna"], ["bulgarian?", "Bulgaristan"], ["romanian?", "Romanya"], ["serbian?", "Sırbistan"], ["yugoslav(ia|ian)?", "Yugoslavya"], ["croatian?", "Hırvatistan"], ["greek|greece", "Yunanistan"], ["portuguese|portugal", "Portekiz"], ["norwegian|norway", "Norveç"], ["kazakh(stani)?", "Kazakistan"], ["azerbaijani?", "Azerbaycan"]]
   .map(([p, name]) => [new RegExp(`(?<![a-z])(${p})(?![a-z])`, "i"), name]);
 const NOT = /manufacturer|company|\blist of\b|battle of|operation|museum|video game|fictional|squadron|regiment|brigade|battalion|air base|airport|\bengine\b|cartridge|ammunition|\bsoldier|officer|engineer|designer|\bborn\b|programme|disambiguation|model kit|toy/i;
+// Başlığı olay, program ya da liste olan madde sistem değildir.
+const EVENT = /incursion|incidents?\b|sightings|programme|program$|designation system|registration mark|operators and variants|combat history|^tanks (of|in) /i;
 const BAD_IMAGE = /logo|patch|insignia|emblem|badge|\bmap\b|diagram|drawing|silhouette|seal of|flag of|roundel|\.svg$/i;
 const SKIP_CATEGORY = /people|operators|units|battles|manufacturers|compan|films|games|museum|accidents|incidents|fictional|engines|ammunition|cartridges|squadron|designers|culture|stubs? by/i;
 
@@ -39,8 +43,8 @@ module.exports = async function importSystems(known, curated) {
   // Gemi sınıfları tek tek gemilerden önce yer alır.
   Object.values(known).filter(x => x.cat).sort((a, b) => (a.role === "Savaş gemisi") - (b.role === "Savaş gemisi")).forEach(add);
   const cached = items.size;
-  // Katalog donduruldu: yeni sistem aranmaz. Tarama yalnızca önceki yayın okunamazsa çalışır.
-  if (cached) return { list: [...items.values()], report: { categories: 0, items: cached, cached, errors: 0 } };
+  // Katalog donduruldu: tarama yalnızca yeni bir tur istendiğinde ya da önceki yayın okunamazsa çalışır.
+  if (cached && (known["#tarama"] || {}).round === ROUND) return { list: [...items.values()], report: { categories: 0, items: cached, cached, errors: 0 } };
   let queue = [], errors = 0, deadline;
 
   async function pages(job) {
@@ -54,7 +58,7 @@ module.exports = async function importSystems(known, curated) {
     for (const p of found.values()) {
       const desc = p.description || "";
       if (!room(job.cat) || (known[p.title] || {}).old || /\b1[4-8]\d\d\b/.test(desc) || items.has(p.title) || pending.has(p.title) || !p.thumbnail || BAD_IMAGE.test(p.pageimage)) continue;
-      if (!job.match.test(desc) || NOT.test(desc) || /^list of/i.test(p.title)) continue;
+      if (!job.match.test(desc) || NOT.test(desc) || EVENT.test(p.title) || /^list of/i.test(p.title)) continue;
       // Ülke maddenin tanımından, yoksa kategori adından ("German fighter aircraft") alınır.
       const from = countries(desc), origin = from.length ? from : countries(job.name);
       const item = { cat: job.cat, role: job.role, wiki: p.title, name: p.title.replace(/\s*\([^)]*\)$/, "").replace(/-class (.+)$/, " sınıfı ($1)"), country: origin.join(" / "), qid: (p.pageprops || {}).wikibase_item,
@@ -110,3 +114,4 @@ module.exports = async function importSystems(known, curated) {
   console.log("Kategori taraması:", JSON.stringify(report));
   return { list: [...items.values()], report };
 };
+module.exports.ROUND = ROUND;

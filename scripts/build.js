@@ -147,6 +147,7 @@ const admin = {
 // Eski sistemler işaretlenir; tarama onları yeniden eklemez.
 const store = Object.fromEntries(Object.entries(known).filter(([, x]) => x.old));
 for (const title of oldTitles) if (title) store[title] = { old: 1 };
+store["#tarama"] = { old: 1, round: importSystems.ROUND };
 // O an yayınlanamayan toplu kayıtlar da saklanır: katalog dondurulduğu için silinirse bir daha gelmez.
 for (const s of DB.systems) {
   if (s.thumb && s.wiki && !found.has(s.id) && !oldTitles.has(s.wiki))
