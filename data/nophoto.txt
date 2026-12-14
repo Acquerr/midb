@@ -1,0 +1,52 @@
+# Makale görseli yanlış olan kayıtlar. Bunlar için makale görseli kullanılmaz; Wikimedia
+# Commons'ta adı birebir tutan bir fotoğraf aranır, bulunamazsa kayıt yayınlanmaz.
+Sanna 77
+Mendoza HM-3
+S&T Motiv K16
+Glock 18
+Glock 19
+Glock 26
+Glock 21
+SIG P228
+SIG P229
+SIG P225
+Walther PPK
+Canik TP9
+Osa
+MGD PM-9
+W85 heavy machine gun
+Madsen-Saetter
+Fort-12
+Nagant wz. 30
+ZB vz. 30
+MG 01
+QJZ-89
+Mk 48
+Steyr SSG 04
+T-54
+Centaur
+KV-2
+Merkava 2
+Bison APC
+FV438 Swingfire
+M20
+ATROM
+FH-88
+Tornado MLRS
+Weiss WM-16
+Rogožarski SIM-XIV-H
+Kamov Ka-52
+MH-60R Seahawk
+Shahed 149 Gaza
+USS Annapolis
+USS Hawaii
+USS Boise
+USS Albany
+Italian frigate Giuseppe Garibaldi
+Avante 2200
+HNoMS Thor Heyerdahl
+Russian submarine Forel
+IRIS Dena
+IRIS Taregh
+Aquitaine sınıfı
+Pechora Radar Station

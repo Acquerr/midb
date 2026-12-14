@@ -9,7 +9,7 @@ const NOT_A_SYSTEM = /\b(politician|actor|actress|singer|footballer|cricketer|au
 const HINTS = { "assault-rifles": /rifle|carbine/i, "sniper-rifles": /rifle|sniper/i, "machine-guns": /machine[ -]?gun/i, pistols: /pistol|handgun/i, tanks: /\btanks?\b/i, "armored-vehicles": /armou?red|infantry fighting|personnel carrier|military vehicle|\bapc\b|\bifv\b/i, artillery: /howitzer|artillery|self-propelled gun|field gun|obusier|haubits|cannon/i, "fighter-aircraft": /aircraft|fighter|\bjets?\b/i, bombers: /aircraft|bomber/i, helicopters: /helicopter/i, drones: /drone|\buav\b|unmanned/i, "naval-systems": /warship|submarine|frigate|destroyer|corvette|cruiser|aircraft carrier|navy ship/i, "missile-defense": /missile|air[ -]defen[cs]e|anti-aircraft|launcher/i };
 const PEOPLE = /\b(portraits?|people|men|women|politicians?|members of|ministers?|mayors?|births|deaths|born|faces|selfies?|wedding|family|conference|ceremony)\b/i;
 const GENERIC = new Set(["class", "submarine", "frigate", "destroyer", "missile", "system", "aircraft", "tank", "rifle", "pistol", "gun", "the"]);
-const BAD = /logo|patch|insignia|emblem|badge|\bmap\b|diagram|drawing|silhouette|seal of|flag of|roundel/i;
+const BAD = /logo|patch|insignia|emblem|badge|\bmap\b|diagram|drawing|silhouette|seal of|flag of|roundel|coat.of.arms|[_ ]coa\.|\bcrest\b/i;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function getJson(url, tries = 5) {
@@ -46,8 +46,8 @@ function sameModel(title, system, context) {
 
 async function fromArticles(systems, found) {
   // Toplu maddelerin görseli tarama sırasında alınmıştır.
-  systems.filter(s => s.thumb).forEach(s => found.set(s.id, { ...s.thumb }));
-  const list = systems.filter(s => s.wiki && !s.thumb);
+  systems.filter(s => s.thumb && !s.strict).forEach(s => found.set(s.id, { ...s.thumb }));
+  const list = systems.filter(s => s.wiki && !s.thumb && !s.strict);
   for (let i = 0; i < list.length; i += 50) {
     const part = list.slice(i, i + 50), titles = [...new Set(part.map(s => s.wiki))];
     const pages = [], moved = new Map();

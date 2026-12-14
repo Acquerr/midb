@@ -66,6 +66,12 @@ for (const s of DB.systems) {
   seen.add(s.id);
 }
 
+// data/remove.txt: sistem olmayan kayıtlar atılır. data/nophoto.txt: makale görseli yanlış olanlar.
+const names = f => new Set(fs.readFileSync(f, "utf8").split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#")));
+const unwanted = names("data/remove.txt"), strict = names("data/nophoto.txt");
+const dropped = new Set(DB.systems.filter(s => unwanted.has(s.name) && !s.added).map(s => s.wiki));
+DB.systems.splice(0, DB.systems.length, ...DB.systems.filter(s => !unwanted.has(s.name) || s.added));
+DB.systems.forEach(s => { if (strict.has(s.name)) s.strict = true; });
 // Görseli olmayan sistemler yayından çıkarılır.
 DB.systems.forEach(s => { s.query = U.query(s); });
 const active = DB.systems.filter(s => !s.off);
@@ -124,7 +130,7 @@ console.log(`Denetim: ${fixed} sistemde metin düzeltildi, ${audit.wrongPhoto} y
 // Kategori sınırı yüzünden bilerek çıkarılanlar düşüş sayılmaz.
 const kept = new Set(crawl.list.map(x => x.wiki));
 const oldTitles = new Set(DB.systems.filter(s => old.has(s.id)).map(s => s.wiki));
-const before = Object.entries(known).filter(([k, x]) => !x.old && !oldTitles.has(k) && !removed.has(k) && (!x.cat || kept.has(k))).length;
+const before = Object.entries(known).filter(([k, x]) => !x.old && !oldTitles.has(k) && !removed.has(k) && !dropped.has(k) && (!x.cat || kept.has(k))).length;
 if (before && found.size < before * 0.8) throw new Error(`Sistem sayısı düştü: ${before} → ${found.size}`);
 if (found.size < active.length * 0.25) throw new Error("Açıklama/görsel kaynaklarına ulaşılamadı: " + found.size);
 // Yönetim panelinin okuduğu durum ve sistem listesi. Panelden eklenenler eksik olsa da görünür.
@@ -151,7 +157,7 @@ for (const s of DB.systems) {
 }
 const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.group, systems: DB.systems.filter(s => s.category === c.id && found.has(s.id)).map(s => {
   const { src, page, by, license } = found.get(s.id);
-  return { ...s, query: undefined, img: src, credit: { page, by, license } };
+  return { ...s, query: undefined, strict: undefined, img: src, credit: { page, by, license } };
 }) })).filter(c => c.systems.length);
 DB.categories.splice(0, DB.categories.length, ...published);
 DB.systems.splice(0, DB.systems.length, ...published.flatMap(c => c.systems.map(s => ({ specs: {}, users: [], sources: [], ...s, category: c.id }))));
