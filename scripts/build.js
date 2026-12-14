@@ -155,7 +155,7 @@ const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <title>${U.esc(title)}</title>
 <meta name="description" content="${U.esc(description)}">
 <link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><a class="brand" href="/">MilIntel</a><button type="button" data-theme-toggle aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
+<body><header class="top"><a class="brand" href="/">MilTech Encyclopedia</a><button type="button" data-theme-toggle aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
 ${notice ? `<p class="notice">${U.esc(notice)}</p>` : ""}
 ${main}
 <nav class="tabs">${nav}</nav>
@@ -174,7 +174,7 @@ cache.save("dist", store);
 for (const f of fs.readdirSync("styles")) fs.copyFileSync("styles/" + f, "dist/" + f);
 for (const f of fs.readdirSync("src")) fs.copyFileSync("src/" + f, "dist/" + f);
 
-fs.writeFileSync("dist/index.html", page("Military Intelligence Database", "Askeri teknolojiler için kaynaklı Türkçe bilgi ansiklopedisi.",
+fs.writeFileSync("dist/index.html", page("MilTech Encyclopedia", "Askeri teknolojiler için kaynaklı Türkçe bilgi ansiklopedisi.",
   `<main id="app" tabindex="-1"></main>`, js("systems.js", "core.js", "countries.js", "features.js", "views.js", "router.js"),
   `<meta name="google-site-verification" content="VuA554ItKFFL8KtqPFdqNiZYxZpXhXEXVnUlB8yioK8" />`));
 
@@ -204,7 +204,7 @@ ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" 
 ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.slice(0, 6))}` : ""}</main>`;
   const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true, users: s.users }).replace(/</g, "\\u003c");
   const img = `<script>loadDetails(${info}, document.querySelector("#more"));</script>`;
-  fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Military Intelligence Database`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
+  fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | MilTech Encyclopedia`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
     js("systems.js", "core.js", "features.js", "countries-tr.js", "operators.js", "sources.js", "details.js") + img));
 }
 
