@@ -2,6 +2,9 @@
  "systems": {
   "altay": {
    "featured": true
+  },
+  "little-tom-pistol": {
+   "hidden": true
   }
  },
  "added": [],
