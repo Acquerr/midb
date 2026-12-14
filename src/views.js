@@ -11,8 +11,9 @@ Views.home = app => {
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
     <div id="rest">
-      <div class="shortcuts"><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/ureticiler">Üreticiler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
+      <div class="shortcuts"><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/ureticiler">Üreticiler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a><a class="btn" href="#/istatistik">İstatistikler</a></div>
       <button type="button" class="primary" id="random">Rastgele bir sistem aç</button>
+      <h2>Günün sistemi</h2><div class="rail today">${slide(U.today())}</div>
       <h2>Öne çıkanlar</h2><div class="rail">${DB.systems.filter(s => s.featured).map(slide).join("")}</div>
       <div id="popular"></div>
       <h2>Kategoriler</h2>${domains}
@@ -82,18 +83,23 @@ Views.search = (app, query = "") => {
   run();
 };
 
+// İki ya da üç sistem yan yana; üçüncüsü isteğe bağlıdır.
 Views.compare = (app, first) => {
-  const select = (id, chosen) => `<select id="${id}" aria-label="Sistem ${id}">${DB.categories.map(c =>
-    `<optgroup label="${c.name}">${U.inCategory(c.id).map(s => `<option value="${s.id}"${s.id === chosen ? " selected" : ""}>${U.esc(s.name)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+  const options = chosen => DB.categories.map(c =>
+    `<optgroup label="${c.name}">${U.inCategory(c.id).map(s => `<option value="${s.id}"${s.id === chosen ? " selected" : ""}>${U.esc(s.name)}</option>`).join("")}</optgroup>`).join("");
   const a = U.find(first) ? first : DB.systems[0].id;
   const b = DB.systems.find(s => s.id !== a && s.category === U.find(a).category) || DB.systems.find(s => s.id !== a);
-  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${select("a", a)}${select("b", b.id)}</div><p id="count">Farklı olan değerler kalın gösterilir.</p><div class="scroll" id="out"></div>`;
+  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters"><select aria-label="Birinci sistem">${options(a)}</select><select aria-label="İkinci sistem">${options(b.id)}</select><select aria-label="Üçüncü sistem (isteğe bağlı)"><option value="">Üçüncü sistem ekle</option>${options()}</select></div><p id="count">Farklı olan değerler vurgulanır.</p><div class="scroll" id="out"></div>`;
+  const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.yearLabel && s.yearLabel !== "Hizmete giriş" && s.year ? `${s.year} (${s.yearLabel.toLocaleLowerCase("tr")})` : s.year, "Amaç": s.role, "Menzil": s.range }[k] ?? s.specs[k]);
   const run = () => {
-    const [x, y] = ["a", "b"].map(k => U.find(app.querySelector("#" + k).value));
-    const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.yearLabel && s.yearLabel !== "Hizmete giriş" && s.year ? `${s.year} (${s.yearLabel.toLocaleLowerCase("tr")})` : s.year, "Amaç": s.role, "Menzil": s.range }[k] ?? s.specs[k]);
-    const keys = [...new Set(["Kategori", "Ülke", "Üretici", "Hizmete giriş", "Amaç", "Menzil", ...Object.keys(x.specs), ...Object.keys(y.specs)])];
-    app.querySelector("#out").innerHTML = `<table><tr><th></th><td><b>${U.esc(x.name)}</b></td><td><b>${U.esc(y.name)}</b></td></tr>${
-      keys.filter(k => [x, y].every(s => ![null, undefined, ""].includes(get(s, k)))).map(k => `<tr${U.val(get(x, k)) !== U.val(get(y, k)) ? ' class="diff"' : ""}><th>${U.esc(k)}</th><td>${U.val(get(x, k))}</td><td>${U.val(get(y, k))}</td></tr>`).join("")}</table>`;
+    const list = [...app.querySelectorAll("select")].map(el => U.find(el.value)).filter(Boolean);
+    const keys = [...new Set(["Kategori", "Ülke", "Üretici", "Hizmete giriş", "Amaç", "Menzil", ...list.flatMap(s => Object.keys(s.specs))])];
+    const row = k => {
+      const values = list.map(s => U.val(get(s, k)));
+      return `<tr${new Set(values).size > 1 ? ' class="diff"' : ""}><th>${U.esc(k)}</th>${values.map(v => `<td>${v}</td>`).join("")}</tr>`;
+    };
+    app.querySelector("#out").innerHTML = `<table class="compare"><tr><th></th>${list.map(s => `<td><a href="/sistem-${s.id}"><b>${U.esc(s.name)}</b></a></td>`).join("")}</tr>${
+      keys.filter(k => list.every(s => ![null, undefined, ""].includes(get(s, k)))).map(row).join("")}</table>`;
   };
   app.querySelectorAll("select").forEach(el => el.onchange = run);
   run();
@@ -126,6 +132,19 @@ Views.makers = (app, name) => {
   };
   app.querySelector("#q").oninput = e => draw(e.target.value);
   draw("");
+};
+
+Views.stats = app => {
+  const count = keys => Object.entries(keys.reduce((sum, k) => (sum[k] = (sum[k] || 0) + 1, sum), {}));
+  const top = (keys, n) => count(keys).sort((a, b) => b[1] - a[1]).slice(0, n);
+  const countries = U.countries(), makers = DB.systems.map(s => s.maker).filter(Boolean);
+  const facts = [["Sistem", DB.systems.length], ["Üretici ülke", countries.length], ["Üretici", new Set(makers).size]];
+  app.innerHTML = `<h1>İstatistikler</h1><div class="facts">${facts.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
+    <h2>Kategorilere göre</h2>${U.chart(DB.categories.map(c => [c.name, c.systems.length]), c => "#/kategoriler/" + DB.categories.find(x => x.name === c).id)}
+    <h2>On yıllara göre</h2>${U.chart(count(DB.systems.filter(s => s.year).map(s => Math.floor(s.year / 10) * 10)).sort((a, b) => a[0] - b[0]), () => "#/zaman")}
+    <h2>En çok üreten ülkeler</h2>${U.chart(top(DB.systems.flatMap(s => Countries.of(s)), 12), c => "#/ulkeler/" + encodeURIComponent(c))}
+    <h2>En çok sistem kullanan ülkeler</h2>${U.chart(top(DB.systems.flatMap(s => s.users), 12), c => "#/ulkeler/" + encodeURIComponent(c))}
+    <p class="muted">Sayılar bu sitedeki kayıtlara göredir; dünyadaki toplam envanteri göstermez.</p>`;
 };
 
 Views.favorites = app => {

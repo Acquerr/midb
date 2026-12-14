@@ -10,6 +10,12 @@ const U = {
     const order = { name: (a, b) => a.name.localeCompare(b.name, "tr"), new: (a, b) => (b.year || 0) - (a.year || 0), old: (a, b) => (a.year || 9999) - (b.year || 9999) }[by];
     return order ? [...list].sort(order) : list;
   },
+  // Günün sistemi: Türkiye saatiyle her gün bir başkası, herkeste aynı.
+  today: () => DB.systems[(Math.floor((Date.now() + 3 * 3600e3) / 864e5) * 7919) % DB.systems.length],
+  chart: (rows, href) => {
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    return `<div class="box">${rows.map(([label, n]) => `<a class="bar" href="${U.esc(href(label))}"><span>${U.esc(label)}</span><i style="width:${n / max * 100}%"></i><span>${n}</span></a>`).join("")}</div>`;
+  },
   cat: id => (DB.categories.find(c => c.id === id) || { name: id }).name,
   groups: () => [...new Set(DB.categories.map(c => c.group))],
   find: id => DB.systems.find(s => s.id === id),
