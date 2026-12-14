@@ -1,5 +1,5 @@
 // Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
-const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), cache = require("./cache.js");
+const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), PAGES = require("./pages.js"), cache = require("./cache.js");
 
 (async () => {
 const BASE = "https://midb.aberattascii.workers.dev";
@@ -159,7 +159,7 @@ const page = (title, description, main, scripts, head = "") => `<!doctype html>
 ${notice ? `<p class="notice">${U.esc(notice)}</p>` : ""}
 ${main}
 <nav class="tabs">${nav}</nav>
-<footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez. Fotoğraflar Wikimedia Commons'tan (özgür lisanslı); yazar ve lisans bilgisi sistem sayfasında.</p><a href="/#/hakkinda">Hakkında ve gizlilik</a></footer>
+<footer><p>Kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler. Satış veya kullanım talimatı içermez. Fotoğraflar Wikimedia Commons'tan (özgür lisanslı); yazar ve lisans bilgisi sistem sayfasında.</p><p>${PAGES.map(([p, t]) => `<a href="/${p}">${t}</a>`).join(" · ")}</p></footer>
 ${scripts}
 </body></html>
 `;
@@ -205,13 +205,16 @@ ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.
   const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true, users: s.users }).replace(/</g, "\\u003c");
   const img = `<script>loadDetails(${info}, document.querySelector("#more"));</script>`;
   fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | MilTech Encyclopedia`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
-    js("systems.js", "core.js", "features.js", "countries-tr.js", "operators.js", "sources.js", "details.js") + img));
+    js("systems.js", "core.js", "features.js", "countries-tr.js", "operators.js", "sources.js", "extras.js", "details.js") + img));
 }
+
+for (const [name, title, description, content] of PAGES)
+  fs.writeFileSync(`dist/${name}.html`, page(`${title} | MilTech Encyclopedia`, description, `<main><h1>${title}</h1>${content}</main>`, js("features.js")));
 
 // Boş açıklama veya "undefined" içeren sayfa yayınlanmaz.
 const broken = DB.systems.filter(s => !s.about || !s.name || !s.country || !s.img);
 if (broken.length) throw new Error("Eksik sayfa: " + broken.length + " " + broken[0].id);
-const urls = ["/", ...DB.systems.map(s => `/sistem-${s.id}`)];
+const urls = ["/", ...PAGES.map(([p]) => "/" + p), ...DB.systems.map(s => `/sistem-${s.id}`)];
 fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log(`Yayında ${DB.systems.length} sistem. Arama hatası: ${errors}.`);

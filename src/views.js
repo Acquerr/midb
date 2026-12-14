@@ -10,7 +10,7 @@ Views.home = app => {
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
     <div id="rest">
-      <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
+      <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a><a class="btn" href="#/ureticiler">Üreticiler</a></div>
       <h2>Öne çıkanlar</h2><div class="rail">${DB.systems.filter(s => s.featured).map(slide).join("")}</div>
       <div id="popular"></div>
       <h2>Kategoriler</h2>${domains}
@@ -42,10 +42,14 @@ Views.categories = (app, id) => {
   const chip = (href, label, on) => `<a href="${href}" lang="en" aria-pressed="${on}">${label}</a>`;
   app.innerHTML = `<h1>Kategoriler</h1><div class="chips">${chip("#/kategoriler", "Tümü", !current)}${
     DB.categories.map(c => chip("#/kategoriler/" + c.id, c.name, c === current)).join("")}</div>` +
-    (current ? `<h3 lang="en">${current.name} (${current.systems.length})</h3><div id="all"></div>` : U.groups().map(g => `<h2>${g}</h2>${DB.categories.filter(c => c.group === g).map(section).join("")}`).join(""));
+    (current ? `<h3 lang="en">${current.name} (${current.systems.length})</h3><select id="order" aria-label="Sıralama"><option value="">Varsayılan sıra</option><option value="name">İsme göre</option><option value="new">En yeni</option><option value="old">En eski</option></select><div id="all"></div>` : U.groups().map(g => `<h2>${g}</h2>${DB.categories.filter(c => c.group === g).map(section).join("")}`).join(""));
   const on = app.querySelector('.chips [aria-pressed="true"]');
   on.parentNode.scrollLeft = on.offsetLeft - 16;
-  if (current) U.paged(app.querySelector("#all"), U.inCategory(current.id));
+  if (current) {
+    const order = app.querySelector("#order"), draw = () => U.paged(app.querySelector("#all"), U.sorted(U.inCategory(current.id), order.value));
+    order.onchange = draw;
+    draw();
+  }
 };
 
 Views.search = (app, query = "") => {
@@ -67,12 +71,8 @@ Views.search = (app, query = "") => {
       ["maker", "category"].every(k => !$(k).value || s[k] === $(k).value) &&
       (!$("country").value || Countries.of(s).includes($("country").value)) &&
       (!$("user").value || s.users.includes($("user").value)));
-    const by = $("sort").value;
-    if (by === "name") list.sort((a, b) => a.name.localeCompare(b.name, "tr"));
-    if (by === "new") list.sort((a, b) => (b.year || 0) - (a.year || 0));
-    if (by === "old") list.sort((a, b) => (a.year || 9999) - (b.year || 9999));
     $("count").textContent = list.length + " sonuç";
-    U.paged($("results"), list);
+    U.paged($("results"), U.sorted(list, $("sort").value));
   };
   $("text").value = query;
   app.querySelectorAll("input,select").forEach(el => el.oninput = run);
@@ -106,6 +106,26 @@ Views.countries = (app, name) => {
   U.paged(app.querySelector("#used"), DB.systems.filter(s => s.users.includes(name)), 20);
 };
 
+// Üreticiler: en çok sistemi olandan aza.
+Views.makers = (app, name) => {
+  const made = new Map();
+  DB.systems.forEach(s => { if (s.maker) (made.get(s.maker) || made.set(s.maker, []).get(s.maker)).push(s); });
+  if (name) {
+    app.innerHTML = `<a href="#/ureticiler">← Üreticiler</a><h1>${U.esc(name)}</h1><div id="made"></div>`;
+    U.paged(app.querySelector("#made"), U.sorted(made.get(name) || [], "old"));
+    return;
+  }
+  const all = [...made].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "tr"));
+  app.innerHTML = `<h1>Üreticiler</h1><input id="q" type="search" placeholder="${all.length} üreticide ara" aria-label="Üretici ara" autocomplete="off"><div class="box" id="makers"></div>`;
+  const draw = q => {
+    const list = all.filter(([m]) => U.norm(m).includes(U.norm(q.trim())));
+    app.querySelector("#makers").innerHTML = list.slice(0, 100).map(([m, l]) => `<a class="row" href="#/ureticiler/${encodeURIComponent(m)}"><span>${U.esc(m)}</span><small>${l.length} sistem</small></a>`).join("") +
+      (list.length > 100 ? `<p class="src">İlk 100 üretici gösteriliyor; diğerleri için ara.</p>` : list.length ? "" : `<p>Bu adda üretici yok.</p>`);
+  };
+  app.querySelector("#q").oninput = e => draw(e.target.value);
+  draw("");
+};
+
 Views.favorites = app => {
   const list = getFavorites().map(U.find).filter(Boolean);
   app.innerHTML = `<h1>Favoriler</h1>${list.length ? U.cards(list) : `<p class="box">Henüz favori yok. Bir sistemin sayfasında ☆ düğmesine dokun.</p>`}`;
@@ -119,11 +139,4 @@ Views.timeline = app => {
   app.querySelectorAll("details").forEach(el => el.ontoggle = () => {
     if (el.open && !el.lastChild.innerHTML) U.paged(el.lastChild, dated.filter(s => decade(s) === +el.dataset.d));
   });
-};
-
-Views.about = app => {
-  app.innerHTML = `<h1>Hakkında ve gizlilik</h1>
-    <div class="box"><p>Bu site kamuya açık kaynaklardan derlenmiş eğitim amaçlı bilgiler sunar. Silah veya parça satmaz, satışa yönlendirmez.</p>
-    <h2>Gizlilik</h2><p>Site hesap, form veya reklam çerezi kullanmaz. Favoriler, son bakılanlar ve tema seçimi yalnızca cihazında saklanır. Kaç kez görüntülendiğini bilmek için her sayfanın adresi ve günlük adedi sayılır; IP adresi, çerez veya kimlik kaydedilmez. Görseller ve ayrıntılı bilgiler Wikipedia ve Wikimedia Commons sunucularından yüklenir; bu sırada IP adresin Wikimedia'ya iletilir. Reklam eklenirse bu metin güncellenecektir.</p>
-    <h2>İletişim</h2><p><a href="mailto:aberattascii@gmail.com">aberattascii@gmail.com</a></p></div>`;
 };

@@ -6,6 +6,10 @@ const DB = {
 const U = {
   esc: s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
   val: v => (v === null || v === undefined || v === "") ? "" : U.esc(v),
+  sorted: (list, by) => {
+    const order = { name: (a, b) => a.name.localeCompare(b.name, "tr"), new: (a, b) => (b.year || 0) - (a.year || 0), old: (a, b) => (a.year || 9999) - (b.year || 9999) }[by];
+    return order ? [...list].sort(order) : list;
+  },
   cat: id => (DB.categories.find(c => c.id === id) || { name: id }).name,
   groups: () => [...new Set(DB.categories.map(c => c.group))],
   find: id => DB.systems.find(s => s.id === id),

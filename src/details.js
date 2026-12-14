@@ -111,9 +111,11 @@ async function loadDetails(system, el) {
 
     el.innerHTML = `${text.length && !system.described ? `<h2>Ayrıntılı bilgi</h2>${text.map(p => `<p class="para" lang="${lang}">${U.esc(p)}</p>`).join("")}` : ""}
       ${users("Kullanan ülkeler", current)}${users("Eskiden kullananlar", new Set([...former].filter(c => !current.has(c))))}
+      ${extraSections(doc, trPage && toDoc(trPage))}<div id="photos"></div>
       ${specs.size ? `<h2>Teknik özellikler</h2><table>${[...specs].slice(0, 40).map(([k, v]) => `<tr><th>${U.esc(k)}</th><td>${U.esc(v)}</td></tr>`).join("")}</table>` : ""}
       <h2>Bilgi kaynakları</h2>${sources.map(anchor).join("")}
       ${cited.size ? `<details><summary>Maddenin dayandığı kaynaklar (${cited.size})</summary>${[...cited.values()].map(anchor).join("")}</details>` : ""}
       <p class="src">Metin ve değerler Wikipedia (CC BY-SA 4.0) ile Wikidata'dan (CC0) alınır. Teknik değerlerin bir kısmı İngilizcedir.</p>`;
+    await gallery(page.title, el.querySelector("#photos"));
   } catch (e) { /* çevrimdışı */ }
 }

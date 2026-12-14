@@ -71,6 +71,12 @@ figcaption{font-size:11px;color:var(--muted);margin-top:8px}figcaption a{text-de
 .pager{display:flex;gap:10px;margin-top:28px}
 .pager a{flex:1;min-width:0;background:var(--panel);border-radius:16px;padding:14px;font-weight:600}
 .pager a:last-child{text-align:right}.pager small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+#order{margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;box-shadow:0 .5px 0 var(--line)}
+.row small{color:var(--muted);flex:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gallery figure img{aspect-ratio:4/3;height:auto;border-radius:14px}
+#more details>summary{font-size:17px;font-weight:600;color:var(--text);min-height:44px}
 .src a{text-decoration:underline;color:var(--muted);font-size:14px}
 
 .scroll{overflow-x:auto}
@@ -99,3 +105,5 @@ textarea{font:inherit;font-size:16px;background:var(--panel);color:var(--text);b
 
 .notice{max-width:920px;margin:4px auto 8px;padding:10px 16px;background:var(--panel);border-radius:14px;font-size:14px;width:calc(100% - 40px)}
 .days .bar{grid-template-columns:96px 1fr 44px}
+ul.para{padding-left:20px}
+#makers{margin-top:12px}
