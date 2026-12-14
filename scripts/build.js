@@ -165,7 +165,7 @@ const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <title>${U.esc(title)}</title>
 <meta name="description" content="${U.esc(description)}">
 <link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><a class="brand" href="/"><i></i>MilTech <span>Encyclopedia</span></a><button type="button" data-theme-toggle aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
+<body><header class="top"><a class="brand" href="/">MilTech <span>Encyclopedia</span></a><button type="button" data-theme-toggle aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
 ${notice ? `<p class="notice">${U.esc(notice)}</p>` : ""}
 ${main}
 <nav class="tabs">${nav}</nav>
@@ -199,8 +199,9 @@ for (const s of DB.systems) {
   const local = [];
   for (const x of byCountry.get(s.country)) { if (x.category !== s.category) local.push(x); if (local.length === 6) break; }
   const main = `<main><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
-<figure><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}"><figcaption>Görsel: ${U.esc([s.credit.by, s.credit.license].filter(Boolean).join(", ") || "Wikimedia Commons")}. <a href="${U.esc(s.credit.page)}" target="_blank" rel="noopener">Kaynak ve lisans</a></figcaption></figure>
-<div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div>
+<div class="cover${U.key(s.category) === "arms" ? " contain" : ""}"><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}">
+<div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div></div>
+<p class="credit">Görsel: ${U.esc([s.credit.by, s.credit.license].filter(Boolean).join(", ") || "Wikimedia Commons")}. <a href="${U.esc(s.credit.page)}" target="_blank" rel="noopener">Kaynak ve lisans</a></p>
 <div class="facts">${facts.map(([k, v]) => `<div><b>${U.esc(v)}</b><span>${k}</span></div>`).join("")}</div>
 <p lang="${s.aboutLang || "tr"}">${U.esc(s.about)}</p>
 ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0${s.aboutLang === "en" ? " (İngilizce)" : ""}</p>` : ""}

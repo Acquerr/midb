@@ -4,20 +4,24 @@ const Views = {};
 Views.home = app => {
   const domains = U.groups().map(g => `<h3>${g}</h3><div class="tiles">${DB.categories.filter(c => c.group === g).map(c =>
     `<a class="tile" href="#/kategoriler/${c.id}">${U.photo(U.inCategory(c.id)[0])}<b lang="en">${c.name}</b><small>${c.systems.length} sistem</small></a>`).join("")}</div>`).join("");
-  const slide = s => `<a class="slide" href="/sistem-${s.id}">${U.photo(s)}<b>${U.esc(s.name)}</b><small>${U.esc(s.role || s.country)}</small></a>`;
+  const poster = s => `<a class="slide" href="/sistem-${s.id}">${U.photo(s)}<b>${U.esc(s.name)}</b><small>${U.esc(s.role || s.country)}</small></a>`;
+  // Kapak: önce günün sistemi, sonra öne çıkanlar.
+  const today = U.today();
+  const covers = [today, ...DB.systems.filter(s => s.featured && s !== today)].slice(0, 7);
+  const cover = (s, i) => `<a href="/sistem-${s.id}"><span class="ph" data-g="${U.key(s.category)}"><img src="${U.esc(s.img)}" alt=""${i ? ' loading="lazy"' : ""} onload="this.parentNode.classList.add('ok')"></span>
+    <span class="cap"><small>${i ? "Öne çıkan" : "Günün sistemi"}, ${U.esc(s.country)}${s.year ? " " + s.year : ""}</small><b>${U.esc(s.name)}</b><em>İncele</em></span></a>`;
+  const newest = U.sorted(DB.systems.filter(s => s.year), "new").slice(0, 10);
   const recent = getRecent().map(U.find).filter(Boolean);
-  app.innerHTML = `<h1>Askeri teknolojiyi keşfet</h1>
-    <p class="sub">${DB.categories.length} kategoride kaynaklı bilgi</p>
+  app.innerHTML = `<div id="top"><div class="covers">${covers.map(cover).join("")}</div><p class="swipe">Diğerleri için yana kaydır</p></div>
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
     <div id="rest">
-      <div class="shortcuts"><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/ureticiler">Üreticiler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a><a class="btn" href="#/istatistik">İstatistikler</a></div>
-      <button type="button" class="primary" id="random">Rastgele bir sistem aç</button>
-      <h2>Günün sistemi</h2><div class="rail today">${slide(U.today())}</div>
-      <h2>Öne çıkanlar</h2><div class="rail">${DB.systems.filter(s => s.featured).map(slide).join("")}</div>
-      <div id="popular"></div>
+      <div class="chips"><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#/istatistik">İstatistikler</a></div>
+      <div id="popular" class="ranked"></div>
+      <h2>En yeni sistemler</h2><div class="rail">${newest.map(poster).join("")}</div>
       <h2>Kategoriler</h2>${domains}
-      ${recent.length ? `<h2>Son baktıkların</h2>${U.cards(recent)}` : ""}
+      ${recent.length ? `<h2>Son baktıkların</h2><div class="rail">${recent.map(poster).join("")}</div>` : ""}
+      <button type="button" class="primary" id="random">Rastgele bir sistem aç</button>
     </div>`;
   // Son 30 günde en çok açılan sistemler.
   fetch("/api/stats").then(r => r.ok ? r.json() : null).then(data => {
@@ -31,7 +35,7 @@ Views.home = app => {
   // Yazdıkça sonuçları göster.
   app.querySelector("#q").oninput = e => {
     const q = e.target.value.trim();
-    app.querySelector("#rest").hidden = !!q;
+    app.querySelector("#rest").hidden = app.querySelector("#top").hidden = !!q;
     const live = app.querySelector("#live");
     live.innerHTML = q ? "<h2>Sonuçlar</h2><div></div>" : "";
     if (q) U.paged(live.lastChild, DB.systems.filter(s => U.match(s, q)), 20);
