@@ -1,5 +1,5 @@
 // Sabit sayfalar: [dosya adı, başlık, açıklama, içerik].
-const MAIL = '<a href="mailto:aberattascii@gmail.com">aberattascii@gmail.com</a>';
+const MAIL = '<a href="mailto:miltechencyclopedia@gmail.com">miltechencyclopedia@gmail.com</a>';
 
 module.exports = [
   ["hakkinda", "Hakkında", "MilTech Encyclopedia nedir, bilgiler nereden gelir.", `

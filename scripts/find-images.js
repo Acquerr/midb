@@ -2,7 +2,7 @@
 // Sıra: Wikipedia makale görseli → Wikimedia Commons (sıkı doğrulama).
 const WIKI = process.env.WIKI_API || "https://en.wikipedia.org/w/api.php";
 const COMMONS = process.env.COMMONS_API || "https://commons.wikimedia.org/w/api.php";
-const AGENT = "MilIntelDB/1.0 (https://midb.aberattascii.workers.dev; aberattascii@gmail.com)";
+const AGENT = "MilIntelDB/1.0 (https://midb.aberattascii.workers.dev; miltechencyclopedia@gmail.com)";
 const MILITARY = /\b(weapons?|rifles?|guns?|pistols?|carbines?|firearms?|handguns?|tanks?|vehicles?|carriers?|howitzers?|artillery|mortars?|aircraft|airplanes?|monoplanes?|autogyros?|fighters?|bombers?|helicopters?|rotorcraft|drones?|uavs?|unmanned|ships?|submarines?|frigates?|destroyers?|corvettes?|cruisers?|cutters?|missiles?|rockets?|launchers?|military|armou?red|air defen[cs]e|interceptors?|warships?|revolvers?|cannons?|autocannons?|tankettes?|radars?|seaplanes?|biplanes?|triplanes?|flying boats?|half-tracks?|torpedo boats?|patrol boats?|missile boats?|minesweepers?|minelayers?|ironclads?|sloops?|battleships?|gunboats?|autogiros?)\b/i;
 const NOT_A_SYSTEM = /\b(politician|actor|actress|singer|footballer|cricketer|author|businessman|born|given name|surname|village|town|city|district|river|film|album|song|band|genus|species|plant|animal)\b/i;
 // Commons dosyasının başlığı/açıklaması/kategorileri sistemin türünü doğrulamalı.
