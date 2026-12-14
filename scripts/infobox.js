@@ -38,14 +38,35 @@ function plain(value) {
   return text.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/'{2,}/g, "").split(/\n|\*/).map(t => t.trim()).filter(Boolean).join(", ")
     .replace(/\s{2,}/g, " ").replace(/(,\s*)+/g, ", ").replace(/^[,\s]+|[,\s]+$/g, "");
 }
+// Bilgi kutusu okuma kuralları değişince artırılır; eski kayıtlar yeniden indirilir.
+const BOX = 2;
+// Giriş metni: bilgi kutusunda olmayan yıl ve üretici için. Yalnızca açık ifadeler okunur.
+const WHEN = ["(?:entered|introduced into|adopted into) (?:active |operational |military )?service", "(?:introduced|adopted|commissioned|fielded)", "(?:first flew|first flown|made its (?:first|maiden) flight)", "(?:entered (?:serial |mass )?production|produced|manufactured|built)", "(?:developed|designed)"];
+const MADE = /\b(?:manufactured|produced|built|developed)(?: primarily| mainly| originally| jointly)? by (?:the )?(?:[A-Za-z-]+ (?:company|firm|manufacturer) )?\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/i;
+const NOT_A_MAKER = /\b(army|navy|air force|forces|government|ministry|union|empire|republic|kingdom|states|reich|war)\b/i;
+function lead(source) {
+  let text = String(source).split(/\n==/)[0].replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>/gi, "").replace(/<ref[\s\S]*?<\/ref>/gi, "");
+  for (let before; before !== text;) { before = text; text = text.replace(/\{\{[^{}]*\}\}/g, "").replace(/\{\|[^{}]*\|\}/g, ""); }
+  text = text.replace(/\[\[(?:file|image):(?:[^\[\]]|\[\[[^\]]*\]\])*\]\]/gi, "");
+  const found = {}, made = text.match(MADE);
+  const maker = made && (made[2] || made[1]).trim();
+  if (maker && /^\p{Lu}/u.test(maker) && maker.length <= 60 && !NOT_A_MAKER.test(maker)) found.maker = maker;
+  const flat = text.replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/'{2,}/g, "");
+  for (const verb of WHEN) {
+    // "1980'ler" gibi on yıllar kesin yıl sayılmaz.
+    const m = flat.match(new RegExp(`\\b${verb}\\b[^.;]{0,40}?\\b(?:in|during|since) (?:early |late |mid-)?(?:(?:January|February|March|April|May|June|July|August|September|October|November|December) )?(19\\d\\d|20\\d\\d)(?!s|\\d)`, "i"));
+    if (m && Number(m[1]) <= NOW + 1) { found.year = Number(m[1]); break; }
+  }
+  return found;
+}
 function infobox(source) {
   const p = params(source), box = { specs: {} };
   const get = (...names) => { for (const n of names) { const v = plain(p[n]); if (v) return v; } return ""; };
   // Ölçüler: yalnızca ilk değer; rakam içermeyen metin alınmaz.
   const number = (...names) => { const v = get(...names).split(/[(;,]| \/ /)[0].replace(/\s+(empty|unloaded|loaded|with|without|unladen)\b.*$/i, "").trim(); return /\d/.test(v) && v.length <= 40 ? v : ""; };
-  const year = get("service", "in service", "introduction", "introduced", "first flight", "production date", "produced", "designed", "design date", "ship commissioned").match(/\b(19\d\d|20\d\d)\b/);
+  const year = get("service", "in service", "introduction", "introduced", "ship in service", "in service range", "in commission range", "ship commissioned", "first flight", "production date", "produced", "built range", "ship completed", "ship launched", "designed", "design date").match(/\b(19\d\d|20\d\d)\b/);
   if (year && Number(year[1]) <= NOW + 1) box.year = Number(year[1]);
-  const maker = get("manufacturer", "national origin manufacturer", "builder", "ship builder", "builders").split(/,|\(/)[0].trim();
+  const maker = get("manufacturer", "national origin manufacturer", "builder", "ship builder", "builders", "developer").split(/,|\(/)[0].trim();
   if (maker && maker.length <= 60) box.maker = maker;
   box.range = number("vehicle range", "effective range", "range", "ship range", "range km");
   if (box.range && p["range km"] && /^[\d.,]+$/.test(box.range)) box.range += " km";
@@ -57,6 +78,10 @@ function infobox(source) {
   spec("Azami hız", number("speed", "max speed", "ship speed", "max speed kmh"), p["max speed kmh"] && "km/h");
   const designer = get("designer");
   if (designer && designer.length <= 80) box.specs["Tasarımcı"] = designer;
+  const text = lead(source);
+  if (!box.year && text.year) box.year = text.year;
+  if (!box.maker && text.maker && !NOT_A_MAKER.test(text.maker)) box.maker = text.maker;
+  box.v = BOX;
   return box;
 }
-module.exports = { infobox, plain };
+module.exports = { infobox, lead, plain, BOX };

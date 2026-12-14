@@ -1,5 +1,5 @@
 // Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
-const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), PAGES = require("./pages.js"), { findOperators } = require("./find-operators.js"), isOld = require("./old.js"), report = require("./report.js"), { repair, prune } = require("./audit.js"), cache = require("./cache.js");
+const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), PAGES = require("./pages.js"), { findOperators } = require("./find-operators.js"), { BOX } = require("./infobox.js"), applyFacts = require("./facts.js"), isOld = require("./old.js"), report = require("./report.js"), { repair, prune } = require("./audit.js"), cache = require("./cache.js");
 
 (async () => {
 const BASE = "https://midb.aberattascii.workers.dev";
@@ -96,7 +96,7 @@ await findText(needText);
 needText.filter(s => s.about && s.aboutSource).forEach(s => { s.text = { about: s.about, aboutLang: s.aboutLang, aboutSource: s.aboutSource }; });
 await enrich(active.filter(s => found.has(s.id) && s.about && !s.extra).sort((a, b) => !!a.thumb - !!b.thumb), name => COUNTRY_NAMES[name] || "");
 // Kullanan ülkeler; önceki yayında bulunanlar yeniden indirilmez.
-await findOperators(active.filter(s => found.has(s.id) && s.about && s.wiki && !s.box).sort((a, b) => !!a.thumb - !!b.thumb));
+await findOperators(active.filter(s => found.has(s.id) && s.about && s.wiki && (!s.box || s.box.v !== BOX)).sort((a, b) => !!a.thumb - !!b.thumb));
 // Yalnızca boş alanlar doldurulur; elle yazılan ve panelden girilen bilgi önceliklidir.
 for (const s of active) {
   const x = s.extra;
@@ -117,6 +117,8 @@ for (const s of active) {
   s.range = s.range || b.range || "";
   s.specs = { ...b.specs, ...s.specs };
 }
+// Kaynağı elle doğrulanmış bilgiler her şeyden önceliklidir (panel düzenlemeleri hariç).
+applyFacts(DB.systems, fs.readFileSync("data/facts.txt", "utf8"), ctx.EDITS.systems || {});
 // Elle yazılan kısa listeler tam listeyle birleştirilir.
 for (const s of active) if (s.ops && s.ops.length) s.users = [...new Set([...(s.users || []), ...s.ops])];
 const fixed = repair(active);

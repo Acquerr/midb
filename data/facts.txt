@@ -1,0 +1,26 @@
+# ad|yıl|yıl etiketi|üretici|kaynak adresi. Yalnızca kaynakta görülen bilgi yazılır.
+TAI Anka-3|2023|İlk uçuş|TUSAŞ|https://www.dailysabah.com/business/defense/turkiye-crowns-decadelong-campaign-of-homegrown-aerospace-platforms
+TAI Kaan|2024|İlk uçuş|TUSAŞ|https://www.dailysabah.com/business/defense/turkiye-crowns-decadelong-campaign-of-homegrown-aerospace-platforms
+TAI Hürjet|2023|İlk uçuş|TUSAŞ|https://www.dailysabah.com/business/defense/turkiye-crowns-decadelong-campaign-of-homegrown-aerospace-platforms
+Bayraktar TB3|2023|İlk uçuş|Baykar|https://www.dailysabah.com/business/defense/turkiye-crowns-decadelong-campaign-of-homegrown-aerospace-platforms
+TAI Aksungur|2019|İlk uçuş|TUSAŞ|https://www.dailysabah.com/business/defense/turkiye-crowns-decadelong-campaign-of-homegrown-aerospace-platforms
+Kızılelma|2022|İlk uçuş|Baykar|https://www.dailysabah.com/business/defense/turkiye-crowns-decadelong-campaign-of-homegrown-aerospace-platforms
+T625 Gökbey|2018|İlk uçuş|TUSAŞ|https://en.wikipedia.org/wiki/TAI_T625_G%C3%B6kbey
+T929 ATAK 2|2023|İlk uçuş|TUSAŞ|https://en.wikipedia.org/wiki/TAI_T929_ATAK_2
+MPT-76|2014|Hizmete giriş|MKE|https://en.wikipedia.org/wiki/MKE_MPT
+Ada sınıfı|2011|Hizmete giriş|İstanbul Tersanesi|https://en.wikipedia.org/wiki/Ada-class_corvette
+İstif sınıfı|2024|Hizmete giriş||https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Turkish_Naval_Forces
+Reis sınıfı|2024|Hizmete giriş|Gölcük Tersanesi|https://en.wikipedia.org/wiki/Reis-class_submarine
+Yavuz sınıfı|1987|Hizmete giriş||https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Turkish_Naval_Forces
+Barbaros sınıfı|1997|Hizmete giriş||https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Turkish_Naval_Forces
+Gabya sınıfı|1997|Türk donanmasında hizmete giriş||https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Turkish_Naval_Forces
+Gür sınıfı|2003|Hizmete giriş||https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Turkish_Naval_Forces
+Preveze sınıfı|1994|Hizmete giriş||https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Turkish_Naval_Forces
+BMC Kirpi|2014|Hizmete giriş|BMC|https://en.wikipedia.org/wiki/BMC_Kirpi
+Otokar Cobra|1997|Hizmete giriş|Otokar|https://en.wikipedia.org/wiki/Otokar_Cobra
+Otokar Cobra II|2013|Hizmete giriş|Otokar|https://en.wikipedia.org/wiki/Otokar_Cobra_II
+Otokar Arma|||Otokar|
+Bayraktar Mini UAV|||Baykar|
+STM Alpagu|||STM|
+BMC Amazon|||BMC|
+FNSS Tulpar|||FNSS|

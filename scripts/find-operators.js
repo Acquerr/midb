@@ -88,7 +88,7 @@ async function sources(titles, deadline) {
   return result;
 }
 // Her sisteme s.ops (güncel kullanıcılar) ve s.box (bilgi kutusu) yazar; bulunamazsa boş dizi, indirilemezse dokunmaz.
-async function findOperators(systems, minutes = 2) {
+async function findOperators(systems, minutes = 4) {
   const deadline = Date.now() + minutes * 60e3, title = s => s.wiki.replace(/_/g, " ");
   const pages = await sources([...new Set(systems.map(title))], deadline);
   const parsed = new Map([...pages].map(([t, text]) => [t, parse(text)]));
@@ -102,7 +102,7 @@ async function findOperators(systems, minutes = 2) {
       more.current.forEach(c => page.current.add(c));
     }
     // Bilgi kutusundaki kullanıcılar (used_by) listeye eklenir.
-    const text = pages.get(title(s)), used = (text.match(/\|\s*(?:used_by|primary_user|primary user|more_users|more users)\s*=([\s\S]*?)(?=\n\s*\||\n\}\})/gi) || []).join("\n");
+    const text = pages.get(title(s)), used = (text.match(/\|\s*(?:operators|used_by|primary_user|primary user|more_users|more users)\s*=([\s\S]*?)(?=\n\s*\||\n\}\})/gi) || []).join("\n");
     used.split(/\n|<br\s*\/?>|\*|\|(?=\s*\{\{)/i).forEach(line => { const c = countryIn(line.replace(/^[^=]*=\s*(?=\{\{|\[\[|[A-Z])/, "")); if (c) page.current.add(c); });
     s.box = infobox(text);
     s.ops = [...page.current];
