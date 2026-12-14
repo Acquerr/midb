@@ -158,3 +158,15 @@ main a,td{overflow-wrap:anywhere}
 textarea{font:inherit;font-size:16px;background:var(--panel);color:var(--text);border:0;border-radius:14px;padding:12px 14px;width:100%}
 .muted{color:var(--muted);font-size:13px;margin:6px 0}
 .preview{max-width:100%;max-height:200px;object-fit:contain;border-radius:12px}
+
+/* Akış */
+.feed{height:calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 calc(50% - 50vw);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed article{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;color:#fff;background:#111}
+.feed .ph{position:absolute;inset:0;background:#111}
+.feed .ph[data-g=arms] img{padding:0 0 35%}
+.feed .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(0,0,0,.94))}
+.feed .cap{position:absolute;z-index:1;left:max(20px,calc(50vw - 360px));right:20px;bottom:22px}
+.feed small{font-size:13px;font-weight:600;opacity:.7}
+.feed h2{margin:4px 0 6px;font-size:clamp(34px,10vw,56px);line-height:1;overflow-wrap:anywhere}
+.feed p{opacity:.8;margin-bottom:14px}
+.feed .btn{background:#fff;color:#000}.feed button{background:rgba(255,255,255,.18);color:#fff}

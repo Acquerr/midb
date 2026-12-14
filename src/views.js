@@ -11,13 +11,15 @@ Views.home = app => {
   const cover = (s, i) => `<a href="/sistem-${s.id}"><span class="ph" data-g="${U.key(s.category)}"><img src="${U.esc(s.img)}" alt=""${i ? ' loading="lazy"' : ""} onload="this.parentNode.classList.add('ok')"></span>
     <span class="cap"><small>${i ? "Öne çıkan" : "Günün sistemi"}, ${U.esc(s.country)}${s.year ? " " + s.year : ""}</small><b>${U.esc(s.name)}</b><em>İncele</em></span></a>`;
   const newest = U.sorted(DB.systems.filter(s => s.year), "new").slice(0, 10);
+  const turkish = U.sorted(DB.systems.filter(s => Countries.of(s).includes("Türkiye")), "new").slice(0, 14);
   const recent = getRecent().map(U.find).filter(Boolean);
   app.innerHTML = `<div id="top"><div class="covers">${covers.map(cover).join("")}</div><p class="swipe">Diğerleri için yana kaydır</p></div>
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
     <div id="rest">
-      <div class="chips"><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#/istatistik">İstatistikler</a></div>
+      <div class="chips"><a href="#/akis">Akış</a><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#/istatistik">İstatistikler</a></div>
       <div id="popular" class="ranked"></div>
+      <h2>Türk yapımı</h2><div class="rail">${turkish.map(poster).join("")}</div>
       <h2>En yeni sistemler</h2><div class="rail">${newest.map(poster).join("")}</div>
       <h2>Kategoriler</h2>${domains}
       ${recent.length ? `<h2>Son baktıkların</h2><div class="rail">${recent.map(poster).join("")}</div>` : ""}
@@ -149,6 +151,23 @@ Views.stats = app => {
     <h2>En çok üreten ülkeler</h2>${U.chart(top(DB.systems.flatMap(s => Countries.of(s)), 12), c => "#/ulkeler/" + encodeURIComponent(c))}
     <h2>En çok sistem kullanan ülkeler</h2>${U.chart(top(DB.systems.flatMap(s => s.users), 12), c => "#/ulkeler/" + encodeURIComponent(c))}
     <p class="muted">Sayılar bu sitedeki kayıtlara göredir; dünyadaki toplam envanteri göstermez.</p>`;
+};
+
+// Akış: rastgele sırayla, ekranı kaplayan kartlar; yukarı kaydırdıkça devam eder.
+Views.feed = app => {
+  const order = [...DB.systems];
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  app.innerHTML = `<div class="feed"></div>`;
+  const feed = app.querySelector(".feed");
+  let shown = 0;
+  const more = () => {
+    feed.insertAdjacentHTML("beforeend", order.slice(shown, shown += 6).map(s => `<article><span class="ph" data-g="${U.key(s.category)}"><img src="${U.esc(s.img)}" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')"></span>
+      <div class="cap"><small>${U.esc(U.cat(s.category))}</small><h2>${U.esc(s.name)}</h2><p>${U.esc([s.role, s.country, s.year].filter(Boolean).join(", "))}</p>
+      <a class="btn" href="/sistem-${s.id}">İncele</a> <button type="button" data-fav="${s.id}"></button></div></article>`).join(""));
+    markFavorites();
+  };
+  feed.onscroll = () => { if (feed.scrollTop + feed.clientHeight * 3 > feed.scrollHeight) more(); };
+  more();
 };
 
 Views.favorites = app => {

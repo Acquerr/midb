@@ -50,7 +50,7 @@
 .columns:empty{display:none}
 .columns div{flex:1;max-width:44px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
 .columns i{width:100%;background:var(--accent);border-radius:5px;min-height:3px}
-.admin .bar{grid-template-columns:120px 1fr 44px}
+.admin .bar{grid-template-columns:150px 1fr 44px}
 .admin .bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .admin .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 

@@ -1,17 +1,43 @@
-// Ziyaret sayacı. Yalnızca gün, sayfa ve adet saklanır; IP, çerez veya kimlik tutulmaz.
+// Ziyaret sayacı. Yalnızca gün bazında adetler saklanır (sayfa, cihaz türü, ülke vb.); IP, çerez veya kimlik tutulmaz.
 import { DurableObject } from "cloudflare:workers";
 
 // Gün sınırı Türkiye saatine göre.
 const day = ago => new Date(Date.now() + 3 * 3600e3 - ago * 86400e3).toISOString().slice(0, 10);
+
+// Ziyaretin dökümü: cihaz, sistem, tarayıcı, geliş kaynağı, ülke ve kıta. Ham tarayıcı bilgisi saklanmaz.
+function describe(request, body) {
+  const ua = request.headers.get("user-agent") || "", cf = request.cf || {};
+  // iPad'deki Safari kendini Mac olarak tanıtır; dokunmatik bilgisiyle ayrılır.
+  const ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && body.touch);
+  const device = ipad || /Tablet|Android(?!.*Mobile)/.test(ua) ? "Tablet" : /iPhone|iPod|Android|Mobile/.test(ua) ? "Telefon" : "Bilgisayar";
+  const os = ipad ? "iPadOS" : /iPhone|iPod/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "macOS" : /Linux|CrOS/.test(ua) ? "Linux" : "Diğer";
+  const browser = /Edg/.test(ua) ? "Edge" : /OPR|Opera/.test(ua) ? "Opera" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /Firefox|FxiOS/.test(ua) ? "Firefox" : /Chrome|CriOS/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "Diğer";
+  const from = typeof body.from === "string" && /^[a-z0-9.-]{3,60}$/.test(body.from) ? body.from.replace(/^(www|m|l)\./, "") : "Doğrudan";
+  return { device, os, browser, from, country: /^[A-Z]{2}$/.test(cf.country) ? cf.country : "??", continent: /^[A-Z]{2}$/.test(cf.continent) ? cf.continent : "??" };
+}
 
 export class Stats extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS hits (day TEXT, path TEXT, views INTEGER, visits INTEGER, PRIMARY KEY (day, path))");
     ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS reports (id TEXT, reason TEXT, count INTEGER, last TEXT, PRIMARY KEY (id, reason))");
+    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS visitors (day TEXT, kind TEXT, key TEXT, n INTEGER, PRIMARY KEY (day, kind, key))");
   }
-  hit(path, visit) {
+  hit(path, visit, who) {
     this.ctx.storage.sql.exec("INSERT INTO hits VALUES (?, ?, 1, ?) ON CONFLICT (day, path) DO UPDATE SET views = views + 1, visits = visits + excluded.visits", day(0), path, visit);
+    if (who) for (const [kind, key] of Object.entries(who)) {
+      // Uydurma geliş kaynakları depoyu şişirmesin: günde en fazla 200 farklı adres.
+      const many = kind === "from" && !this.ctx.storage.sql.exec("SELECT 1 FROM visitors WHERE day = ? AND kind = 'from' AND key = ?", day(0), key).toArray().length &&
+        this.ctx.storage.sql.exec("SELECT COUNT(*) AS n FROM visitors WHERE day = ? AND kind = 'from'", day(0)).one().n >= 200;
+      this.ctx.storage.sql.exec("INSERT INTO visitors VALUES (?, ?, ?, 1) ON CONFLICT (day, kind, key) DO UPDATE SET n = n + 1", day(0), kind, many ? "Diğer" : key);
+    }
+  }
+  // Son 30 günün dökümü: { tür: [[ad, adet], …] }.
+  audience() {
+    const result = {};
+    for (const row of this.ctx.storage.sql.exec("SELECT kind, key, SUM(n) AS n FROM visitors WHERE day >= ? GROUP BY kind, key ORDER BY n DESC", day(29)))
+      (result[row.kind] ||= []).push([row.key, row.n]);
+    return result;
   }
   // Hata bildirimleri: yalnızca sistem, neden, adet ve gün saklanır. En fazla 500 satır.
   complain(id, reason) {
@@ -61,14 +87,18 @@ export default {
       const done = request.method === "DELETE" ? await request.json().catch(() => null) : null;
       return Response.json(await stats().complaints(done), { headers: { "cache-control": "no-store" } });
     }
-    if (url.pathname === "/api/stats" && request.method === "GET")
-      return Response.json(await stats().report(), { headers: { "cache-control": "no-store" } });
+    if (url.pathname === "/api/stats" && request.method === "GET") {
+      const report = await stats().report();
+      // Ziyaretçi dökümü yalnızca site sahibine gönderilir.
+      if (await isOwner(request)) report.audience = await stats().audience();
+      return Response.json(report, { headers: { "cache-control": "no-store" } });
+    }
     if (url.pathname === "/api/hit" && request.method === "POST") {
       if (request.headers.get("origin") !== url.origin) return new Response(null, { status: 403 });
       let body = {};
       try { body = await request.json(); } catch (e) {}
       if (!/^\/(sistem-[a-z0-9-]{1,70})?$/.test(body?.path)) return new Response(null, { status: 400 });
-      await stats().hit(body.path, body.visit ? 1 : 0);
+      await stats().hit(body.path, body.visit ? 1 : 0, body.visit ? describe(request, body) : null);
       return new Response(null, { status: 204 });
     }
     return new Response("Sayfa bulunamadı", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });

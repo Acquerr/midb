@@ -51,7 +51,7 @@ document.addEventListener("click", async e => {
 });
 markFavorites();
 
-// Ziyaret sayacı: yalnızca sayfa adresi gönderilir. Panele giriş yapılan cihaz sayılmaz.
+// Ziyaret sayacı: sayfa adresi, gelinen sitenin adı ve dokunmatik ekran bilgisi gönderilir. Panele giriş yapılan cihaz sayılmaz.
 (() => {
   const path = location.pathname.replace(/\.html$/, "").replace(/^\/index$/, "/");
   let visit = 1;
@@ -60,5 +60,7 @@ markFavorites();
     visit = sessionStorage.getItem("seen") ? 0 : 1;
     sessionStorage.setItem("seen", "1");
   } catch (e) {}
-  fetch("/api/hit", { method: "POST", body: JSON.stringify({ path, visit }), keepalive: true }).catch(() => {});
+  let from = "";
+  try { const host = document.referrer && new URL(document.referrer).hostname; if (host !== location.hostname) from = host; } catch (e) {}
+  fetch("/api/hit", { method: "POST", body: JSON.stringify({ path, visit, from, touch: navigator.maxTouchPoints > 1 }), keepalive: true }).catch(() => {});
 })();

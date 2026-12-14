@@ -40,13 +40,14 @@ function contentStats() {
 }
 async function visitorStats() {
   try {
-    const res = await fetch("/api/stats", { cache: "no-store" });
+    const res = await fetch("/api/stats", { cache: "no-store", headers: token ? { authorization: "Bearer " + token } : {} });
     if (!res.ok) throw new Error(res.status);
     const v = await res.json();
     kpis($("visits"), [["Bugün", v.today.visits], ["7 gün", v.week.visits], ["30 gün", v.month.visits], ["Toplam", v.total.visits]]);
     const days = [...v.days].sort((a, b) => a.day.localeCompare(b.day)).slice(-14), max = Math.max(1, ...days.map(d => d.views));
     $("days").innerHTML = days.map(d => `<div><span>${d.views}</span><i></i><span>${esc(d.day.slice(8))}</span></div>`).join("");
     $("days").querySelectorAll("i").forEach((bar, k) => bar.style.height = days[k].views / max * 75 + "%");
+    audienceStats(v.audience);
     $("visitNote").textContent = `Toplam ${v.total.views} sayfa görüntüleme. Sütunlar günlük görüntüleme. Giriş yaptığın cihaz sayılmaz.`;
     const title = path => path === "/" ? "Ana sayfa" : (site.systems.find(s => "/sistem-" + s.id === path) || { name: path }).name;
     v.pages.forEach(p => views[p.path.replace("/sistem-", "")] = p.views);
@@ -55,6 +56,23 @@ async function visitorStats() {
   } catch (e) {
     $("visitNote").textContent = "Ziyaret sayacı yanıt vermiyor (" + e.message + ").";
   }
+}
+
+// Son 30 günün ziyaretleri: cihaz, kıta, ülke, sistem, tarayıcı ve geliş kaynağı.
+const CONTINENTS = { AF: "Afrika", AN: "Antarktika", AS: "Asya", EU: "Avrupa", NA: "Kuzey Amerika", OC: "Okyanusya", SA: "Güney Amerika" };
+function audienceStats(data) {
+  const region = new Intl.DisplayNames(["tr"], { type: "region" });
+  const country = code => { try { return code === "XX" || code === "T1" ? "Bilinmiyor" : code === "US" ? "ABD" : region.of(code); } catch (e) { return "Bilinmiyor"; } };
+  const show = (id, kind, name = k => k) => {
+    const rows = (data && data[kind]) || [], total = rows.reduce((sum, r) => sum + r[1], 0);
+    chart($(id), rows.slice(0, 12).map(([key, n]) => [`${name(key)} %${Math.round(n / total * 100)}`, n]));
+  };
+  show("byDevice", "device");
+  show("byContinent", "continent", k => CONTINENTS[k] || "Bilinmiyor");
+  show("byVisitorCountry", "country", country);
+  show("byOs", "os");
+  show("byBrowser", "browser");
+  show("byFrom", "from");
 }
 
 function notePreview() {

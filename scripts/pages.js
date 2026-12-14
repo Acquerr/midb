@@ -13,7 +13,7 @@ module.exports = [
 <h2>Cihazında saklananlar</h2>
 <p>Favoriler, son baktığın sistemler ve tema seçimi yalnızca tarayıcında tutulur. Tarayıcı verilerini silince kaybolur.</p>
 <h2>Sunucuda sayılanlar</h2>
-<p>Sayfa adresi ile günlük görüntülenme ve ziyaret adedi sayılır. "Hata bildir" kullanırsan sistem, neden, adet ve gün kaydedilir. Bu kayıtlarda ad, IP adresi veya kimlik tutulmaz.</p>
+<p>Sayfa adresi ile günlük görüntülenme ve ziyaret adedi sayılır. Ziyaretler ayrıca cihaz türü, işletim sistemi, tarayıcı, gelinen sitenin adı, ülke ve kıtaya göre toplu olarak sayılır; bu sayılar tek tek ziyaretçilerle eşleştirilmez. "Hata bildir" kullanırsan sistem, neden, adet ve gün kaydedilir. Bu kayıtlarda ad, IP adresi veya kimlik tutulmaz.</p>
 <h2>Üçüncü taraflar</h2>
 <p>Site Cloudflare üzerinde yayınlanır. Görseller ve ayrıntılı bilgiler tarayıcın tarafından Wikipedia, Wikidata ve Wikimedia Commons'tan yüklenir. Cloudflare ve Wikimedia bu sırada IP adresin gibi bağlantı bilgilerini kendi politikalarına göre işler.</p>
 <h2>Değişiklikler</h2>
