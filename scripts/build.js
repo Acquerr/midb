@@ -130,7 +130,7 @@ console.log(`Denetim: ${fixed} sistemde metin düzeltildi, ${audit.wrongPhoto} y
 // Kategori sınırı yüzünden bilerek çıkarılanlar düşüş sayılmaz.
 const kept = new Set(crawl.list.map(x => x.wiki));
 const oldTitles = new Set(DB.systems.filter(s => old.has(s.id)).map(s => s.wiki));
-const before = Object.entries(known).filter(([k, x]) => !x.old && !oldTitles.has(k) && !removed.has(k) && !dropped.has(k) && (!x.cat || kept.has(k))).length;
+const before = Object.entries(known).filter(([k, x]) => !x.old && !x.out && !oldTitles.has(k) && !removed.has(k) && !dropped.has(k) && (!x.cat || kept.has(k))).length;
 if (before && found.size < before * 0.8) throw new Error(`Sistem sayısı düştü: ${before} → ${found.size}`);
 if (found.size < active.length * 0.25) throw new Error("Açıklama/görsel kaynaklarına ulaşılamadı: " + found.size);
 // Yönetim panelinin okuduğu durum ve sistem listesi. Panelden eklenenler eksik olsa da görünür.
@@ -147,7 +147,10 @@ const admin = {
 // Eski sistemler işaretlenir; tarama onları yeniden eklemez.
 const store = Object.fromEntries(Object.entries(known).filter(([, x]) => x.old));
 for (const title of oldTitles) if (title) store[title] = { old: 1 };
+// O an yayınlanamayan toplu kayıtlar da saklanır: katalog dondurulduğu için silinirse bir daha gelmez.
 for (const s of DB.systems) {
+  if (s.thumb && s.wiki && !found.has(s.id) && !oldTitles.has(s.wiki))
+    store[s.wiki] = { qid: s.qid, text: s.text, extra: s.extra, ops: s.ops, box: s.box, cat: s.category, role: s.role, name: s.name, wiki: s.wiki, country: s.country, thumb: s.thumb, out: 1 };
   if (!s.wiki || !found.has(s.id)) continue;
   store[s.wiki] = { qid: s.qid, text: s.text, extra: s.extra, ops: s.ops, box: s.box };
   if (s.thumb) {
@@ -155,6 +158,8 @@ for (const s of DB.systems) {
     Object.assign(store[s.wiki], { cat: s.category, role: s.role, name: s.name, wiki: s.wiki, country: s.country, thumb: { src, page, by, license, file } });
   }
 }
+// Önceki yayında olup bu yayında olmayanlar denetim sayfasında listelenir.
+const gone = DB.systems.filter(s => !found.has(s.id) && s.wiki && known[s.wiki] && !known[s.wiki].old && !known[s.wiki].out).map(s => s.name);
 const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.group, systems: DB.systems.filter(s => s.category === c.id && found.has(s.id)).map(s => {
   const { src, page, by, license } = found.get(s.id);
   return { ...s, query: undefined, strict: undefined, img: src, credit: { page, by, license } };
@@ -242,7 +247,7 @@ ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.
 for (const [name, title, description, content] of PAGES)
   fs.writeFileSync(`dist/${name}.html`, page(`${title} | MilTech Encyclopedia`, description, `<main><h1>${title}</h1>${content}</main>`, js("features.js")));
 
-report(DB.systems, found, U, page, (name, html) => fs.writeFileSync(`dist/${name}.html`, html));
+report(DB.systems, found, U, page, (name, html) => fs.writeFileSync(`dist/${name}.html`, html), gone);
 // Boş açıklama veya "undefined" içeren sayfa yayınlanmaz.
 const broken = DB.systems.filter(s => !s.about || !s.name || !s.country || !s.img);
 if (broken.length) throw new Error("Eksik sayfa: " + broken.length + " " + broken[0].id);
