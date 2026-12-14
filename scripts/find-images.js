@@ -17,7 +17,11 @@ async function getJson(url, tries = 5) {
     let wait = 1000 * i;
     try {
       const res = await fetch(url, { headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(20000) });
-      if (res.ok) return await res.json();
+      if (res.ok) {
+        const data = await res.json();
+        // API yoğunlukta 200 ile hata döndürebilir: boş sonuç sayılmaz, yeniden denenir.
+        if (!data.error || !/ratelimited|maxlag|readonly|internal_api/.test(data.error.code) || i >= tries) return data;
+      }
       wait = Math.min(Number(res.headers.get("retry-after")) * 1000 || wait * 2, 30000);
       if (i >= tries) throw new Error("HTTP " + res.status + " " + url);
     } catch (e) { if (i >= tries) throw e; }

@@ -86,6 +86,11 @@ for (const s of active) {
   s.qid = s.qid || old.qid;
 }
 const { found, errors } = await findImages(active.filter(s => !s.img));
+// Görsel araması bu kez sonuç vermezse önceki yayındaki görsel kullanılır (yanlış işaretlenenler hariç).
+for (const s of active) {
+  const before = s.wiki && ((known[s.wiki] || {}).imgs || {})[s.id];
+  if (before && !s.strict && !s.img && !found.has(s.id)) found.set(s.id, before);
+}
 active.filter(s => s.img).forEach(s => found.set(s.id, { src: s.img, ...s.credit }));
 // Aynı görseli kullanan toplu kayıt, elle yazılan bir sistemin kopyasıdır (yönlendirme maddeleri).
 const curated = new Set(active.filter(s => !s.thumb && found.has(s.id)).map(s => found.get(s.id).src));
@@ -155,7 +160,9 @@ for (const s of DB.systems) {
   if (s.thumb && s.wiki && !found.has(s.id) && !oldTitles.has(s.wiki))
     store[s.wiki] = { qid: s.qid, text: s.text, extra: s.extra, ops: s.ops, box: s.box, cat: s.category, role: s.role, name: s.name, wiki: s.wiki, country: s.country, thumb: s.thumb, out: 1 };
   if (!s.wiki || !found.has(s.id)) continue;
-  store[s.wiki] = { qid: s.qid, text: s.text, extra: s.extra, ops: s.ops, box: s.box };
+  // Aynı maddeyi paylaşan sistemlerin görselleri kimliğe göre birlikte saklanır.
+  const image = found.get(s.id), imgs = { ...(store[s.wiki] || {}).imgs, [s.id]: { src: image.src, page: image.page, by: image.by, license: image.license, file: image.file } };
+  store[s.wiki] = { qid: s.qid, text: s.text, extra: s.extra, ops: s.ops, box: s.box, imgs };
   if (s.thumb) {
     const { src, page, by, license, file } = found.get(s.id);
     Object.assign(store[s.wiki], { cat: s.category, role: s.role, name: s.name, wiki: s.wiki, country: s.country, thumb: { src, page, by, license, file } });
