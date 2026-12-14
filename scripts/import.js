@@ -51,7 +51,7 @@ module.exports = async function importSystems(known, curated) {
     } while (next && Date.now() < deadline);
     for (const p of found.values()) {
       const desc = p.description || "";
-      if (!room(job.cat) || items.has(p.title) || pending.has(p.title) || !p.thumbnail || BAD_IMAGE.test(p.pageimage)) continue;
+      if (!room(job.cat) || (known[p.title] || {}).old || /\b1[4-8]\d\d\b/.test(desc) || items.has(p.title) || pending.has(p.title) || !p.thumbnail || BAD_IMAGE.test(p.pageimage)) continue;
       if (!job.match.test(desc) || NOT.test(desc) || /^list of/i.test(p.title)) continue;
       // Ülke maddenin tanımından, yoksa kategori adından ("German fighter aircraft") alınır.
       const from = countries(desc), origin = from.length ? from : countries(job.name);
