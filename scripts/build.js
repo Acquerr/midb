@@ -1,5 +1,5 @@
 // Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
-const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), PAGES = require("./pages.js"), { findOperators } = require("./find-operators.js"), isOld = require("./old.js"), { repair, prune } = require("./audit.js"), cache = require("./cache.js");
+const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), PAGES = require("./pages.js"), { findOperators } = require("./find-operators.js"), isOld = require("./old.js"), report = require("./report.js"), { repair, prune } = require("./audit.js"), cache = require("./cache.js");
 
 (async () => {
 const BASE = "https://midb.aberattascii.workers.dev";
@@ -76,6 +76,7 @@ for (const s of active) {
   if (!s.about && old.text) { s.text = old.text; Object.assign(s, old.text); }
   if (old.extra) s.extra = old.extra;
   if (old.ops) s.ops = old.ops;
+  if (old.box) s.box = old.box;
   s.qid = s.qid || old.qid;
 }
 const { found, errors } = await findImages(active.filter(s => !s.img));
@@ -89,7 +90,7 @@ await findText(needText);
 needText.filter(s => s.about && s.aboutSource).forEach(s => { s.text = { about: s.about, aboutLang: s.aboutLang, aboutSource: s.aboutSource }; });
 await enrich(active.filter(s => found.has(s.id) && s.about && !s.extra).sort((a, b) => !!a.thumb - !!b.thumb), name => COUNTRY_NAMES[name] || "");
 // Kullanan ülkeler; önceki yayında bulunanlar yeniden indirilmez.
-await findOperators(active.filter(s => found.has(s.id) && s.about && s.wiki && !s.ops).sort((a, b) => !!a.thumb - !!b.thumb));
+await findOperators(active.filter(s => found.has(s.id) && s.about && s.wiki && !s.box).sort((a, b) => !!a.thumb - !!b.thumb));
 // Yalnızca boş alanlar doldurulur; elle yazılan ve panelden girilen bilgi önceliklidir.
 for (const s of active) {
   const x = s.extra;
@@ -100,6 +101,15 @@ for (const s of active) {
   if (!(s.users || []).length && x.users) s.users = x.users;
   s.specs = { ...x.specs, ...s.specs };
   }
+}
+// Hâlâ boş olan alanlar Wikipedia bilgi kutusundan doldurulur.
+for (const s of active) {
+  const b = s.box;
+  if (!b) continue;
+  if (!s.year && b.year) s.year = b.year;
+  s.maker = s.maker || b.maker || "";
+  s.range = s.range || b.range || "";
+  s.specs = { ...b.specs, ...s.specs };
 }
 // Elle yazılan kısa listeler tam listeyle birleştirilir.
 for (const s of active) if (s.ops && s.ops.length) s.users = [...new Set([...(s.users || []), ...s.ops])];
@@ -133,7 +143,7 @@ const store = Object.fromEntries(Object.entries(known).filter(([, x]) => x.old))
 for (const title of oldTitles) if (title) store[title] = { old: 1 };
 for (const s of DB.systems) {
   if (!s.wiki || !found.has(s.id)) continue;
-  store[s.wiki] = { qid: s.qid, text: s.text, extra: s.extra, ops: s.ops };
+  store[s.wiki] = { qid: s.qid, text: s.text, extra: s.extra, ops: s.ops, box: s.box };
   if (s.thumb) {
     const { src, page, by, license, file } = found.get(s.id);
     Object.assign(store[s.wiki], { cat: s.category, role: s.role, name: s.name, wiki: s.wiki, country: s.country, thumb: { src, page, by, license, file } });
@@ -145,7 +155,7 @@ const published = DB.categories.map(c => ({ id: c.id, name: c.name, group: c.gro
 }) })).filter(c => c.systems.length);
 DB.categories.splice(0, DB.categories.length, ...published);
 DB.systems.splice(0, DB.systems.length, ...published.flatMap(c => c.systems.map(s => ({ specs: {}, users: [], sources: [], ...s, category: c.id }))));
-const drop = { ops: undefined, extra: undefined, text: undefined, qid: undefined, about: undefined, aboutLang: undefined, aboutSource: undefined, thumb: undefined, credit: undefined, wiki: undefined, sources: undefined };
+const drop = { box: undefined, ops: undefined, extra: undefined, text: undefined, qid: undefined, about: undefined, aboutLang: undefined, aboutSource: undefined, thumb: undefined, credit: undefined, wiki: undefined, sources: undefined };
 const data = "const CATALOG = " + JSON.stringify(published.map(c => ({ ...c, systems: c.systems.map(s => ({ ...s, ...drop })) }))) + ";";
 const byCategory = new Map(), byCountry = new Map();
 for (const s of DB.systems) for (const [map, key] of [[byCategory, s.category], [byCountry, s.country]]) (map.get(key) || map.set(key, []).get(key)).push(s);
@@ -226,6 +236,7 @@ ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.
 for (const [name, title, description, content] of PAGES)
   fs.writeFileSync(`dist/${name}.html`, page(`${title} | MilTech Encyclopedia`, description, `<main><h1>${title}</h1>${content}</main>`, js("features.js")));
 
+report(DB.systems, found, U, page, (name, html) => fs.writeFileSync(`dist/${name}.html`, html));
 // Boş açıklama veya "undefined" içeren sayfa yayınlanmaz.
 const broken = DB.systems.filter(s => !s.about || !s.name || !s.country || !s.img);
 if (broken.length) throw new Error("Eksik sayfa: " + broken.length + " " + broken[0].id);

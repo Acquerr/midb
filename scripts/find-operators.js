@@ -1,6 +1,7 @@
 // Kullanan ülkelerin tam listesi: maddenin kaynak metnindeki "Operators/Users" bölümü ve ayrı kullanıcı listesi maddesi.
 const fs = require("fs");
 const { api, sleep } = require("./find-images.js");
+const { infobox, plain } = require("./infobox.js");
 const WIKI = process.env.WIKI_API || "https://en.wikipedia.org/w/api.php";
 // Ülke adları tarayıcıdaki ile aynı dosyadan okunur.
 const COUNTRY = new Function(fs.readFileSync("src/countries-tr.js", "utf8") + ";return COUNTRY_TR")();
@@ -86,7 +87,7 @@ async function sources(titles, deadline) {
   }));
   return result;
 }
-// Her sisteme s.ops (güncel kullanıcılar) yazar; bulunamazsa boş dizi, indirilemezse dokunmaz.
+// Her sisteme s.ops (güncel kullanıcılar) ve s.box (bilgi kutusu) yazar; bulunamazsa boş dizi, indirilemezse dokunmaz.
 async function findOperators(systems, minutes = 2) {
   const deadline = Date.now() + minutes * 60e3, title = s => s.wiki.replace(/_/g, " ");
   const pages = await sources([...new Set(systems.map(title))], deadline);
@@ -100,6 +101,10 @@ async function findOperators(systems, minutes = 2) {
       const more = parse(lists.get(t), true);
       more.current.forEach(c => page.current.add(c));
     }
+    // Bilgi kutusundaki kullanıcılar (used_by) listeye eklenir.
+    const text = pages.get(title(s)), used = (text.match(/\|\s*(?:used_by|primary_user|primary user|more_users|more users)\s*=([\s\S]*?)(?=\n\s*\||\n\}\})/gi) || []).join("\n");
+    used.split(/\n|<br\s*\/?>|\*|\|(?=\s*\{\{)/i).forEach(line => { const c = countryIn(line.replace(/^[^=]*=\s*(?=\{\{|\[\[|[A-Z])/, "")); if (c) page.current.add(c); });
+    s.box = infobox(text);
     s.ops = [...page.current];
     if (s.ops.length) filled++;
   }
