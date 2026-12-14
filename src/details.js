@@ -116,6 +116,6 @@ async function loadDetails(system, el) {
       <h2>Bilgi kaynakları</h2>${sources.map(anchor).join("")}
       ${cited.size ? `<details><summary>Maddenin dayandığı kaynaklar (${cited.size})</summary>${[...cited.values()].map(anchor).join("")}</details>` : ""}
       <p class="src">Metin ve değerler Wikipedia (CC BY-SA 4.0) ile Wikidata'dan (CC0) alınır. Teknik değerlerin bir kısmı İngilizcedir.</p>`;
-    await gallery(page.title, el.querySelector("#photos"));
+    await gallery(page.title, el.querySelector("#photos"), system.name);
   } catch (e) { /* çevrimdışı */ }
 }
