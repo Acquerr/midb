@@ -5,11 +5,10 @@ Views.home = app => {
   const domains = U.groups().map(g => `<h3>${g}</h3><div class="tiles">${DB.categories.filter(c => c.group === g).map(c =>
     `<a class="tile" href="#/kategoriler/${c.id}">${U.photo(U.inCategory(c.id)[0])}<b lang="en">${c.name}</b><small>${c.systems.length} sistem</small></a>`).join("")}</div>`).join("");
   const poster = s => `<a class="slide" href="/sistem-${s.id}">${U.photo(s)}<b>${U.esc(s.name)}</b><small>${U.esc(s.role || s.country)}</small></a>`;
-  // Kapak: önce günün sistemi, sonra öne çıkanlar.
-  const today = U.today();
-  const covers = [today, ...DB.systems.filter(s => s.featured && s !== today)].slice(0, 7);
+  // Kapak: günün sistemi ve günün seçkisi; her gece 12'de yenilenir.
+  const covers = U.daily(7);
   const cover = (s, i) => `<a href="/sistem-${s.id}"><span class="ph" data-g="${U.key(s.category)}"><img src="${U.esc(s.img)}" alt=""${i ? ' loading="lazy"' : ""} onload="this.parentNode.classList.add('ok')"></span>
-    <span class="cap"><small>${i ? "Öne çıkan" : "Günün sistemi"}, ${U.esc(s.country)}${s.year ? " " + s.year : ""}</small><b>${U.esc(s.name)}</b><em>İncele</em></span></a>`;
+    <span class="cap"><small>${i ? "Günün seçkisi" : "Günün sistemi"}, ${U.esc(s.country)}${s.year ? " " + s.year : ""}</small><b>${U.esc(s.name)}</b><em>İncele</em></span></a>`;
   const newest = U.sorted(DB.systems.filter(s => s.year), "new").slice(0, 10);
   const turkish = U.sorted(DB.systems.filter(s => Countries.of(s).includes("Türkiye")), "new").slice(0, 14);
   const recent = getRecent().map(U.find).filter(Boolean);

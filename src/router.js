@@ -11,3 +11,12 @@ function render() {
 }
 window.addEventListener("hashchange", render);
 render();
+
+// Sayfa açık kalırsa gece 12'den sonra ana sayfa yenilenir.
+const today = () => Math.floor((Date.now() + 3 * 3600e3) / 864e5);
+let shownDay = today();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || today() === shownDay) return;
+  shownDay = today();
+  if (document.body.classList.contains("home")) location.reload();
+});

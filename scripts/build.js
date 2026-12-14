@@ -1,5 +1,5 @@
 // Cloudflare yayın sırasında çalıştırır: dist/ klasörünü üretir.
-const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), PAGES = require("./pages.js"), { findOperators } = require("./find-operators.js"), isOld = require("./old.js"), cache = require("./cache.js");
+const fs = require("fs"), vm = require("vm"), findImages = require("./find-images.js"), findText = require("./find-text.js"), applyEdits = require("./apply-edits.js"), importSystems = require("./import.js"), { enrich } = require("./enrich.js"), PAGES = require("./pages.js"), { findOperators } = require("./find-operators.js"), isOld = require("./old.js"), { repair, prune } = require("./audit.js"), cache = require("./cache.js");
 
 (async () => {
 const BASE = "https://midb.aberattascii.workers.dev";
@@ -103,20 +103,24 @@ for (const s of active) {
 }
 // Elle yazılan kısa listeler tam listeyle birleştirilir.
 for (const s of active) if (s.ops && s.ops.length) s.users = [...new Set([...(s.users || []), ...s.ops])];
+const fixed = repair(active);
 // Görseli veya açıklaması olmayan ve 1900 öncesine ait sistem yayınlanmaz.
 const old = new Set(DB.systems.filter(isOld).map(s => s.id));
 DB.systems.forEach(s => { if (s.off || !s.about || old.has(s.id)) found.delete(s.id); });
+const audit = prune(DB.systems, found, new Set(Object.keys(ctx.EDITS.systems || {})));
+const removed = new Set(audit.removed.map(s => s.wiki));
+console.log(`Denetim: ${fixed} sistemde metin düzeltildi, ${audit.wrongPhoto} yanlış fotoğraflı ve ${audit.duplicates} yinelenen sistem çıkarıldı.`);
 // Kaynak sorunu yüzünden sayı belirgin düşerse eski site yayında kalır.
 // Kategori sınırı yüzünden bilerek çıkarılanlar düşüş sayılmaz.
 const kept = new Set(crawl.list.map(x => x.wiki));
 const oldTitles = new Set(DB.systems.filter(s => old.has(s.id)).map(s => s.wiki));
-const before = Object.entries(known).filter(([k, x]) => !x.old && !oldTitles.has(k) && (!x.cat || kept.has(k))).length;
+const before = Object.entries(known).filter(([k, x]) => !x.old && !oldTitles.has(k) && !removed.has(k) && (!x.cat || kept.has(k))).length;
 if (before && found.size < before * 0.8) throw new Error(`Sistem sayısı düştü: ${before} → ${found.size}`);
 if (found.size < active.length * 0.25) throw new Error("Açıklama/görsel kaynaklarına ulaşılamadı: " + found.size);
 // Yönetim panelinin okuduğu durum ve sistem listesi. Panelden eklenenler eksik olsa da görünür.
 const listed = DB.systems.filter(s => found.has(s.id) || s.off || s.added);
 const admin = {
-  stats: { built: new Date().toISOString(), published: found.size, crawl: crawl.report, off: DB.systems.filter(s => s.off).length, errors, announcement: String((ctx.EDITS.settings || {}).announcement || "") },
+  stats: { built: new Date().toISOString(), published: found.size, crawl: crawl.report, audit: { fixed, wrongPhoto: audit.wrongPhoto, duplicates: audit.duplicates }, off: DB.systems.filter(s => s.off).length, errors, announcement: String((ctx.EDITS.settings || {}).announcement || "") },
   categories: DB.categories.map(c => ({ id: c.id, name: c.name })),
   systems: listed.map(s => {
     const img = found.get(s.id);
