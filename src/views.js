@@ -6,11 +6,13 @@ Views.home = app => {
     `<a class="tile" href="#/kategoriler/${c.id}">${U.photo(U.inCategory(c.id)[0])}<b lang="en">${c.name}</b><small>${c.systems.length} sistem</small></a>`).join("")}</div>`).join("");
   const slide = s => `<a class="slide" href="/sistem-${s.id}">${U.photo(s)}<b>${U.esc(s.name)}</b><small>${U.esc(s.role || s.country)}</small></a>`;
   const recent = getRecent().map(U.find).filter(Boolean);
-  app.innerHTML = `<h1>Keşfet</h1>
+  app.innerHTML = `<h1>Askeri teknolojiyi keşfet</h1>
+    <p class="sub">${DB.categories.length} kategoride kaynaklı bilgi</p>
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
     <div id="rest">
-      <div class="actions"><button type="button" class="primary" id="random">Rastgele sistem</button><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a><a class="btn" href="#/ureticiler">Üreticiler</a></div>
+      <div class="shortcuts"><a class="btn" href="#/ulkeler">Ülkeler</a><a class="btn" href="#/ureticiler">Üreticiler</a><a class="btn" href="#/zaman">Zaman çizelgesi</a></div>
+      <button type="button" class="primary" id="random">Rastgele bir sistem aç</button>
       <h2>Öne çıkanlar</h2><div class="rail">${DB.systems.filter(s => s.featured).map(slide).join("")}</div>
       <div id="popular"></div>
       <h2>Kategoriler</h2>${domains}
