@@ -64,3 +64,35 @@ markFavorites();
   try { const host = document.referrer && new URL(document.referrer).hostname; if (host !== location.hostname) from = host; } catch (e) {}
   fetch("/api/hit", { method: "POST", body: JSON.stringify({ path, visit, from, touch: navigator.maxTouchPoints > 1 }), keepalive: true }).catch(() => {});
 })();
+
+// Kaydırdıkça: kartlar görününce belirir, üstte okuma çubuğu ilerler, kapak fotoğrafı yavaş kayar.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const bar = document.createElement("div");
+  bar.id = "bar";
+  document.body.append(bar);
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    const img = document.querySelector(".cover img");
+    if (img && y < innerHeight) img.style.transform = `translate3d(0,${y * 0.18}px,0) scale(${1 + y * 0.0003})`;
+  };
+  addEventListener("scroll", () => { frame = frame || requestAnimationFrame(update); }, { passive: true });
+  if (!("IntersectionObserver" in window)) return;
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    seen.unobserve(e.target);
+  }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  const scan = () => document.querySelectorAll(".list>*:not(.rv),.rail .slide:not(.rv),.ranked>*:not(.rv),.facts>*:not(.rv)").forEach((el, i) => {
+    el.classList.add("rv");
+    el.style.setProperty("--d", (i % 4) * 0.05 + "s");
+    seen.observe(el);
+  });
+  scan();
+  const app = document.getElementById("app") || document.body;
+  let queued = 0;
+  new MutationObserver(() => { clearTimeout(queued); queued = setTimeout(scan, 30); }).observe(app, { childList: true, subtree: true });
+})();
