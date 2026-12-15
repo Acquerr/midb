@@ -173,9 +173,9 @@ textarea{font:inherit;font-size:16px;background:var(--panel);color:var(--text);b
 
 /* Geçiş animasyonları ve yarı saydam çubuk */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:out .18s ease both}
-::view-transition-new(root){animation:into .32s cubic-bezier(.2,.8,.2,1) both}
-@keyframes out{to{opacity:0;transform:translateY(-6px)}}
+::view-transition-old(root){animation:out .1s ease both}
+::view-transition-new(root){animation:fade .16s ease both}
+@keyframes out{to{opacity:0}}@keyframes fade{from{opacity:0}}
 @keyframes into{from{opacity:0;transform:translateY(14px)}}
 
 .tabs{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px)}
@@ -189,10 +189,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 :root[data-theme="light"] body::before{opacity:.55}
 @keyframes drift{to{transform:translate3d(6%,4%,0) scale(1.12)}}
 
-.facts div{animation:into .6s cubic-bezier(.2,.8,.2,1) both}.facts div:nth-child(2){animation-delay:.08s}.facts div:nth-child(3){animation-delay:.16s}
-.cover img{animation:zoom 1.2s cubic-bezier(.2,.8,.2,1)}
-@keyframes zoom{from{transform:scale(1.08);opacity:.6}}
-@media (prefers-reduced-motion:reduce){body::before,.facts div,.cover img{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none!important}}
 
 /* Sekmeler arası geçiş: yeni sayfa dokunulan sekmeden daire gibi açılır */
 #app.enter{animation:iris .7s cubic-bezier(.22,1,.36,1) both}

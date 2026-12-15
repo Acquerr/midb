@@ -76,8 +76,6 @@ markFavorites();
     frame = 0;
     const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
     bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-    const img = document.querySelector(".cover img");
-    if (img && y < innerHeight) img.style.transform = `translate3d(0,${y * 0.18}px,0) scale(${1 + y * 0.0003})`;
   };
   addEventListener("scroll", () => { frame = frame || requestAnimationFrame(update); }, { passive: true });
   if (!("IntersectionObserver" in window)) return;
