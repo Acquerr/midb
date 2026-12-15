@@ -12,6 +12,9 @@ Views.home = app => {
   const newest = U.sorted(DB.systems.filter(s => s.year), "new").slice(0, 10);
   const turkish = U.sorted(DB.systems.filter(s => Countries.of(s).includes("Türkiye")), "new").slice(0, 14);
   const recent = getRecent().map(U.find).filter(Boolean);
+  // Yıl dönümleri: bu yıl 25, 50, 75, 100 ya da 125. yılını dolduran sistemler (yıl bilgisi olanlar).
+  const thisYear = new Date().getFullYear();
+  const anniversary = DB.systems.filter(s => s.year && [25, 50, 75, 100, 125].includes(thisYear - s.year)).sort((a, b) => (a.year - b.year) || a.name.localeCompare(b.name, "tr")).slice(0, 12);
   app.innerHTML = `<div id="top"><div class="covers">${covers.map(cover).join("")}</div><p class="swipe">Diğerleri için yana kaydır</p></div>
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
@@ -19,6 +22,7 @@ Views.home = app => {
       <div class="chips"><a href="#/akis">Akış</a><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#/istatistik">İstatistikler</a></div>
       <div id="popular" class="ranked"></div>
       <h2>Türk yapımı</h2><div class="rail">${turkish.map(poster).join("")}</div>
+      ${anniversary.length ? `<h2>Bu yıl yıl dönümü</h2><p class="muted">Hizmete girişinin 25, 50, 75, 100 ya da 125. yılı.</p><div class="rail">${anniversary.map(s => poster(s).replace("</small>", `</small><small>${thisYear - s.year}. yıl</small>`)).join("")}</div>` : ""}
       <h2>En yeni sistemler</h2><div class="rail">${newest.map(poster).join("")}</div>
       <h2>Kategoriler</h2>${domains}
       ${recent.length ? `<h2>Son baktıkların</h2><div class="rail">${recent.map(poster).join("")}</div>` : ""}
@@ -109,11 +113,13 @@ Views.compare = (app, first) => {
     const groups = DB.categories.map(c => [c, U.inCategory(c.id)]).sort((x, y) => (y[0].id === home) - (x[0].id === home));
     return groups.map(([c, list]) => `<optgroup label="${c.name}${c.id === home ? " (aynı tür)" : ""}">${list.map(s => `<option value="${s.id}"${s.id === chosen ? " selected" : ""}>${U.esc(s.name)}</option>`).join("")}</optgroup>`).join("");
   };
-  const a = U.find(first) ? first : DB.systems[0].id;
+  const ids = String(first || "").split(",").filter(id => U.find(id));
+  const a = ids[0] || DB.systems[0].id;
   const home = U.find(a).category;
-  const b = DB.systems.find(s => s.id !== a && s.category === home) || DB.systems.find(s => s.id !== a);
-  const slot = (label, id) => `<select aria-label="${label}">${id === undefined ? '<option value="">Üçüncü sistem ekle</option>' : ""}${options(id, home)}</select>`;
-  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${slot("Birinci sistem", a)}${slot("İkinci sistem", b.id)}${slot("Üçüncü sistem (isteğe bağlı)")}</div>
+  const b = U.find(ids[1]) || DB.systems.find(s => s.id !== a && s.category === home) || DB.systems.find(s => s.id !== a);
+  const slot = (label, id) => `<select aria-label="${label}">${id === undefined || id === "" ? '<option value="">Üçüncü sistem ekle</option>' : ""}${options(id, home)}</select>`;
+  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${slot("Birinci sistem", a)}${slot("İkinci sistem", b.id)}${slot("Üçüncü sistem (isteğe bağlı)", ids[2] ? "" : undefined).replace(`value="${ids[2]}"`, `value="${ids[2]}" selected`)}</div>
+    <p class="actions"><button type="button" id="shareCompare">Karşılaştırmayı paylaş</button></p>
     <label class="check"><input type="checkbox" id="onlyDiff"> Yalnızca farklı olanları göster</label><p id="count"></p><div class="scroll" id="out"></div>`;
   const years = s => s.year ? new Date().getFullYear() - s.year + " yıl" : "";
   const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.yearLabel && s.yearLabel !== "Hizmete giriş" && s.year ? `${s.year} (${s.yearLabel.toLocaleLowerCase("tr")})` : s.year, "Aradan geçen süre": years(s), "Amaç": s.role, "Menzil": s.range, "Bilinen kullanıcı sayısı": s.users.length ? s.users.length + " ülke" : "", "Kullanıcı ülkeler": s.users.length ? s.users.slice(0, 8).join(", ") + (s.users.length > 8 ? " +" + (s.users.length - 8) : "") : "" }[k] ?? s.specs[k]);
@@ -143,6 +149,13 @@ Views.compare = (app, first) => {
   };
   selects.slice(1).forEach(el => el.onchange = run);
   app.querySelector("#onlyDiff").onchange = run;
+  app.querySelector("#shareCompare").onclick = async e => {
+    const url = location.origin + "/#/karsilastir/" + selects.map(el => el.value).filter(Boolean).join(",");
+    try {
+      if (navigator.share) await navigator.share({ title: "MilTech Encyclopedia: karşılaştırma", url });
+      else { await navigator.clipboard.writeText(url); e.target.textContent = "Bağlantı kopyalandı"; }
+    } catch (err) { /* vazgeçildi */ }
+  };
   run();
 };
 

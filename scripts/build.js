@@ -244,7 +244,7 @@ for (const s of DB.systems) {
 <div class="facts">${facts.map(([k, v]) => `<div><b>${U.esc(v)}</b><span>${k}</span></div>`).join("")}</div>
 <p lang="${s.aboutLang || "tr"}">${U.esc(s.about)}</p>
 ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0${s.aboutLang === "en" ? " (İngilizce)" : ""}</p>` : ""}
-<p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button></p>
+<p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button><button type="button" onclick="print()">Yazdır / PDF</button></p>
 <details class="complain" data-report="${s.id}"><summary>Hata bildir</summary><p class="actions"><button type="button" value="image">Görsel yanlış</button><button type="button" value="info">Bilgi yanlış</button><button type="button" value="missing">Bilgi eksik</button></p></details>
 <section id="more"></section>
 <h2>Özet</h2><table>${known.map(([k, v]) => `<tr${k === "Kullanıcı ülkeler" ? ' id="users-summary"' : ""}><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
