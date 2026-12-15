@@ -80,7 +80,7 @@ for (const s of active) {
   const old = s.wiki && known[s.wiki];
   if (!old) continue;
   if (!s.about && old.text) { s.text = old.text; Object.assign(s, old.text); }
-  if (old.extra) s.extra = old.extra;
+  if (old.extra && old.extra.v === 2) s.extra = old.extra;
   if (old.ops) s.ops = old.ops;
   if (old.box) s.box = old.box;
   s.qid = s.qid || old.qid;

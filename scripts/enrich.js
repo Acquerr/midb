@@ -54,7 +54,7 @@ async function enrich(systems, countryName) {
     }
   });
   const all = await claims(systems.map(s => s.qid).filter(Boolean));
-  const wanted = ["P176", "P287", "P137", ...Object.keys(SPECS)];
+  const wanted = ["P176", "P287", "P178", "P137", "P1535", ...Object.keys(SPECS)];
   const names = await labels([...all.values()].flatMap(c => wanted.flatMap(p => values(c, p).map(v => v.id).filter(Boolean))));
   const text = (v, p) => {
     if (v.id) return names.get(v.id);
@@ -67,15 +67,16 @@ async function enrich(systems, countryName) {
   for (const s of systems) {
     const c = all.get(s.qid);
     if (!c) continue;
-    const x = { specs: {} };
+    const x = { specs: {}, v: 2 };
     for (const [p, label] of YEARS) {
       const year = values(c, p).map(v => Number((String(v.time).match(/^\+(\d{4})/) || [])[1])).filter(Boolean).sort()[0];
       if (year) { x.year = year; x.yearLabel = label; break; }
     }
-    x.maker = (list(c, "P176").length ? list(c, "P176") : list(c, "P287")).join(", ");
+    x.maker = (list(c, "P176").length ? list(c, "P176") : list(c, "P287").length ? list(c, "P287") : list(c, "P178")).join(", ");
     const range = list(c, "P2073")[0];
     if (range) x.range = range;
-    const users = [...new Set(list(c, "P137").map(n => countryName(n) || n))];
+    // "Kullanan devlet" (P1535) yalnızca bilinen ülke adlarıysa alınır; kurum adları atlanır.
+    const users = [...new Set([...list(c, "P137").map(n => countryName(n) || n), ...list(c, "P1535").map(n => countryName(n)).filter(Boolean)])];
     if (users.length) x.users = users;
     for (const [p, label] of Object.entries(SPECS)) if (list(c, p).length) x.specs[label] = list(c, p).join(", ");
     s.extra = x;
