@@ -204,3 +204,5 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#5a8bff,#ff7a3c,#3cc896);z-index:30;pointer-events:none}
 .cover{overflow:hidden}.cover img{will-change:transform}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#bar{display:none}}
+
+.check{display:flex;align-items:center;gap:10px;margin:6px 0;color:var(--muted);font-size:14px}.check input{width:20px;height:20px}

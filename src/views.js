@@ -97,24 +97,52 @@ Views.search = (app, query = "") => {
 };
 
 // İki ya da üç sistem yan yana; üçüncüsü isteğe bağlıdır.
+// Karşılaştırmada hangi özellikler öne çıksın: sistem türüne göre sıralanır.
+const COMPARE_FIRST = {
+  "assault-rifles": ["Kalibre", "Boş ağırlık", "Ağırlık", "Uzunluk", "Atış hızı", "Namlu uzunluğu"], "sniper-rifles": ["Kalibre", "Ağırlık", "Uzunluk", "Etkili menzil"], "machine-guns": ["Kalibre", "Ağırlık", "Atış hızı", "Uzunluk"], pistols: ["Kalibre", "Ağırlık", "Uzunluk", "Kapasite"],
+  tanks: ["Mürettebat", "Ağırlık", "Ana silah", "Zırh", "Motor", "Azami hız"], "armored-vehicles": ["Mürettebat", "Ağırlık", "Zırh", "Motor", "Azami hız"], artillery: ["Kalibre", "Menzil", "Ağırlık", "Mürettebat"],
+  "fighter-aircraft": ["Azami hız", "Kanat açıklığı", "Uzunluk", "Mürettebat", "Servis tavanı", "Menzil"], bombers: ["Azami hız", "Kanat açıklığı", "Mürettebat", "Menzil", "Servis tavanı"], helicopters: ["Mürettebat", "Azami hız", "Ana rotor çapı", "Menzil", "Servis tavanı"],
+  drones: ["Kanat açıklığı", "Azami hız", "Menzil", "Havada/denizde kalış", "Servis tavanı"], "naval-systems": ["Deplasman", "Uzunluk", "Genişlik", "Mürettebat", "Azami hız", "Menzil"], "missile-defense": ["Menzil", "Azami hız", "Harp başlığı", "Güdüm", "Uçuş irtifası"]
+};
 Views.compare = (app, first) => {
-  const options = chosen => DB.categories.map(c =>
-    `<optgroup label="${c.name}">${U.inCategory(c.id).map(s => `<option value="${s.id}"${s.id === chosen ? " selected" : ""}>${U.esc(s.name)}</option>`).join("")}</optgroup>`).join("");
+  const options = (chosen, home) => {
+    const groups = DB.categories.map(c => [c, U.inCategory(c.id)]).sort((x, y) => (y[0].id === home) - (x[0].id === home));
+    return groups.map(([c, list]) => `<optgroup label="${c.name}${c.id === home ? " (aynı tür)" : ""}">${list.map(s => `<option value="${s.id}"${s.id === chosen ? " selected" : ""}>${U.esc(s.name)}</option>`).join("")}</optgroup>`).join("");
+  };
   const a = U.find(first) ? first : DB.systems[0].id;
-  const b = DB.systems.find(s => s.id !== a && s.category === U.find(a).category) || DB.systems.find(s => s.id !== a);
-  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters"><select aria-label="Birinci sistem">${options(a)}</select><select aria-label="İkinci sistem">${options(b.id)}</select><select aria-label="Üçüncü sistem (isteğe bağlı)"><option value="">Üçüncü sistem ekle</option>${options()}</select></div><p id="count">Farklı olan değerler vurgulanır.</p><div class="scroll" id="out"></div>`;
-  const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.yearLabel && s.yearLabel !== "Hizmete giriş" && s.year ? `${s.year} (${s.yearLabel.toLocaleLowerCase("tr")})` : s.year, "Amaç": s.role, "Menzil": s.range }[k] ?? s.specs[k]);
+  const home = U.find(a).category;
+  const b = DB.systems.find(s => s.id !== a && s.category === home) || DB.systems.find(s => s.id !== a);
+  const slot = (label, id) => `<select aria-label="${label}">${id === undefined ? '<option value="">Üçüncü sistem ekle</option>' : ""}${options(id, home)}</select>`;
+  app.innerHTML = `<h1>Karşılaştır</h1><div class="filters">${slot("Birinci sistem", a)}${slot("İkinci sistem", b.id)}${slot("Üçüncü sistem (isteğe bağlı)")}</div>
+    <label class="check"><input type="checkbox" id="onlyDiff"> Yalnızca farklı olanları göster</label><p id="count"></p><div class="scroll" id="out"></div>`;
+  const years = s => s.year ? new Date().getFullYear() - s.year + " yıl" : "";
+  const get = (s, k) => ({ "Kategori": U.cat(s.category), "Ülke": s.country, "Üretici": s.maker, "Hizmete giriş": s.yearLabel && s.yearLabel !== "Hizmete giriş" && s.year ? `${s.year} (${s.yearLabel.toLocaleLowerCase("tr")})` : s.year, "Aradan geçen süre": years(s), "Amaç": s.role, "Menzil": s.range, "Bilinen kullanıcı sayısı": s.users.length ? s.users.length + " ülke" : "", "Kullanıcı ülkeler": s.users.length ? s.users.slice(0, 8).join(", ") + (s.users.length > 8 ? " +" + (s.users.length - 8) : "") : "" }[k] ?? s.specs[k]);
   const run = () => {
     const list = [...app.querySelectorAll("select")].map(el => U.find(el.value)).filter(Boolean);
-    const keys = [...new Set(["Kategori", "Ülke", "Üretici", "Hizmete giriş", "Amaç", "Menzil", ...list.flatMap(s => Object.keys(s.specs))])];
-    const row = k => {
-      const values = list.map(s => U.val(get(s, k)));
-      return `<tr${new Set(values).size > 1 ? ' class="diff"' : ""}><th>${U.esc(k)}</th>${values.map(v => `<td>${v}</td>`).join("")}</tr>`;
-    };
+    const lead = (COMPARE_FIRST[list[0] && list[0].category] || []);
+    const specKeys = [...new Set(list.flatMap(s => Object.keys(s.specs)))].sort((x, y) => (lead.indexOf(x) < 0 ? 99 : lead.indexOf(x)) - (lead.indexOf(y) < 0 ? 99 : lead.indexOf(y)));
+    const keys = ["Kategori", "Ülke", "Üretici", "Hizmete giriş", "Aradan geçen süre", "Amaç", "Menzil", ...specKeys, "Bilinen kullanıcı sayısı", "Kullanıcı ülkeler"];
+    const only = app.querySelector("#onlyDiff").checked;
+    const empty = v => [null, undefined, ""].includes(v);
+    const rows = keys.map(k => ({ k, v: list.map(s => get(s, k)) })).filter(r => r.v.some(v => !empty(r.v)) && r.v.some(v => !empty(v)));
+    const shown = rows.filter(r => !only || new Set(r.v.map(String)).size > 1);
+    const common = list.length > 1 ? list.map(s => s.users).reduce((x, y) => x.filter(c => y.includes(c))) : [];
     app.querySelector("#out").innerHTML = `<table class="compare"><tr><th></th>${list.map(s => `<td><a href="/sistem-${s.id}"><b>${U.esc(s.name)}</b></a></td>`).join("")}</tr>${
-      keys.filter(k => list.every(s => ![null, undefined, ""].includes(get(s, k)))).map(row).join("")}</table>`;
+      shown.map(r => `<tr${new Set(r.v.map(String)).size > 1 ? ' class="diff"' : ""}><th>${U.esc(r.k)}</th>${r.v.map(v => `<td>${empty(v) ? '<span class="muted">Bilinmiyor</span>' : U.val(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+    const same = list.every(s => s.category === list[0].category);
+    app.querySelector("#count").textContent = `${shown.length} özellik gösteriliyor. Farklı olan değerler vurgulanır.${same ? "" : " Sistemler farklı türde; ortak özellikler az olabilir."}${common.length ? " Ortak kullanıcılar: " + common.slice(0, 8).join(", ") + "." : ""}`;
   };
-  app.querySelectorAll("select").forEach(el => el.onchange = run);
+  const selects = [...app.querySelectorAll("select")];
+  // Birinci sistem değişince ikinci ve üçüncü seçenekler yeni sistemin türüne göre yeniden sıralanır.
+  selects[0].onchange = () => {
+    const kind = U.find(selects[0].value).category, keep = selects.slice(1).map(el => el.value);
+    const pick = DB.systems.find(s => s.id !== selects[0].value && s.category === kind);
+    selects[1].innerHTML = options(pick && pick.id, kind);
+    selects[2].innerHTML = '<option value="">Üçüncü sistem ekle</option>' + options("", kind);
+    run();
+  };
+  selects.slice(1).forEach(el => el.onchange = run);
+  app.querySelector("#onlyDiff").onchange = run;
   run();
 };
 
