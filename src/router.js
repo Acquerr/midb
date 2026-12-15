@@ -11,13 +11,12 @@ function render() {
     Views[routes[page] || "home"](app, value);
     window.scrollTo(0, 0);
     shown = page;
-    app.style.setProperty("--side", side);
     app.classList.remove("leave", "enter");
     void app.offsetWidth;
     if (animate) app.classList.add("enter");
   };
   const animate = app.childElementCount && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (animate) { app.classList.add("leave"); app.style.setProperty("--side", side); setTimeout(draw, 160); }
+  if (animate) { app.classList.add("leave"); setTimeout(draw, 160); }
   else draw();
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "/#/" + page));
   document.body.classList.toggle("home", !page);
