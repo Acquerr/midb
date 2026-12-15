@@ -22,7 +22,7 @@ Views.home = app => {
       <div class="chips"><a href="#/akis">Akış</a><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#/istatistik">İstatistikler</a></div>
       <div id="popular" class="ranked"></div>
       <h2>Türk yapımı</h2><div class="rail">${turkish.map(poster).join("")}</div>
-      ${anniversary.length ? `<h2>Bu yıl yıl dönümü</h2><p class="muted">Hizmete girişinin 25, 50, 75, 100 ya da 125. yılı.</p><div class="rail">${anniversary.map(s => poster(s).replace("</small>", `</small><small>${thisYear - s.year}. yıl</small>`)).join("")}</div>` : ""}
+      ${anniversary.length ? `<h2>Bu yıl yıl dönümü</h2><p class="muted">Hizmete girişinin 25, 50, 75, 100 ya da 125. yılı.</p><div class="rail">${anniversary.map(s => poster(s).replace("</small>", ` · ${thisYear - s.year}. yıl</small>`)).join("")}</div>` : ""}
       <h2>En yeni sistemler</h2><div class="rail">${newest.map(poster).join("")}</div>
       <h2>Kategoriler</h2>${domains}
       ${recent.length ? `<h2>Son baktıkların</h2><div class="rail">${recent.map(poster).join("")}</div>` : ""}
