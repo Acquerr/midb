@@ -230,7 +230,9 @@ for (const s of DB.systems) {
   const peers = byCategory.get(s.category), at = peers.findIndex(x => x.id === s.id);
   const link = (x, label) => `<a href="/sistem-${x.id}"><small>${label}</small>${U.esc(x.name)}</a>`;
   const facts = [["Ülke", s.country], [s.yearLabel || "Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
-  const known = rows.filter(r => r[1]);
+  // Zaten bilinen verilerden türetilen ek satırlar (yeni bilgi uydurulmaz).
+  const extra = [["Kategori", U.esc(U.cat(s.category))], ["Aradan geçen süre", s.year ? `${new Date().getFullYear() - s.year} yıl` : ""], ["Bilinen kullanıcı sayısı", s.users.length ? `${s.users.length} ülke` : ""], ["Kategorideki sırası", `${at + 1} / ${peers.length}`]];
+  const known = [...rows, ...extra].filter(r => r[1]);
   const local = [];
   for (const x of byCountry.get(s.country)) { if (x.category !== s.category) local.push(x); if (local.length === 6) break; }
   // Aynı dönemde (±3 yıl) hizmete giren, farklı türden sistemler.
