@@ -208,3 +208,8 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .check{display:flex;align-items:center;gap:10px;margin:6px 0;color:var(--muted);font-size:14px}.check input{width:20px;height:20px}
 
 @media print{.tabs,.top,#bar,.actions,.complain,.pager,#more,.crumb{display:none!important}body{background:#fff!important;color:#000!important;padding:0}body::before{display:none}.cover img{max-height:7cm;object-fit:contain}a{color:#000}.rv{opacity:1!important;transform:none!important}}
+/* Silah fotoğrafları kartın üst kısmında ortalanır, alt yazıyla çakışmaz */
+.slide .ph[data-g=arms] img,.card .ph[data-g=arms] img{padding:10px 8px 34%}
+.ranked .card .ph[data-g=arms] img{padding:4px}
+.slide .ph[data-g=arms].ok::after,.card .ph[data-g=arms].ok::after{background:linear-gradient(transparent 55%,rgba(0,0,0,.92) 82%)}
+.ranked .card .ph[data-g=arms].ok::after{display:none}
