@@ -231,3 +231,22 @@ button,.btn,.tabs a,.slide,.card,.tile{transition:transform .15s var(--ease),bac
 button:active,.btn:active,.card:active,.tile:active{transform:scale(.97)}
 h1{letter-spacing:-.045em}
 @media (prefers-reduced-motion:reduce){.ph{animation:none}}
+/* Sıra numarası hatası: content-visibility sayaçları sıfırlıyordu. Liste satırlarında kapalı. */
+.ranked .card,.ranked .list>*{content-visibility:visible;contain:none;box-shadow:none;border-radius:0}
+.ranked .card::before{color:transparent;-webkit-text-stroke:1.5px var(--text);opacity:.9;flex-basis:38px}
+.ranked .card:first-child::before{color:var(--text);-webkit-text-stroke:0}
+.ranked .card .ph{border-radius:14px;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 10%,transparent)}
+.ranked .card:active{transform:none;opacity:.7}
+/* Daha gelişmiş arayüz */
+input[type=search]{box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 10%,transparent),0 8px 24px rgba(0,0,0,.18);transition:box-shadow .2s,background-color .2s}
+input[type=search]:focus{outline:0;box-shadow:0 0 0 2px color-mix(in srgb,var(--text) 55%,transparent),0 10px 30px rgba(0,0,0,.28)}
+.chips a{border:1px solid color-mix(in srgb,var(--text) 12%,transparent);background:color-mix(in srgb,var(--text) 7%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .2s,transform .15s}
+.chips a:active{transform:scale(.95);background:color-mix(in srgb,var(--text) 16%,transparent)}
+h2{letter-spacing:-.04em}
+.rail{scroll-snap-type:x proximity;scroll-padding-left:20px;-webkit-overflow-scrolling:touch}
+.rail .slide{scroll-snap-align:start}
+.rail .slide .ph{border-radius:var(--r) var(--r) 0 0}
+.slide:hover,.card:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 18%,transparent),0 12px 28px rgba(0,0,0,.25)}
+.tabs a svg{transition:transform .25s var(--ease)}
+.tabs a.on svg{transform:translateY(-1px) scale(1.08)}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--text) 70%,transparent);outline-offset:2px}
