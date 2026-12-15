@@ -5,19 +5,21 @@ function render() {
   const app = document.getElementById("app");
   let value = param;
   try { value = param && decodeURIComponent(param); } catch (e) {}
-  // Sekme sırasına göre yön: sağdaki sekmeye giderken içerik sola, soldakine giderken sağa kayar.
-  const order = Object.keys(routes), side = Math.sign(order.indexOf(page) - order.indexOf(shown)) || 1;
   const draw = () => {
     Views[routes[page] || "home"](app, value);
     window.scrollTo(0, 0);
     shown = page;
-    app.classList.remove("leave", "enter");
+    app.classList.remove("enter");
     void app.offsetWidth;
-    if (animate) app.classList.add("enter");
+    if (animate) {
+      // Yeni sayfa, dokunulan sekmenin olduğu yerden daire gibi açılır.
+      const tab = document.querySelector(`.tabs a[href="/#/${page}"]`), box = tab && tab.getBoundingClientRect();
+      app.style.setProperty("--x", (box ? box.left + box.width / 2 : innerWidth / 2) + "px");
+      app.classList.add("enter");
+    }
   };
   const animate = app.childElementCount && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (animate) { app.classList.add("leave"); setTimeout(draw, 160); }
-  else draw();
+  draw();
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "/#/" + page));
   document.body.classList.toggle("home", !page);
 }
