@@ -30,7 +30,7 @@ const U = {
   key: id => U.groupKey((DB.categories.find(c => c.id === id) || {}).group),
   // Commons'ta aranacak ifade: makale adı varsa o, yoksa sistem adı.
   query: s => (s.wiki || s.name).replace(/_/g, " ").replace(/\s*\(.*?\)/g, "").replace(/ sınıfı$/, " class"),
-  photo: s => `<span class="ph" data-g="${U.key(s.category)}"><img src="${U.esc(s.img.replace("/960px-", "/500px-"))}" data-full="${U.esc(s.img)}" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.onerror=null;this.src=this.dataset.full"></span>`,
+  photo: s => `<span class="ph" data-g="${U.key(s.category)}"><img src="${U.esc(s.img.replace("/960px-", "/500px-"))}" data-full="${U.esc(s.img)}" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="this.onerror=null;this.src=this.dataset.full"></span>`,
   card: s => `<a class="card" href="/sistem-${s.id}">${U.photo(s)}<span><b>${U.esc(s.name)}</b><small>${U.esc(s.country)}${s.year ? ", " + s.year : ""}</small></span></a>`,
   cards: list => list.length ? `<div class="list">${list.map(U.card).join("")}</div>` : `<p class="box">Sonuç yok. Aramayı kısaltmayı veya filtreleri temizlemeyi dene.</p>`,
   // Uzun listeleri parça parça gösterir.
