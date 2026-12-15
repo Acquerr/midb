@@ -250,3 +250,8 @@ h2{letter-spacing:-.04em}
 .tabs a svg{transition:transform .25s var(--ease)}
 .tabs a.on svg{transform:translateY(-1px) scale(1.08)}
 :focus-visible{outline:2px solid color-mix(in srgb,var(--text) 70%,transparent);outline-offset:2px}
+.tabs{transition:transform .3s var(--ease),opacity .3s}
+.tabs.hide{transform:translateY(calc(100% + 24px));opacity:0}
+#up{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--text) 14%,transparent);background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--text);font:700 20px/1 var(--display);z-index:8;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
+#up.show{opacity:1;pointer-events:auto;transform:none}
+@media print{#up{display:none}}

@@ -94,3 +94,24 @@ markFavorites();
   let queued = 0;
   new MutationObserver(() => { clearTimeout(queued); queued = setTimeout(scan, 30); }).observe(app, { childList: true, subtree: true });
 })();
+// Aşağı kaydırınca alt çubuk saklanır, yukarı kaydırınca geri gelir; uzun sayfada "Yukarı" düğmesi çıkar.
+(() => {
+  const tabs = document.querySelector(".tabs");
+  const up = document.createElement("button");
+  up.id = "up"; up.type = "button"; up.setAttribute("aria-label", "Yukarı çık"); up.textContent = "↑";
+  up.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+  document.body.append(up);
+  let last = scrollY, tick = 0;
+  addEventListener("scroll", () => {
+    if (tick) return;
+    tick = requestAnimationFrame(() => {
+      tick = 0;
+      const y = scrollY, d = y - last;
+      if (Math.abs(d) > 8) {
+        if (tabs) tabs.classList.toggle("hide", d > 0 && y > 200);
+        last = y;
+      }
+      up.classList.toggle("show", y > 1200 && d < 0);
+    });
+  }, { passive: true });
+})();

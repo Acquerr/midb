@@ -19,7 +19,7 @@ Views.home = app => {
     <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="live"></div>
     <div id="rest">
-      <div class="chips"><a href="#/akis">Akış</a><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#/istatistik">İstatistikler</a></div>
+      <div class="chips"><a href="#/akis">Akış</a><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#" id="rnd">Rastgele sistem</a><a href="#/istatistik">İstatistikler</a></div>
       <div id="popular" class="ranked"></div>
       <h2>Türk yapımı</h2><div class="rail">${turkish.map(poster).join("")}</div>
       ${anniversary.length ? `<h2>Bu yıl yıl dönümü</h2><p class="muted">Hizmete girişinin 25, 50, 75, 100 ya da 125. yılı.</p><div class="rail">${anniversary.map(s => poster(s).replace("</small>", ` · ${thisYear - s.year}. yıl</small>`)).join("")}</div>` : ""}
@@ -46,6 +46,7 @@ Views.home = app => {
     location.href = "/sistem-" + DB.systems[Math.floor(Math.random() * DB.systems.length)].id;
   };
   // Yazdıkça sonuçları göster.
+  app.querySelector("#rnd").onclick = e => { e.preventDefault(); const l = DB.systems.filter(x => x.img); location.href = "/sistem-" + l[Math.floor(Math.random() * l.length)].id; };
   app.querySelector("#q").oninput = e => {
     const q = e.target.value.trim();
     app.querySelector("#rest").hidden = app.querySelector("#top").hidden = !!q;
