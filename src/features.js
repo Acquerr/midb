@@ -115,3 +115,54 @@ markFavorites();
     });
   }, { passive: true });
 })();
+// Alt menü: "Daha" sayfası, favori sayacı, açık sekmeye dokununca en üste çıkma.
+(() => {
+  const tabs = document.querySelector(".tabs");
+  if (!tabs) return;
+  const dots = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>';
+  const more = document.createElement("a");
+  more.href = "#daha"; more.id = "more-tab"; more.setAttribute("role", "button");
+  more.innerHTML = dots + "Daha";
+  tabs.append(more);
+  const items = [["/#/akis", "Akış", "Kaydırarak göz at"], ["/#/ulkeler", "Ülkeler", "Ülkeye göre sistemler"], ["/#/ureticiler", "Üreticiler", "Firmalar ve sistemleri"], ["/#/zaman", "Zaman çizelgesi", "Yıllara göre"], ["/#/istatistik", "İstatistikler", "Sayılarla katalog"]];
+  const sheet = document.createElement("div");
+  sheet.id = "sheet"; sheet.hidden = true;
+  sheet.innerHTML = `<div class="back"></div><div class="panel" role="dialog" aria-label="Daha fazla"><i class="grip"></i>
+    <div class="grid">${items.map(([h, t, d]) => `<a href="${h}"><b>${t}</b><small>${d}</small></a>`).join("")}
+    <a href="#" data-rnd><b>Rastgele sistem</b><small>Sürpriz bir sistem aç</small></a>
+    <a href="#" data-theme-toggle><b>Tema</b><small>Açık / koyu</small></a></div></div>`;
+  document.body.append(sheet);
+  const close = () => { sheet.classList.remove("open"); more.classList.remove("on"); setTimeout(() => { if (!sheet.classList.contains("open")) sheet.hidden = true; }, 250); };
+  const open = () => { sheet.hidden = false; void sheet.offsetWidth; sheet.classList.add("open"); more.classList.add("on"); };
+  more.onclick = e => { e.preventDefault(); sheet.classList.contains("open") ? close() : open(); };
+  sheet.querySelector(".back").onclick = close;
+  sheet.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    if (a.hasAttribute("data-rnd")) {
+      e.preventDefault();
+      const l = (typeof DB !== "undefined" ? DB.systems : []).filter(x => x.img);
+      if (l.length) location.href = "/sistem-" + l[Math.floor(Math.random() * l.length)].id;
+    } else if (a.hasAttribute("data-theme-toggle")) e.preventDefault();
+    else close();
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  addEventListener("hashchange", close);
+  // Favori sayacı
+  const fav = tabs.querySelector('a[href="/#/favoriler"]');
+  const count = () => {
+    if (!fav) return;
+    let b = fav.querySelector(".badge");
+    const n = getFavorites().length;
+    if (!n) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("em"); b.className = "badge"; fav.append(b); }
+    b.textContent = n > 99 ? "99+" : n;
+  };
+  count();
+  document.addEventListener("click", () => setTimeout(count, 60));
+  addEventListener("storage", count);
+  // Açık sekmeye tekrar dokununca en üste çık
+  tabs.addEventListener("click", e => {
+    const a = e.target.closest("a");
+    if (a && a.classList.contains("on") && a.id !== "more-tab") { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+})();
