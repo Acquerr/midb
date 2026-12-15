@@ -4,9 +4,9 @@ const { api, sleep } = require("./find-images.js");
 const { claims, labels, values } = require("./enrich.js");
 const WIKI = process.env.WIKI_API || "https://en.wikipedia.org/w/api.php";
 // Kategoriler dengeli kalsın diye her birinde en fazla CAP sistem olur.
-const CAP = 850, DEPTH = 5, MINUTES = 8, WORKERS = 4;
+const CAP = 1100, DEPTH = 5, MINUTES = 8, WORKERS = 4;
 // Bu sayı artırılıp yayınlanırsa katalog bir kez yeniden taranır, sonra yine donar.
-const ROUND = 1;
+const ROUND = 2;
 
 // [kategori, tür adı, tanımda aranan, kök Wikipedia kategorileri]
 const SOURCES = [

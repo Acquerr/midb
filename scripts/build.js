@@ -233,6 +233,8 @@ for (const s of DB.systems) {
   const known = rows.filter(r => r[1]);
   const local = [];
   for (const x of byCountry.get(s.country)) { if (x.category !== s.category) local.push(x); if (local.length === 6) break; }
+  // Aynı dönemde (±3 yıl) hizmete giren, farklı türden sistemler.
+  const era = s.year ? DB.systems.filter(x => x.year && x.category !== s.category && Math.abs(x.year - s.year) <= 3).sort((a, b) => Math.abs(a.year - s.year) - Math.abs(b.year - s.year) || a.name.length - b.name.length).slice(0, 6) : [];
   const main = `<main><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
 <div class="cover${U.key(s.category) === "arms" ? " contain" : ""}"><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}">
 <div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div></div>
@@ -247,6 +249,7 @@ ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" 
 <h2>Kaynakça</h2>${s.sources.map(u => `<p class="src"><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
 <div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>
 <h2>Benzer sistemler</h2>${U.cards([...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 6))}
+${era.length ? `<h2>Aynı dönemde (${s.year - 3}–${s.year + 3})</h2>${U.cards(era)}` : ""}
 ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.slice(0, 6))}` : ""}</main>`;
   const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true, users: s.users }).replace(/</g, "\\u003c");
   const img = `<script>loadDetails(${info}, document.querySelector("#more"));</script>`;
