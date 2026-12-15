@@ -39,7 +39,7 @@ function plain(value) {
     .replace(/\s{2,}/g, " ").replace(/(,\s*)+/g, ", ").replace(/^[,\s]+|[,\s]+$/g, "");
 }
 // Bilgi kutusu okuma kuralları değişince artırılır; eski kayıtlar yeniden indirilir.
-const BOX = 2;
+const BOX = 3;
 // Giriş metni: bilgi kutusunda olmayan yıl ve üretici için. Yalnızca açık ifadeler okunur.
 const WHEN = ["(?:entered|introduced into|adopted into) (?:active |operational |military )?service", "(?:introduced|adopted|commissioned|fielded)", "(?:first flew|first flown|made its (?:first|maiden) flight)", "(?:entered (?:serial |mass )?production|produced|manufactured|built)", "(?:developed|designed)"];
 const MADE = /\b(?:manufactured|produced|built|developed)(?: primarily| mainly| originally| jointly)? by (?:the )?(?:[A-Za-z-]+ (?:company|firm|manufacturer) )?\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/i;

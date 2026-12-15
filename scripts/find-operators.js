@@ -50,8 +50,9 @@ function parse(source, all) {
       continue;
     }
     if (!level) continue;
-    for (const m of line.matchAll(/\[\[\s*(List of [^\]|#]*?(?:operators|users)|List of operators of [^\]|#]*)\s*[\]|]/gi)) lists.add(m[1]);
-    for (const m of line.matchAll(/\{\{\s*(?:main|see also|further)\s*\|\s*(List of [^}|]*)/gi)) if (/operators|users/i.test(m[1])) lists.add(m[1].trim());
+    // Ayrı kullanıcı maddesi: "List of X operators" ya da "X operators and variants" gibi başlıklar.
+    for (const m of line.matchAll(/\[\[\s*([^\]|#]*?\b(?:operators|users)\b[^\]|#]*)\s*[\]|]/gi)) if (!/^(file|image|category):/i.test(m[1])) lists.add(m[1].trim());
+    for (const m of line.matchAll(/\{\{\s*(?:main|see also|further)\s*\|\s*([^}]*)/gi)) for (const t of m[1].split("|")) if (/\b(operators|users)\b/i.test(t) && !t.includes("=")) lists.add(t.trim());
     if (!state || !/^([;:*#|!']|\{\{\s*(flag|[A-Z]{3}\b)|\[\[)/i.test(line)) continue;
     const country = countryIn(line);
     if (country) (state === "former" ? former : current).add(country);
@@ -98,7 +99,8 @@ async function findOperators(systems, minutes = 4) {
     const page = parsed.get(title(s));
     if (!page || [...page.lists].some(t => !lists.has(t) && Date.now() >= deadline)) continue;
     for (const t of page.lists) if (lists.has(t)) {
-      const more = parse(lists.get(t), true);
+      // Varyant maddeleri yalnızca "Operators" bölümlerinden okunur; tamamı kullanıcı listesi sayılmaz.
+      const more = parse(lists.get(t), !/variants/i.test(t));
       more.current.forEach(c => page.current.add(c));
     }
     // Bilgi kutusundaki kullanıcılar (used_by) listeye eklenir.
