@@ -24,6 +24,14 @@ Views.home = app => {
       ${recent.length ? `<h2>Son baktıkların</h2><div class="rail">${recent.map(poster).join("")}</div>` : ""}
       <button type="button" class="primary" id="random">Rastgele bir sistem aç</button>
     </div>`;
+  // Yönetim panelinden günün seçkisi değiştirildiyse kapaklar yeni seçkiyle yenilenir.
+  fetch("/api/daily").then(r => r.ok ? r.json() : null).then(d => {
+    const box = app.querySelector(".covers");
+    if (!d || !d.seed || d.seed === U.seed || !box) return;
+    U.seed = d.seed;
+    box.innerHTML = U.daily(7).map(cover).join("");
+    box.scrollTo(0, 0);
+  }).catch(() => {});
   // Son 30 günde en çok açılan sistemler.
   fetch("/api/stats").then(r => r.ok ? r.json() : null).then(data => {
     const top = data ? data.pages.map(p => U.find(p.path.replace("/sistem-", ""))).filter(Boolean).slice(0, 4) : [];

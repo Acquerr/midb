@@ -11,9 +11,10 @@ const U = {
     return order ? [...list].sort(order) : list;
   },
   // Günlük seçki: Türkiye saatiyle gece 12'de tamamen değişir, gün içinde herkeste aynıdır.
+  seed: 0,
   daily: n => {
     const day = Math.floor((Date.now() + 3 * 3600e3) / 864e5);
-    const hash = text => [...text + ":" + day].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+    const hash = text => [...text + ":" + day + (U.seed ? ":" + U.seed : "")].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
     return DB.systems.filter(s => s.category && s.img).map(s => [hash(s.id), s]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
   },
   chart: (rows, href) => {

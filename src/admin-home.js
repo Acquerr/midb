@@ -86,6 +86,18 @@ $("announce").onsubmit = e => {
   const announcement = $("announcement").value.trim();
   save(d => d.settings = { ...d.settings, announcement }, "Panel: duyuru güncellendi");
 };
+// Günün seçkisi: tek tıkla rastgele; ertesi gün kendiliğinden otomatiğe döner.
+async function setDaily(seed) {
+  const note = $("dailyNote");
+  try {
+    const res = await fetch("/api/daily", { method: "POST", headers: { authorization: "Bearer " + token }, body: JSON.stringify({ seed }) });
+    if (!res.ok) throw new Error(res.status);
+    note.textContent = seed ? "Değişti. Ana sayfayı açıp yenile." : "Otomatiğe döndü.";
+    toast(seed ? "Günün sistemi değişti" : "Otomatik seçkiye dönüldü");
+  } catch (e) { toast("Değiştirilemedi: " + e.message); }
+}
+$("shuffleDaily").onclick = () => setDaily(1 + Math.floor(Math.random() * 2 ** 30));
+$("resetDaily").onclick = () => setDaily(null);
 $("rebuild").onclick = () => {
   if (confirm("Site yeniden derlensin mi?")) save(d => d.rebuild = new Date().toISOString(), "Panel: yeniden yayınla");
 };

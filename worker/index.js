@@ -21,7 +21,18 @@ export class Stats extends DurableObject {
     super(ctx, env);
     ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS hits (day TEXT, path TEXT, views INTEGER, visits INTEGER, PRIMARY KEY (day, path))");
     ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS reports (id TEXT, reason TEXT, count INTEGER, last TEXT, PRIMARY KEY (id, reason))");
+    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS pick (day TEXT PRIMARY KEY, seed INTEGER)");
     ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS visitors (day TEXT, kind TEXT, key TEXT, n INTEGER, PRIMARY KEY (day, kind, key))");
+  }
+  // Günün seçkisi için elle verilen tohum: yalnızca o gün için geçerlidir, ertesi gün kendiliğinden biter.
+  daily(set) {
+    const sql = this.ctx.storage.sql;
+    if (set !== undefined) {
+      sql.exec("DELETE FROM pick");
+      if (set) sql.exec("INSERT INTO pick VALUES (?, ?)", day(0), set);
+    }
+    const row = sql.exec("SELECT seed FROM pick WHERE day = ?", day(0)).toArray()[0];
+    return { seed: row ? row.seed : 0 };
   }
   hit(path, visit, who) {
     this.ctx.storage.sql.exec("INSERT INTO hits VALUES (?, ?, 1, ?) ON CONFLICT (day, path) DO UPDATE SET views = views + 1, visits = visits + excluded.visits", day(0), path, visit);
@@ -86,6 +97,16 @@ export default {
       if (!await isOwner(request)) return new Response(null, { status: 401 });
       const done = request.method === "DELETE" ? await request.json().catch(() => null) : null;
       return Response.json(await stats().complaints(done), { headers: { "cache-control": "no-store" } });
+    }
+    if (url.pathname === "/api/daily") {
+      if (request.method === "GET") return Response.json(await stats().daily(), { headers: { "cache-control": "no-store" } });
+      if (request.method === "POST") {
+        if (!await isOwner(request)) return new Response(null, { status: 401 });
+        const body = await request.json().catch(() => ({}));
+        const seed = body.seed === null ? 0 : Number.isInteger(body.seed) && body.seed > 0 && body.seed < 2 ** 31 ? body.seed : -1;
+        if (seed < 0) return new Response(null, { status: 400 });
+        return Response.json(await stats().daily(seed), { headers: { "cache-control": "no-store" } });
+      }
     }
     if (url.pathname === "/api/stats" && request.method === "GET") {
       const report = await stats().report();
