@@ -4,10 +4,15 @@ function render() {
   const app = document.getElementById("app");
   let value = param;
   try { value = param && decodeURIComponent(param); } catch (e) {}
-  Views[routes[page] || "home"](app, value);
+  const draw = () => {
+    Views[routes[page] || "home"](app, value);
+    window.scrollTo(0, 0);
+  };
+  // Sayfa geçişi: destekleyen tarayıcıda yumuşak geçiş, desteklemeyende yalnızca içerik belirir.
+  if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && app.childElementCount) document.startViewTransition(draw);
+  else draw();
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "/#/" + page));
   document.body.classList.toggle("home", !page);
-  window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", render);
 render();

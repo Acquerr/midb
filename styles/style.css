@@ -170,3 +170,16 @@ textarea{font:inherit;font-size:16px;background:var(--panel);color:var(--text);b
 .feed h2{margin:4px 0 6px;font-size:clamp(34px,10vw,56px);line-height:1;overflow-wrap:anywhere}
 .feed p{opacity:.8;margin-bottom:14px}
 .feed .btn{background:#fff;color:#000}.feed button{background:rgba(255,255,255,.18);color:#fff}
+
+/* Geçiş animasyonları ve yarı saydam çubuk */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:out .18s ease both}
+::view-transition-new(root){animation:into .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes into{from{opacity:0;transform:translateY(14px)}}
+#app>*{animation:into .32s cubic-bezier(.2,.8,.2,1) both}
+.tabs{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px)}
+.tabs a{transition:color .2s,transform .2s}.tabs a:active{transform:scale(.92)}
+.slide,.tabs a,button,.btn{-webkit-tap-highlight-color:transparent}
+.slide:active{transform:scale(.97);transition:transform .15s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),#app>*{animation:none!important}}
