@@ -33,6 +33,11 @@ for (const [cat, text] of LISTS) {
 const lists = fs.readdirSync("data/list").sort().map(f => [f.replace(".txt", ""), fs.readFileSync("data/list/" + f, "utf8")]);
 catalog += "\nconst LISTS = " + JSON.stringify(lists) + ";" + loader;
 const known = await cache.load();
+// Başarısız aramalar: iki kez üst üste bulunamayan sistem 3 gün boyunca yeniden sorgulanmaz (yayın süresi kısalır).
+const tries = { ...((known["#denendi"] || {}).t || {}) }, DAY = 864e5, NOW = Date.now();
+const waiting = (step, s) => { const t = tries[step + s.id]; return t && t.n >= 2 && NOW - t.at < 3 * DAY; };
+const mark = (step, list, ok, complete) => { for (const s of list) { const k = step + s.id; if (ok(s)) delete tries[k]; else if (complete) tries[k] = { n: ((tries[k] || {}).n || 0) + 1, at: NOW }; } };
+const timed = async (budget, run) => { const t = Date.now(); await run(); return Date.now() - t < budget * 0.9; };
 const curatedCount = Object.fromEntries(vm.runInNewContext(catalog + ";CATALOG.map(c => [c.id, c.systems.length])"));
 const crawl = await importSystems(known, curatedCount);
 catalog += "\nconst IMPORTS = " + JSON.stringify(crawl.list) + ";" + `
@@ -85,7 +90,9 @@ for (const s of active) {
   if (old.box) s.box = old.box;
   s.qid = s.qid || old.qid;
 }
-const { found, errors } = await findImages(active.filter(s => !s.img));
+const askedImg = active.filter(s => !s.img && !waiting("g", s));
+const { found, errors } = await findImages(askedImg);
+mark("g", askedImg, x => found.has(x.id), errors === 0);
 // Görsel araması bu kez sonuç vermezse önceki yayındaki görsel kullanılır (yanlış işaretlenenler hariç).
 for (const s of active) {
   const before = s.wiki && ((known[s.wiki] || {}).imgs || {})[s.id];
@@ -97,11 +104,14 @@ const curated = new Set(active.filter(s => !s.thumb && found.has(s.id)).map(s =>
 active.filter(s => s.thumb && curated.has((found.get(s.id) || {}).src)).forEach(s => found.delete(s.id));
 // Elle yazılanlar önce işlenir.
 const needText = active.filter(s => found.has(s.id) && !s.about).sort((a, b) => !!a.thumb - !!b.thumb);
-await findText(needText);
+const askedText = needText.filter(s => !waiting("t", s));
+mark("t", askedText, x => x.about, await timed(180e3, () => findText(askedText)));
 needText.filter(s => s.about && s.aboutSource).forEach(s => { s.text = { about: s.about, aboutLang: s.aboutLang, aboutSource: s.aboutSource }; });
-await enrich(active.filter(s => found.has(s.id) && s.about && !s.extra).sort((a, b) => !!a.thumb - !!b.thumb), name => COUNTRY_NAMES[name] || "");
+const askedExtra = active.filter(s => found.has(s.id) && s.about && !s.extra && !waiting("e", s)).sort((a, b) => !!a.thumb - !!b.thumb);
+mark("e", askedExtra, x => x.extra, await timed(90e3, () => enrich(askedExtra, name => COUNTRY_NAMES[name] || "")));
 // Kullanan ülkeler; önceki yayında bulunanlar yeniden indirilmez.
-await findOperators(active.filter(s => found.has(s.id) && s.about && s.wiki && (!s.box || s.box.v !== BOX)).sort((a, b) => !!a.thumb - !!b.thumb));
+const askedOps = active.filter(s => found.has(s.id) && s.about && s.wiki && (!s.box || s.box.v !== BOX) && !waiting("o", s)).sort((a, b) => !!a.thumb - !!b.thumb);
+mark("o", askedOps, x => x.box && x.box.v === BOX, await timed(240e3, () => findOperators(askedOps)));
 // Yalnızca boş alanlar doldurulur; elle yazılan ve panelden girilen bilgi önceliklidir.
 for (const s of active) {
   const x = s.extra;
@@ -155,6 +165,7 @@ const admin = {
 const store = Object.fromEntries(Object.entries(known).filter(([, x]) => x.old));
 for (const title of oldTitles) if (title) store[title] = { old: 1 };
 store["#tarama"] = { old: 1, round: importSystems.ROUND };
+store["#denendi"] = { old: 1, t: tries };
 // O an yayınlanamayan toplu kayıtlar da saklanır: katalog dondurulduğu için silinirse bir daha gelmez.
 for (const s of DB.systems) {
   if (s.thumb && s.wiki && !found.has(s.id) && !oldTitles.has(s.wiki))
