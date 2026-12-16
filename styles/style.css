@@ -342,3 +342,18 @@ h2{letter-spacing:-.04em}
 #sheet .size{display:flex;align-items:center;justify-content:space-between;color:var(--text)}
 #sheet .size b{font-size:16px;letter-spacing:-.02em}
 #sheet .size button{border:0;border-radius:12px;padding:8px 16px;margin-left:6px;background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--text);font-weight:700;font-size:16px}
+/* Yazı boyutu: yalnızca metin bölümleri ölçeklenir (kapaklar ve kartlar değil) */
+main>p:not(.credit),main>.info,main>table,main>h2,main>h3,main>details,main>.facts,main>section,main>ul,main>dl,main>.para{zoom:var(--tz,1)}
+.tabs .badge{left:calc(50% + 6px)}
+.actions button.on{background:var(--accent);color:var(--on-accent)}
+#mini{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));max-width:520px;margin:auto;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(-140%);transition:transform .25s var(--ease)}
+#mini.show{transform:none}#mini[hidden]{display:none}
+#mini b{font:800 16px/1.1 var(--display);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini button{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text);font-size:18px;padding:0}
+/* Satır görünümü */
+body.rows .list{grid-template-columns:1fr;gap:0}
+body.rows .card{display:flex;align-items:center;gap:14px;background:none;color:var(--text);border-radius:0;padding:10px 0;box-shadow:none;border-bottom:1px solid var(--line);content-visibility:visible}
+body.rows .card .ph{flex:0 0 110px;height:76px;aspect-ratio:auto;border-radius:12px}
+body.rows .card .ph::after{display:none}
+body.rows .card span:last-child{position:static;min-width:0}
+body.rows .card small{opacity:.65}

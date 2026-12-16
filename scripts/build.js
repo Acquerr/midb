@@ -205,7 +205,7 @@ const nav = [["", "Keşfet"], ["kategoriler", "Kategoriler"], ["ara", "Ara"], ["
 const notice = String((ctx.EDITS.settings || {}).announcement || "").slice(0, 200);
 const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">${head}
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var z=localStorage.getItem("ts");if(z)document.documentElement.style.webkitTextSizeAdjust=z+"%"}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var z=localStorage.getItem("ts");if(z)document.documentElement.style.setProperty("--tz",z/100)}catch(e){}</script>
 <link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MilTech"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${U.esc(title)}</title>

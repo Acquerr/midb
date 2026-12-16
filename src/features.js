@@ -146,7 +146,7 @@ markFavorites();
     if (sz) {
       let v = Number(localStorage.getItem("ts") || 100) + Number(sz.dataset.size);
       v = Math.max(80, Math.min(140, v));
-      document.documentElement.style.webkitTextSizeAdjust = v + "%";
+      document.documentElement.style.setProperty("--tz", v / 100);
       try { localStorage.setItem("ts", v); } catch (err) {}
       return;
     }
@@ -261,4 +261,85 @@ document.addEventListener("keydown", e => {
   const scan = () => document.querySelectorAll("input[type=search]").forEach(enhance);
   scan();
   new MutationObserver(scan).observe(document.getElementById("app") || document.body, { childList: true, subtree: true });
+})();
+// Karşılaştırma sepeti (en fazla 3 sistem): sistem sayfasından eklenir, Karşılaştır sekmesi bunları açar.
+(() => {
+  const read = () => { try { return JSON.parse(localStorage.getItem("cmp") || "[]"); } catch (e) { return []; } };
+  const write = list => { try { localStorage.setItem("cmp", JSON.stringify(list.slice(-3))); } catch (e) {} };
+  const tab = document.querySelector('.tabs a[href="/#/karsilastir"]');
+  const badge = () => {
+    if (!tab) return;
+    let b = tab.querySelector(".badge");
+    const n = read().length;
+    if (!n) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("em"); b.className = "badge"; tab.append(b); }
+    b.textContent = n;
+  };
+  badge();
+  if (tab) tab.addEventListener("click", e => {
+    const list = read();
+    if (!list.length || tab.classList.contains("on") && location.hash.split("/")[2]) return;
+    e.preventDefault();
+    location.href = "/#/karsilastir/" + list.join(",");
+  });
+  const fav = document.querySelector("main [data-fav]");
+  if (!fav || !fav.closest(".actions")) return;
+  const id = fav.dataset.fav, add = document.createElement("button");
+  add.type = "button";
+  const label = () => { const on = read().includes(id); add.textContent = on ? "Sepetten çıkar" : "Karşılaştırma sepetine ekle"; add.classList.toggle("on", on); };
+  add.onclick = () => { const list = read(); write(list.includes(id) ? list.filter(x => x !== id) : [...list, id]); label(); badge(); };
+  label();
+  fav.closest(".actions").append(add);
+})();
+// Sistem sayfasında yana kaydırma: sola önceki, sağa sonraki sistem.
+(() => {
+  const pager = document.querySelector(".pager");
+  if (!pager) return;
+  const [prev, next] = pager.querySelectorAll("a");
+  let x0 = 0, y0 = 0, t0 = 0;
+  document.addEventListener("touchstart", e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (e.target.closest("input,textarea,.rail,.covers,table,.feed")) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Date.now() - t0 > 500 || Math.abs(dx) < 110 || Math.abs(dy) > Math.abs(dx) * 0.5) return;
+    const to = dx < 0 ? next : prev;
+    if (to) location.href = to.getAttribute("href");
+  }, { passive: true });
+})();
+// Sistem sayfasında kapak geçilince küçük bir başlık çubuğu: ad ve favori düğmesi.
+(() => {
+  const cover = document.querySelector(".cover"), fav = document.querySelector("main [data-fav]");
+  if (!cover || !fav || !("IntersectionObserver" in window)) return;
+  const bar = document.createElement("div");
+  bar.id = "mini"; bar.hidden = true;
+  bar.innerHTML = `<b></b><button type="button" aria-label="Favori">☆</button>`;
+  bar.querySelector("b").textContent = document.querySelector("h1").textContent;
+  document.body.append(bar);
+  const star = bar.querySelector("button");
+  star.onclick = () => fav.click();
+  const sync = () => { star.textContent = /Favorilerde/.test(fav.textContent) ? "★" : "☆"; };
+  new MutationObserver(sync).observe(fav, { childList: true, characterData: true, subtree: true });
+  sync();
+  new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; bar.classList.toggle("show", !e.isIntersecting); }, { rootMargin: "-60px 0px 0px 0px" }).observe(cover);
+})();
+// Liste görünümü: ızgara ya da satır (Daha sayfasından değişir).
+(() => {
+  const apply = on => document.body.classList.toggle("rows", on);
+  let on = false; try { on = localStorage.getItem("rows") === "1"; } catch (e) {}
+  apply(on);
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-rows]"); if (!b) return;
+    e.preventDefault();
+    on = !on; apply(on);
+    try { localStorage.setItem("rows", on ? "1" : "0"); } catch (err) {}
+    b.querySelector("small").textContent = on ? "Şu an: satır" : "Şu an: ızgara";
+  });
+  const sheet = document.getElementById("sheet");
+  const grid = sheet && sheet.querySelector(".grid");
+  if (grid) {
+    const a = document.createElement("a");
+    a.href = "#"; a.setAttribute("data-rows", "");
+    a.innerHTML = `<b>Liste görünümü</b><small>${on ? "Şu an: satır" : "Şu an: ızgara"}</small>`;
+    grid.insertBefore(a, grid.querySelector(".size"));
+  }
 })();
