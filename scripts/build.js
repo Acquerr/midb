@@ -249,7 +249,7 @@ for (const s of DB.systems) {
   // Aynı dönemde (±3 yıl) hizmete giren, farklı türden sistemler.
   const era = s.year ? DB.systems.filter(x => x.year && x.category !== s.category && Math.abs(x.year - s.year) <= 3).sort((a, b) => Math.abs(a.year - s.year) - Math.abs(b.year - s.year) || a.name.length - b.name.length).slice(0, 6) : [];
   const main = `<main><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
-<div class="cover${U.key(s.category) === "arms" ? " contain" : ""}"><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}">
+<div class="cover contain" style="--bg:url(&quot;${U.esc(s.img)}&quot;)"><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}">
 <div class="lead"><h1>${U.esc(s.name)}</h1><p>${U.esc(s.role || "")}</p></div></div>
 <p class="credit">Görsel: ${U.esc([s.credit.by, s.credit.license].filter(Boolean).join(", ") || "Wikimedia Commons")}. <a href="${U.esc(s.credit.page)}" target="_blank" rel="noopener">Kaynak ve lisans</a></p>
 <div class="facts">${facts.map(([k, v]) => `<div><b>${U.esc(v)}</b><span>${k}</span></div>`).join("")}</div>

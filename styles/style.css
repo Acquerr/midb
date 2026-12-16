@@ -269,3 +269,33 @@ h2{letter-spacing:-.04em}
 #sheet .grid b{font-size:16px;letter-spacing:-.02em}#sheet .grid small{color:var(--muted);font-size:12.5px}
 #sheet .grid a:active{transform:scale(.97)}
 @media print{#sheet{display:none}}
+/* Fotoğraflar kırpılmadan tam sığar; boşluklar fotoğrafın bulanık kopyasıyla dolar */
+.ph::before,.cover::before{content:"";position:absolute;inset:-14px;background:var(--bg,none) center/cover;filter:blur(20px) brightness(.55)}
+.ph img{object-fit:contain}
+.ph[data-g=arms]::before{display:none}
+.card .ph,.rail .slide .ph{aspect-ratio:4/5}
+.covers .ph img{object-fit:contain;padding:72px 0 clamp(190px,30vh,250px);box-sizing:border-box}
+.covers .ph[data-g=arms] img{padding:72px 0 clamp(190px,30vh,250px)}
+.covers .ph[data-g=arms]::before{display:block}
+.covers .ph[data-g=arms].ok{background:#111}
+.cover,.cover.contain{height:min(60vh,600px);min-height:340px;overflow:hidden}
+.cover>img,.cover.contain>img{position:relative;object-fit:contain;background:none;padding:0 0 clamp(110px,16vh,150px);box-sizing:border-box}
+.cover::before{inset:-30px;filter:blur(26px) brightness(.5)}
+/* Telefon, tablet ve masaüstü: ekran genişliğine göre düzen */
+@media (max-width:380px){.list{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.tiles{grid-template-columns:1fr}.facts b{font-size:19px}.tabs a{font-size:9.5px}}
+@media (min-width:700px){
+  main,footer,.top{max-width:980px}
+  .list{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .rail .slide{flex-basis:210px;max-width:none}
+  .covers a{height:min(72vh,680px)}
+  .covers .cap{left:max(20px,calc(50vw - 490px))}.lead{left:max(20px,calc(50vw - 490px))}
+  .cover,.cover.contain{height:min(62vh,640px)}
+  .facts b{font-size:26px}
+  .ranked .card .ph{flex-basis:140px;height:96px}
+}
+@media (min-width:1100px){
+  main,footer,.top{max-width:1200px}
+  .list{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .covers .cap,.lead{left:max(20px,calc(50vw - 590px))}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+}
