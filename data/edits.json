@@ -44,5 +44,8 @@
   }
  },
  "added": [],
- "rebuild": "2026-12-16T12:35:31.559Z"
+ "rebuild": "2026-12-16T12:35:31.559Z",
+ "settings": {
+  "announcement": "Site kısa süreliğine bakımda, bazı bilgiler gecikmeli görünebilir."
+ }
 }
