@@ -138,6 +138,9 @@ for (const s of active) {
 applyFacts(DB.systems, fs.readFileSync("data/facts.txt", "utf8"), ctx.EDITS.systems || {});
 // Elle yazılan kısa listeler tam listeyle birleştirilir.
 for (const s of active) if (s.ops && s.ops.length) s.users = [...new Set([...(s.users || []), ...s.ops])];
+// Ülke olmayan kullanıcılar (filo, tugay, hava kuvvetleri birimi vb.) ayıklanır.
+const NOT_COUNTRY = /\d|\b(squadron|brigade|brigades|regiment|battalion|division|command|school|corps|group|wing|fleet|flotilla|guard|police|marines?|air force|army|navy|forces?|service|militia|rebels?|front|movement|unit|base|academy|university|company|team|patrol|detachment|force|defen[cs]e|ministry|gendarmerie|special|airborne|infantry|artillery|helicopter|saaf|rnoaf|raf|usaf)\b/i;
+for (const s of active) if (s.users) s.users = s.users.filter(u => !NOT_COUNTRY.test(u));
 const fixed = repair(active);
 // Görseli veya açıklaması olmayan ve 1900 öncesine ait sistem yayınlanmaz.
 const old = new Set(DB.systems.filter(isOld).map(s => s.id));

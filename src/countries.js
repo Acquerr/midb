@@ -25,7 +25,9 @@ const Countries = {
   tally: () => {
     const t = {};
     const at = c => t[c] || (t[c] = { made: 0, used: 0 });
-    DB.systems.forEach(s => { Countries.of(s).forEach(c => at(c).made++); [...new Set(s.users || [])].forEach(c => at(c).used++); });
+    DB.systems.forEach(s => { Countries.of(s).forEach(c => at(c).made++); [...new Set(s.users || [])].filter(c => !/\d|\b(squadron|brigade|brigades|regiment|battalion|division|command|school|corps|group|wing|fleet|flotilla|guard|police|marines?|air force|army|navy|forces?|service|militia|rebels?|front|movement|unit|base|academy|university|company|team|patrol|detachment|force|defen[cs]e|ministry|gendarmerie|special|airborne|infantry|artillery|helicopter|saaf|rnoaf|raf|usaf)\b/i.test(c)).forEach(c => at(c).used++); });
+    // Hiçbir sistem üretmeyen ve kıtası bilinmeyen adlar ülke sayılmaz.
+    for (const c of Object.keys(t)) if (!t[c].made && Countries.continentOf(c) === "Uluslararası") delete t[c];
     return t;
   },
   grid: () => {
