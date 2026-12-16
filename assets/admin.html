@@ -49,6 +49,12 @@
       <p class="muted">Dökümler seçtiğin döneme göre (bugün, son 7 gün, son 30 gün) değişir ve bu özellik yayına girdiği andan itibaren birikir.</p>
       <h2>En çok bakılanlar</h2>
       <div class="group pad" id="pages"></div>
+      <p class="notice" id="backupNote" hidden></p>
+      <h2>Öncelikli eksikler</h2>
+      <p class="muted">En çok bakılan ama bilgisi eksik sistemler. Dokununca düzenleme açılır.</p>
+      <div class="group" id="priority"></div>
+      <h2>Kategori doluluğu</h2>
+      <div class="group pad" id="catFill"></div>
       <h2>Bilgi doluluğu</h2>
       <div class="group pad" id="fill"></div>
       <h2>Kategoriler</h2>
@@ -112,6 +118,7 @@
       <h2>Panel</h2>
       <div class="group menu">
         <button type="button" id="theme">Tema değiştir<small>Açık veya koyu</small></button>
+        <button type="button" id="missingCsv">Eksik bilgi listesini indir<small>Yılı, üreticisi veya menzili eksik sistemler (CSV)</small></button>
         <button type="button" id="visitsCsv">Ziyaret raporunu indir<small>Son 14 gün ve dökümler, Excel ile açılır</small></button>
       </div>
       <h2>Yapılacaklar</h2>

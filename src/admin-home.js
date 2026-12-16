@@ -111,7 +111,7 @@ $("resetDaily").onclick = () => setDaily(null);
 $("rebuild").onclick = () => {
   if (confirm("Site yeniden derlensin mi?")) save(d => d.rebuild = new Date().toISOString(), "Panel: yeniden yayınla");
 };
-$("backup").onclick = () => download("midb-degisiklikler.json", JSON.stringify(edits, null, 1), "application/json");
+$("backup").onclick = () => { try { localStorage.setItem("lastBackup", Date.now()); } catch (e) {} backupNote(); download("midb-degisiklikler.json", JSON.stringify(edits, null, 1), "application/json"); };
 $("restore").onclick = () => $("file").click();
 $("file").onchange = async () => {
   const file = $("file").files[0];
@@ -195,3 +195,39 @@ $("randomMissing").onclick = () => {
   if (!list.length) return toast("Eksik bilgili sistem kalmadı");
   openEditor(list[Math.floor(Math.random() * list.length)]);
 };
+
+// Yedek hatırlatıcı: 7 günden eski ya da hiç alınmamış yedek için uyarı.
+function backupNote() {
+  const box = $("backupNote"); let last = 0;
+  try { last = Number(localStorage.getItem("lastBackup")) || 0; } catch (e) {}
+  const days = last ? Math.floor((Date.now() - last) / 864e5) : null;
+  const changed = allSystems().filter(s => s.changed).length;
+  box.hidden = !changed || (days !== null && days < 7);
+  box.textContent = days === null ? `${changed} değişikliğin yedeği hiç alınmadı. Ayarlar > Yedek indir.` : `Son yedek ${days} gün önce alındı. Ayarlar > Yedek indir.`;
+}
+// Öncelikli eksikler: en çok bakılan, bilgisi eksik sistemler
+function priorityList() {
+  const miss = s => [!s.year && "yıl", !s.maker && "üretici", !s.range && "menzil", !s.about && "açıklama"].filter(Boolean);
+  const list = allSystems().filter(s => !s.hidden && miss(s).length).sort((a, b) => (views[b.id] || 0) - (views[a.id] || 0) || miss(b).length - miss(a).length).slice(0, 8);
+  $("priority").innerHTML = list.map(s => `<button type="button" class="item" data-id="${esc(s.id)}">${s.img ? `<img src="${esc(s.img)}" alt="" loading="lazy">` : "<i></i>"}<span><b>${esc(s.name)}</b><small>Eksik: ${miss(s).join(", ")}${views[s.id] ? ` · ${views[s.id]} görüntülenme` : ""}</small></span></button>`).join("") || '<p class="muted pad">Eksik bilgili sistem yok.</p>';
+}
+$("priority").onclick = e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  const s = allSystems().find(x => x.id === b.dataset.id); if (s) openEditor(s);
+};
+// Kategori doluluğu: yıl ve üretici birlikte dolu olanların oranı
+function catFill() {
+  const live = allSystems().filter(s => statusOf(s)[0] === "Yayında");
+  chart($("catFill"), site.categories.map(c => {
+    const l = live.filter(s => s.category === c.id), ok = l.filter(s => s.year && s.maker).length;
+    return [`${c.name} %${l.length ? Math.round(ok / l.length * 100) : 0}`, ok];
+  }).sort((a, b) => b[1] - a[1]));
+}
+$("missingCsv").onclick = () => {
+  const cell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const names = Object.fromEntries(site.categories.map(c => [c.id, c.name]));
+  const rows = allSystems().filter(s => !s.hidden && (!s.year || !s.maker || !s.range)).map(s => [s.name, names[s.category] || s.category, s.country, s.year ? "" : "yıl", s.maker ? "" : "üretici", s.range ? "" : "menzil", views[s.id] || 0]);
+  download("midb-eksik-bilgiler.csv", "\ufeff" + [["Ad", "Kategori", "Ülke", "Eksik 1", "Eksik 2", "Eksik 3", "Görüntülenme"], ...rows].map(r => r.map(cell).join(";")).join("\r\n"), "text/csv");
+};
+const refresh2 = refresh;
+refresh = function () { refresh2(); priorityList(); catFill(); backupNote(); };

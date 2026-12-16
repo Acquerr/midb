@@ -20,6 +20,7 @@ Views.home = app => {
     <div id="live"></div>
     <div id="rest">
       <div class="chips"><a href="#/akis">Akış</a><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#" id="rnd">Rastgele sistem</a><a href="#/istatistik">İstatistikler</a></div>
+      ${didYouKnow()}
       <div id="popular" class="ranked"></div>
       <h2>Türk yapımı</h2><div class="rail">${turkish.map(poster).join("")}</div>
       ${anniversary.length ? `<h2>Bu yıl yıl dönümü</h2><p class="muted">Hizmete girişinin 25, 50, 75, 100 ya da 125. yılı.</p><div class="rail">${anniversary.map(s => poster(s).replace("</small>", ` · ${thisYear - s.year}. yıl</small>`)).join("")}</div>` : ""}
@@ -73,6 +74,26 @@ Views.categories = (app, id) => {
   }
 };
 
+// Biliyor muydun?: katalogdaki verilerden günlük seçilen bir bilgi.
+function didYouKnow() {
+  const day = Math.floor(Date.now() / 864e5), facts = [];
+  const byUsers = [...DB.systems].sort((a, b) => (b.users || []).length - (a.users || []).length)[0];
+  if (byUsers && byUsers.users.length > 3) facts.push([`${byUsers.name}, katalogda en çok ülkenin kullandığı sistem: ${byUsers.users.length} ülke.`, byUsers.id]);
+  DB.categories.forEach(c => {
+    const dated = c.systems.filter(x => x.year).sort((a, b) => a.year - b.year);
+    if (dated.length > 5) facts.push([`${c.name} kategorisindeki en eski sistem ${dated[0].name} (${dated[0].year}); en yenisi ${dated[dated.length - 1].name} (${dated[dated.length - 1].year}).`, dated[0].id]);
+  });
+  const tally = Countries.tally();
+  Object.entries(tally).filter(([, t]) => t.made > 20).forEach(([c, t]) => facts.push([`${c} katalogda ${t.made} sistemle yer alıyor, ${t.used} sistemi de kullanıyor.`, null, c]));
+  const dec = {}; DB.systems.filter(s => s.year).forEach(s => { const d = Math.floor(s.year / 10) * 10; dec[d] = (dec[d] || 0) + 1; });
+  const busiest = Object.entries(dec).sort((a, b) => b[1] - a[1])[0];
+  if (busiest) facts.push([`En çok sistem ${busiest[0]}'lerde hizmete girmiş: ${busiest[1]} sistem.`, null, null, "#/zaman"]);
+  if (!facts.length) return "";
+  const [text, id, country, link] = facts[(day * 7) % facts.length];
+  const href = id ? `/sistem-${id}` : country ? `#/ulkeler/${encodeURIComponent(country)}` : link;
+  return `<a class="know" href="${href}"><small>Biliyor muydun?</small><b>${U.esc(text)}</b></a>`;
+}
+
 Views.search = (app, query = "") => {
   const options = (label, list) => `<option value="">${label}</option>` + list.map(([v, t]) => `<option value="${U.esc(v)}">${U.esc(t)}</option>`).join("");
   const makers = [...new Set(DB.systems.map(s => s.maker).filter(Boolean))].sort();
@@ -83,6 +104,7 @@ Views.search = (app, query = "") => {
       <select id="country">${options("Tüm ülkeler", U.countries().map(c => [c, c]))}</select>
       <select id="user">${options("Kullanan ülke", [...new Set(DB.systems.flatMap(s => s.users))].sort((a, b) => a.localeCompare(b, "tr")).map(c => [c, c]))}</select>
       <select id="maker">${options("Tüm üreticiler", makers.map(m => [m, m]))}</select>
+      <input id="yfrom" type="number" inputmode="numeric" min="1900" max="2030" placeholder="Yıl: en az" aria-label="En az yıl"><input id="yto" type="number" inputmode="numeric" min="1900" max="2030" placeholder="Yıl: en çok" aria-label="En çok yıl">
       <select id="sort">${options("Sıralama: kategori", [["name", "İsme göre"], ["new", "En yeni"], ["old", "En eski"]])}</select>
       <button type="button" id="clear">Temizle</button>
     </div></details><p id="count" aria-live="polite"></p><div id="results"></div>`;
@@ -90,6 +112,7 @@ Views.search = (app, query = "") => {
   const run = () => {
     const list = DB.systems.filter(s => U.match(s, $("text").value) &&
       ["maker", "category"].every(k => !$(k).value || s[k] === $(k).value) &&
+      (!$("yfrom").value || s.year >= +$("yfrom").value) && (!$("yto").value || s.year <= +$("yto").value) &&
       (!$("country").value || Countries.of(s).includes($("country").value)) &&
       (!$("user").value || s.users.includes($("user").value)));
     $("count").textContent = list.length + " sonuç";
@@ -284,9 +307,38 @@ Views.feed = app => {
   more();
 };
 
-Views.favorites = app => {
+Views.favorites = (app, shared) => {
+  // Paylaşılan bağlantı: #/favoriler/id1,id2 → liste gösterilir, istenirse favorilere eklenir.
+  if (shared) {
+    const ids = shared.split(",").map(decodeURIComponent), list = ids.map(U.find).filter(Boolean);
+    app.innerHTML = `<h1>Paylaşılan liste</h1><p class="muted">${list.length} sistem</p><button type="button" class="primary" id="take">Hepsini favorilerime ekle</button>${U.cards(list)}`;
+    app.querySelector("#take").onclick = e => {
+      const next = [...new Set([...getFavorites(), ...list.map(s => s.id)])];
+      try { localStorage.setItem("fav", JSON.stringify(next)); } catch (err) {}
+      e.target.textContent = "Eklendi"; location.hash = "#/favoriler";
+    };
+    return;
+  }
   const list = getFavorites().map(U.find).filter(Boolean);
-  app.innerHTML = `<h1>Favoriler</h1>${list.length ? U.cards(list) : `<p class="box">Henüz favori yok. Bir sistemin sayfasında ☆ düğmesine dokun.</p>`}`;
+  let seen = []; try { seen = JSON.parse(localStorage.getItem("seen") || "[]"); } catch (e) {}
+  const seenSet = new Set(seen);
+  const progress = DB.categories.map(c => [c.name, c.systems.filter(x => seenSet.has(x.id)).length, c.systems.length, c.id]).filter(r => r[1]);
+  app.innerHTML = `<h1>Favoriler</h1>${list.length ? `<div class="chips"><a href="#" id="shareFav">Listeyi paylaş</a>${list.length > 1 ? `<a href="#/karsilastir/${list.slice(0, 3).map(s => s.id).join(",")}">İlk ${Math.min(3, list.length)} tanesini karşılaştır</a>` : ""}<a href="#" id="clearFav">Hepsini sil</a></div>${U.cards(list)}` : `<p class="box">Henüz favori yok. Bir sistemin sayfasında ☆ düğmesine dokun, ya da karta uzun bas.</p>`}
+    <h2>Keşif ilerlemen</h2><p class="muted">${seen.length} sistem inceledin.</p>
+    ${progress.length ? `<div class="box">${progress.map(([n, k, t, id]) => `<a class="bar" href="#/kategoriler/${id}"><span>${U.esc(n)}</span><i style="width:${Math.max(3, k / t * 100)}%"></i><span>${k}/${t}</span></a>`).join("")}</div>` : `<p class="box">Sistem sayfalarını açtıkça burada kategori kategori ilerlemen görünür.</p>`}`;
+  const share = app.querySelector("#shareFav");
+  if (share) share.onclick = async e => {
+    e.preventDefault();
+    const url = location.origin + "/#/favoriler/" + list.map(s => s.id).join(",");
+    try { if (navigator.share) await navigator.share({ title: "MilTech Encyclopedia: favorilerim", url }); else { await navigator.clipboard.writeText(url); e.target.textContent = "Bağlantı kopyalandı"; } } catch (err) { /* vazgeçildi */ }
+  };
+  const clear = app.querySelector("#clearFav");
+  if (clear) clear.onclick = e => {
+    e.preventDefault();
+    if (!confirm("Tüm favoriler silinsin mi?")) return;
+    try { localStorage.setItem("fav", "[]"); } catch (err) {}
+    Views.favorites(app);
+  };
 };
 
 Views.timeline = app => {

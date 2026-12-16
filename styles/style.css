@@ -404,3 +404,8 @@ table.cmp th,table.cmp td{padding:11px 8px;text-align:left;border-bottom:1px sol
 table.cmp th{font-weight:800}table.cmp td:first-child{color:var(--muted);width:34%}
 table.cmp .best{font-weight:800}table.cmp .best::after{content:" ▲";font-size:11px}
 h1 .flag{display:inline;font-size:.75em;margin-right:6px;vertical-align:.05em}
+/* Biliyor muydun */
+.know{display:block;margin:16px 0;padding:16px 18px;border-radius:20px;background:color-mix(in srgb,var(--text) 7%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.know small{display:block;color:var(--muted);font-weight:600;margin-bottom:4px}
+.know b{display:block;font:700 17px/1.35 var(--display);letter-spacing:-.01em}
+.filters input[type=number]{min-width:0}

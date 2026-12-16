@@ -437,3 +437,23 @@ document.addEventListener("keydown", e => {
     }
   });
 })();
+// Otomatik tema: cihazın açık/koyu ayarını izler.
+(() => {
+  const sheet = document.getElementById("sheet"), grid = sheet && sheet.querySelector(".grid");
+  if (!grid) return;
+  const media = matchMedia("(prefers-color-scheme: light)");
+  const a = document.createElement("a");
+  a.href = "#"; a.setAttribute("data-auto-theme", "");
+  const auto = () => { try { return !localStorage.getItem("theme"); } catch (e) { return true; } };
+  const label = () => a.innerHTML = `<b>Otomatik tema</b><small>${auto() ? "Açık (cihazı izler)" : "Kapalı"}</small>`;
+  label();
+  grid.append(a);
+  a.onclick = e => {
+    e.preventDefault();
+    try { localStorage.removeItem("theme"); } catch (err) {}
+    document.documentElement.dataset.theme = media.matches ? "light" : "dark";
+    label();
+    toast("Tema cihazı izliyor");
+  };
+  media.addEventListener("change", () => { if (auto()) document.documentElement.dataset.theme = media.matches ? "light" : "dark"; });
+})();
