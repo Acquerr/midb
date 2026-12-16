@@ -26,7 +26,7 @@ function readSpecs(doc, labels = LABELS) {
     if (!label && labels !== LABELS) return;
     const name = label || k;
     v = turkish(v);
-    if (!rows.has(name)) rows.set(name, v.length > 260 ? v.slice(0, 260) + "…" : v);
+    if (!rows.has(name)) rows.set(name, v);
   };
   doc.querySelectorAll("table.infobox tr").forEach(tr => {
     const [a, b] = tr.children;

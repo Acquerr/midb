@@ -14,7 +14,7 @@ function section(doc, title, selector, limit) {
       if (!inside && title.test(node.textContent.replace(/\[.*?\]/g, "").trim())) inside = depth;
     } else if (inside) {
       const text = clean(node);
-      if (text.length > (node.tagName === "P" ? 60 : 3) && !found.includes(text)) found.push(text.length > 700 ? text.slice(0, 700) + "…" : text);
+      if (text.length > (node.tagName === "P" ? 60 : 3) && !found.includes(text)) found.push(text);
       if (found.length === limit) break;
     }
   }

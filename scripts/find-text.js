@@ -30,12 +30,12 @@ async function pages(base, titles, params) {
   } }));
   return result;
 }
-// İlk iki paragraf, en fazla ~600 karakter, cümle sonunda kesilir.
+// İlk iki paragraf; 1500 karakteri aşarsa son tam cümlede biter ("…" konmaz).
 function shorten(text) {
   const t = String(text || "").split("\n").map(x => x.trim()).filter(Boolean).slice(0, 2).join(" ");
-  if (t.length <= 600) return t;
-  const cut = t.slice(0, 600), end = cut.lastIndexOf(". ");
-  return end > 200 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, "") + "…";
+  if (t.length <= 1500) return t;
+  const cut = t.slice(0, 1500), end = cut.lastIndexOf(". ");
+  return end > 200 ? cut.slice(0, end + 1) : t;
 }
 
 module.exports = async function findText(systems) {

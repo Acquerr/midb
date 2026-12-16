@@ -103,6 +103,8 @@ active.filter(s => s.img).forEach(s => found.set(s.id, { src: s.img, ...s.credit
 const curated = new Set(active.filter(s => !s.thumb && found.has(s.id)).map(s => found.get(s.id).src));
 active.filter(s => s.thumb && curated.has((found.get(s.id) || {}).src)).forEach(s => found.delete(s.id));
 // Elle yazılanlar önce işlenir.
+// Önceki yayınlarda "…" ile kesilmiş açıklamalar tam metinle yeniden alınır.
+active.forEach(s => { if (s.wiki && /…$/.test(s.about || "")) { delete s.about; delete s.text; delete s.aboutSource; } });
 const needText = active.filter(s => found.has(s.id) && !s.about).sort((a, b) => !!a.thumb - !!b.thumb);
 const askedText = needText.filter(s => !waiting("t", s));
 mark("t", askedText, x => x.about, await timed(180e3, () => findText(askedText)));
@@ -205,7 +207,7 @@ const nav = [["", "Keşfet"], ["kategoriler", "Kategoriler"], ["ara", "Ara"], ["
 const notice = String((ctx.EDITS.settings || {}).announcement || "").slice(0, 200);
 const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">${head}
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var z=localStorage.getItem("ts");if(z)document.documentElement.style.setProperty("--tz",z/100)}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var z=localStorage.getItem("ts");if(z)document.documentElement.style.setProperty("--tz",z/100);if(localStorage.getItem("plain")==="1")document.documentElement.classList.add("plain")}catch(e){}</script>
 <link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MilTech"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${U.esc(title)}</title>
@@ -260,6 +262,7 @@ ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" 
 <p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button><button type="button" onclick="print()">Yazdır / PDF</button></p>
 <details class="complain" data-report="${s.id}"><summary>Hata bildir</summary><p class="actions"><button type="button" value="image">Görsel yanlış</button><button type="button" value="info">Bilgi yanlış</button><button type="button" value="missing">Bilgi eksik</button></p></details>
 <section id="more"></section>
+${s.year ? `<div class="yline" aria-label="Hizmete giriş yılı ${s.year}"><span>1900</span><i><b style="left:${Math.min(100, Math.max(0, (s.year - 1900) / 126 * 100)).toFixed(1)}%"></b></i><span>2026</span><em>${s.year}</em></div>` : ""}
 <h2>Bilgi kartı</h2><dl class="info">${known.map(([k, v]) => `<div${k === "Kullanıcı ülkeler" ? ' id="users-summary"' : ""}><dt>${k}</dt><dd>${v || '<span class="na">Bilinmiyor</span>'}</dd></div>`).join("")}</dl>
 <h2>Kaynakça</h2>${s.sources.map(u => `<p class="src"><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
 <div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>

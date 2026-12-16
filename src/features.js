@@ -1,4 +1,11 @@
 // Favoriler (yalnızca bu cihazda saklanır) ve paylaş düğmesi.
+// Kısa bildirim (alt çubuğun üstünde belirir)
+function toast(text) {
+  let t = document.getElementById("toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.textContent = text; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800);
+}
 function getFavorites() {
   try { return JSON.parse(localStorage.getItem("fav") || "[]"); } catch (e) { return []; }
 }
@@ -41,6 +48,7 @@ document.addEventListener("click", async e => {
     const next = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
     try { localStorage.setItem("fav", JSON.stringify(next)); } catch (err) {}
     markFavorites();
+    toast(next.includes(id) ? "Favorilere eklendi" : "Favorilerden çıkarıldı");
   }
   const share = e.target.closest("[data-share]");
   if (share) {
@@ -132,11 +140,23 @@ markFavorites();
     <div class="grid">${items.map(([h, t, d]) => `<a href="${h}"><b>${t}</b><small>${d}</small></a>`).join("")}
     <a href="#" data-rnd><b>Rastgele sistem</b><small>Sürpriz bir sistem aç</small></a>
     <a href="#" data-theme-toggle><b>Tema</b><small>Açık / koyu</small></a>
-    <div class="size"><b>Yazı boyutu</b><span><button type="button" data-size="-10" aria-label="Yazıyı küçült">A−</button><button type="button" data-size="10" aria-label="Yazıyı büyüt">A+</button></span></div>
+    <div class="size"><div class="row"><b>Yazı boyutu <em id="szv">%100</em></b><span><button type="button" data-size="-10" aria-label="Yazıyı küçült">A−</button><button type="button" data-size="10" aria-label="Yazıyı büyüt">A+</button><button type="button" data-size="0" aria-label="Sıfırla">Sıfırla</button></span></div>
+      <div class="szbar"><i id="szfill"></i></div><p id="szprev">Örnek: Bu sistem 1978 yılında hizmete girdi.</p></div>
     <div class="tip" id="seen"></div>
     ${matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "" : '<div class="tip">Uygulama gibi kullan: Safari’de Paylaş, sonra Ana Ekrana Ekle.</div>'}
     <div class="tip">Klavye: / ara, r rastgele, t tema.</div></div></div>`;
   document.body.append(sheet);
+  sheet.querySelector(".grid").prepend(sheet.querySelector(".size"));
+  // Yazı boyutu: yüzde, çubuk ve canlı örnek yazıyla gösterilir.
+  const setSize = (v, say) => {
+    v = Math.max(80, Math.min(140, v));
+    document.documentElement.style.setProperty("--tz", v / 100);
+    try { localStorage.setItem("ts", v); } catch (err) {}
+    sheet.querySelector("#szv").textContent = "%" + v;
+    sheet.querySelector("#szfill").style.width = (v - 80) / 60 * 100 + "%";
+    if (say) { const p = sheet.querySelector("#szprev"); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); }
+  };
+  try { setSize(Number(localStorage.getItem("ts") || 100)); } catch (e) {}
   const close = () => { sheet.classList.remove("open"); more.classList.remove("on"); setTimeout(() => { if (!sheet.classList.contains("open")) sheet.hidden = true; }, 250); };
   const open = () => { try { const n = JSON.parse(localStorage.getItem("seen") || "[]").length; sheet.querySelector("#seen").textContent = n ? `Şimdiye kadar ${n} sistem inceledin.` : "Henüz bir sistem incelemedin."; } catch (e) {} sheet.hidden = false; void sheet.offsetWidth; sheet.classList.add("open"); more.classList.add("on"); };
   more.onclick = e => { e.preventDefault(); sheet.classList.contains("open") ? close() : open(); };
@@ -144,10 +164,8 @@ markFavorites();
   sheet.addEventListener("click", e => {
     const sz = e.target.closest("[data-size]");
     if (sz) {
-      let v = Number(localStorage.getItem("ts") || 100) + Number(sz.dataset.size);
-      v = Math.max(80, Math.min(140, v));
-      document.documentElement.style.setProperty("--tz", v / 100);
-      try { localStorage.setItem("ts", v); } catch (err) {}
+      const step = Number(sz.dataset.size);
+      setSize(step === 0 ? 100 : Number(localStorage.getItem("ts") || 100) + step, true);
       return;
     }
     const a = e.target.closest("a"); if (!a) return;
@@ -190,7 +208,7 @@ markFavorites();
   copy.onclick = async () => {
     const rows = [...document.querySelectorAll(".info > div")].map(d => `${d.querySelector("dt").textContent}: ${d.querySelector("dd").textContent}`);
     const text = `${document.querySelector("h1").textContent}\n${rows.join("\n")}\n${location.href}`;
-    try { await navigator.clipboard.writeText(text); copy.textContent = "Kopyalandı"; } catch (e) { copy.textContent = "Kopyalanamadı"; }
+    try { await navigator.clipboard.writeText(text); copy.textContent = "Kopyalandı"; toast("Bilgiler panoya kopyalandı"); } catch (e) { copy.textContent = "Kopyalanamadı"; }
     setTimeout(() => copy.textContent = "Bilgileri kopyala", 1800);
   };
   if (actions) actions.append(copy);
@@ -220,28 +238,15 @@ document.addEventListener("keydown", e => {
   addEventListener("offline", () => bar.hidden = false);
   addEventListener("online", () => bar.hidden = true);
 })();
-// Arama kutuları: geçmiş aramalar ve sesle arama
+// Arama kutuları: geçmiş aramalar
 (() => {
   const KEY = "qhist", get = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
-  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
   const enhance = input => {
     if (input.dataset.x) return;
     input.dataset.x = 1;
     const wrap = document.createElement("div");
     wrap.className = "sw";
     input.before(wrap); wrap.append(input);
-    if (Speech) {
-      const mic = document.createElement("button");
-      mic.type = "button"; mic.className = "mic"; mic.setAttribute("aria-label", "Sesle ara"); mic.textContent = "🎤";
-      mic.onclick = () => {
-        const r = new Speech(); r.lang = "tr-TR"; r.interimResults = false;
-        mic.classList.add("on");
-        r.onresult = ev => { input.value = ev.results[0][0].transcript; input.dispatchEvent(new Event("input", { bubbles: true })); };
-        r.onend = r.onerror = () => mic.classList.remove("on");
-        try { r.start(); } catch (err) { mic.classList.remove("on"); }
-      };
-      wrap.append(mic);
-    }
     const hist = document.createElement("div");
     hist.className = "hist"; hist.hidden = true;
     wrap.after(hist);
@@ -287,7 +292,7 @@ document.addEventListener("keydown", e => {
   const id = fav.dataset.fav, add = document.createElement("button");
   add.type = "button";
   const label = () => { const on = read().includes(id); add.textContent = on ? "Sepetten çıkar" : "Karşılaştırma sepetine ekle"; add.classList.toggle("on", on); };
-  add.onclick = () => { const list = read(); write(list.includes(id) ? list.filter(x => x !== id) : [...list, id]); label(); badge(); };
+  add.onclick = () => { const list = read(); const had = list.includes(id); write(had ? list.filter(x => x !== id) : [...list, id]); label(); badge(); toast(had ? "Sepetten çıkarıldı" : "Karşılaştırma sepetine eklendi"); };
   label();
   fav.closest(".actions").append(add);
 })();
@@ -340,6 +345,95 @@ document.addEventListener("keydown", e => {
     const a = document.createElement("a");
     a.href = "#"; a.setAttribute("data-rows", "");
     a.innerHTML = `<b>Liste görünümü</b><small>${on ? "Şu an: satır" : "Şu an: ızgara"}</small>`;
-    grid.insertBefore(a, grid.querySelector(".size"));
+    grid.append(a);
   }
+})();
+
+// 1) Görülen sistemlere işaret, 5) karta uzun basınca favori
+(() => {
+  const root = document.getElementById("app") || document.body;
+  const mark = () => {
+    let seen; try { seen = new Set(JSON.parse(localStorage.getItem("seen") || "[]")); } catch (e) { return; }
+    root.querySelectorAll("a.card:not([data-v]),a.slide:not([data-v])").forEach(a => {
+      a.dataset.v = 1;
+      const id = (a.getAttribute("href") || "").replace(/^\/?sistem-/, "").replace(/\.html$/, "");
+      if (seen.has(id)) a.classList.add("seen");
+    });
+  };
+  mark();
+  new MutationObserver(mark).observe(root, { childList: true, subtree: true });
+  let timer = 0, target = null, moved = false, fired = false;
+  root.addEventListener("touchstart", e => {
+    target = e.target.closest("a.card,a.slide"); moved = fired = false;
+    if (!target) return;
+    timer = setTimeout(() => {
+      const id = target.getAttribute("href").replace(/^\/?sistem-/, "").replace(/\.html$/, "");
+      const list = getFavorites(), next = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
+      try { localStorage.setItem("fav", JSON.stringify(next)); } catch (err) {}
+      fired = true; markFavorites();
+      toast(next.includes(id) ? "Favorilere eklendi" : "Favorilerden çıkarıldı");
+    }, 550);
+  }, { passive: true });
+  root.addEventListener("touchmove", () => { moved = true; clearTimeout(timer); }, { passive: true });
+  root.addEventListener("touchend", () => clearTimeout(timer), { passive: true });
+  root.addEventListener("click", e => { if (fired) { e.preventDefault(); e.stopPropagation(); fired = false; } }, true);
+})();
+// 3) Fotoğrafı büyüt: kapağa dokununca tam ekran
+(() => {
+  const img = document.querySelector(".cover>img");
+  if (!img) return;
+  img.style.cursor = "zoom-in";
+  img.addEventListener("click", () => {
+    const box = document.createElement("div");
+    box.id = "zoom"; box.innerHTML = `<img src="${img.src}" alt="">`;
+    box.onclick = () => box.remove();
+    document.body.append(box);
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape") { const z = document.getElementById("zoom"); if (z) z.remove(); } });
+})();
+// 4) Bölüm çipleri, 8) okuma süresi, 9) bilgi doluluğu
+(() => {
+  const main = document.querySelector("main"), h1 = document.querySelector("main h1, .cover h1");
+  if (!main || !document.querySelector(".cover") || !h1) return;
+  const heads = [...main.querySelectorAll(":scope > h2")];
+  if (heads.length > 1) {
+    const nav = document.createElement("nav");
+    nav.className = "jump";
+    heads.forEach((h, i) => { h.id = h.id || "b" + i; const a = document.createElement("a"); a.href = "#" + h.id; a.textContent = h.textContent.replace(/\(.*\)/, "").trim(); a.onclick = e => { e.preventDefault(); h.scrollIntoView({ behavior: "smooth", block: "start" }); }; nav.append(a); });
+    document.querySelector(".cover").after(nav);
+  }
+  const cells = [...document.querySelectorAll(".info > div")];
+  const full = cells.filter(d => !d.querySelector(".na")).length;
+  const words = [...main.querySelectorAll("p")].map(p => p.textContent.trim().split(/\s+/).length).reduce((a, b) => a + b, 0);
+  const strip = document.createElement("p");
+  strip.className = "meter";
+  strip.innerHTML = `<span>Bilgi doluluğu %${cells.length ? Math.round(full / cells.length * 100) : 0}</span><i><b style="width:${cells.length ? Math.round(full / cells.length * 100) : 0}%"></b></i><span>${Math.max(1, Math.round(words / 180))} dk okuma</span>`;
+  (document.querySelector(".jump") || document.querySelector(".cover")).after(strip);
+})();
+// 7) Sepeti temizle, 10) okunaklı yazı
+(() => {
+  const sheet = document.getElementById("sheet"), grid = sheet && sheet.querySelector(".grid");
+  if (!grid) return;
+  const clear = document.createElement("a");
+  clear.href = "#"; clear.setAttribute("data-clear", "");
+  clear.innerHTML = "<b>Sepeti temizle</b><small>Karşılaştırma sepeti</small>";
+  const plain = document.createElement("a");
+  plain.href = "#"; plain.setAttribute("data-plain", "");
+  let on = false; try { on = localStorage.getItem("plain") === "1"; } catch (e) {}
+  document.documentElement.classList.toggle("plain", on);
+  plain.innerHTML = `<b>Okunaklı yazı</b><small>${on ? "Açık" : "Kapalı"}</small>`;
+  grid.append(plain, clear);
+  grid.addEventListener("click", e => {
+    if (e.target.closest("[data-clear]")) {
+      e.preventDefault();
+      try { localStorage.removeItem("cmp"); } catch (err) {}
+      document.querySelectorAll(".tabs .badge").forEach(b => { if (b.parentNode.getAttribute("href") === "/#/karsilastir") b.remove(); });
+      toast("Karşılaştırma sepeti boşaltıldı");
+    } else if (e.target.closest("[data-plain]")) {
+      e.preventDefault(); on = !on;
+      document.documentElement.classList.toggle("plain", on);
+      try { localStorage.setItem("plain", on ? "1" : "0"); } catch (err) {}
+      plain.querySelector("small").textContent = on ? "Açık" : "Kapalı";
+    }
+  });
 })();

@@ -332,8 +332,8 @@ h2{letter-spacing:-.04em}
 /* Yeni özellikler: not, geçmiş aramalar, sesle arama, çevrimdışı uyarısı, yazı boyutu */
 .note{margin:14px 0}.note summary{font-weight:700;padding:6px 0}
 .note textarea{width:100%;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:12px 14px;font:inherit;font-size:16px;resize:vertical}
-.sw{position:relative}.sw .mic{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:color-mix(in srgb,var(--text) 8%,transparent);font-size:17px;padding:0}
-.sw .mic.on{background:#ff5a3c}.sw input[type=search]{width:100%;padding-right:56px}
+.sw{position:relative}
+.sw input[type=search]{width:100%}
 .hist{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .hist button{border:1px solid color-mix(in srgb,var(--text) 12%,transparent);background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text);border-radius:999px;padding:7px 14px;font-size:14px}
 #offline{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:40;background:#ff5a3c;color:#fff;border-radius:14px;padding:10px 14px;font-weight:600;font-size:14px;text-align:center}
@@ -357,3 +357,40 @@ body.rows .card .ph{flex:0 0 110px;height:76px;aspect-ratio:auto;border-radius:1
 body.rows .card .ph::after{display:none}
 body.rows .card span:last-child{position:static;min-width:0}
 body.rows .card small{opacity:.65}
+/* Yazı boyutu göstergesi */
+#sheet .size{display:block}
+#sheet .size .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#sheet .size .row span{display:flex;gap:6px}
+#sheet .size button{margin-left:0}
+#sheet .size em{font-style:normal;color:var(--muted);font-weight:600;margin-left:6px}
+#sheet .size button[data-size="0"]{font-size:13px;padding:9px 12px}
+.szbar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--text) 14%,transparent);margin:12px 0 10px;overflow:hidden}
+.szbar i{display:block;height:100%;border-radius:3px;background:var(--text);transition:width .2s}
+#szprev{margin:0;color:var(--text);font-size:calc(15px * var(--tz,1));line-height:1.35}
+#szprev.pop{animation:szpop .3s}
+@keyframes szpop{50%{opacity:.4}}
+.card b,.slide b{font-size:calc(17px * var(--tz,1))}
+.card small,.slide small{font-size:calc(12.5px * var(--tz,1))}
+/* Yeni özellikler: bildirim, görüldü işareti, büyütme, bölüm çipleri, doluluk, yıl çizgisi, okunaklı yazı */
+#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:30;max-width:86vw;padding:11px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+a.seen{position:relative}
+a.card.seen .ph::before,a.slide.seen .ph::before{content:"✓ Gördün";display:block;position:absolute;inset:auto auto 8px 8px;z-index:3;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:700 11px/1.4 var(--display);filter:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#zoom{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom}
+#zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;margin:0 -20px;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--text) 8%,transparent);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);color:var(--text);font-size:14px;font-weight:600}
+.meter{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.meter i{flex:1;height:5px;border-radius:3px;background:color-mix(in srgb,var(--text) 14%,transparent);overflow:hidden}.meter b{display:block;height:100%;background:var(--text);border-radius:3px}
+.yline{position:relative;display:flex;align-items:center;gap:10px;margin:18px 0 6px;font-size:12px;color:var(--muted)}
+.yline i{position:relative;flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--text) 16%,transparent)}
+.yline b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 4px color-mix(in srgb,var(--text) 18%,transparent)}
+.yline em{position:absolute;left:0;right:0;top:-18px;text-align:center;font-style:normal;font-weight:800;color:var(--text);font-size:13px}
+html.plain{--display:system-ui,-apple-system,"Segoe UI",sans-serif}
+html.plain body{letter-spacing:0;line-height:1.55}
+html.plain h1,html.plain h2,html.plain h3,html.plain .card b,html.plain .slide b{letter-spacing:0;font-weight:700}
+/* Hiçbir yerde "…" ile kesme yok: uzun yazılar alt satıra iner */
+.slide small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+.slide b{bottom:40px}
+.box .bar span:first-child{white-space:normal;overflow:visible;text-overflow:clip}
+#mini b{white-space:normal}

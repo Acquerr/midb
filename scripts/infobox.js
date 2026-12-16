@@ -98,7 +98,7 @@ function infobox(source) {
     if (box.specs[label]) continue;
     let v = mode === "n" ? number(...keys) : get(...keys);
     if (mode === "t") v = v.replace(/\s+/g, " ").trim();
-    if (!v || v.length > 110 || /[{}|=<>]/.test(v) || /^(yes|no|\?|unknown|n\/a)$/i.test(v)) continue;
+    if (!v || v.length > 900 || /[{}|=<>]/.test(v) || /^(yes|no|\?|unknown|n\/a)$/i.test(v)) continue;
     if (mode === "t" && /^(none|-)$/i.test(v)) continue;
     box.specs[label] = unit && /^[\d.,]+$/.test(v) ? `${v} ${unit}` : v;
   }
