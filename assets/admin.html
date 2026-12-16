@@ -24,11 +24,13 @@
       <div class="status" id="deploy">Yayın durumu yükleniyor…</div>
       <div class="kpis" id="stats"></div>
       <p class="muted" id="built"></p>
-      <h2>Ziyaretçi bildirimleri</h2>
+      <h2>Ziyaretçi bildirimleri <span class="badge" id="reportBadge" hidden></span></h2>
       <div class="group pad" id="reports"></div>
       <h2>Ziyaretler</h2>
       <div class="kpis" id="visits"></div>
       <div class="columns" id="days"></div>
+      <p class="muted" id="compare"></p>
+      <label class="live"><input type="checkbox" id="live"> Canlı yenile (her 60 saniye)</label>
       <p class="muted" id="visitNote">Yükleniyor…</p>
       <div class="seg" id="period"><button type="button" data-p="day">Günlük</button><button type="button" data-p="week" class="on">Haftalık</button><button type="button" data-p="month">Aylık</button></div>
       <p class="muted" id="periodNote"></p>
@@ -47,6 +49,8 @@
       <p class="muted">Dökümler seçtiğin döneme göre (bugün, son 7 gün, son 30 gün) değişir ve bu özellik yayına girdiği andan itibaren birikir.</p>
       <h2>En çok bakılanlar</h2>
       <div class="group pad" id="pages"></div>
+      <h2>Bilgi doluluğu</h2>
+      <div class="group pad" id="fill"></div>
       <h2>Kategoriler</h2>
       <div class="group pad" id="byCategory"></div>
       <h2>Sistemlerin üretici ülkeleri</h2>
@@ -62,12 +66,14 @@
         <button type="button" data-f="featured">Öne çıkan</button>
         <button type="button" data-f="changed">Değiştirdiklerim</button>
         <button type="button" data-f="waiting">Eksik veya bekleyen</button>
+        <button type="button" data-f="noyear">Yılı yok</button>
+        <button type="button" data-f="nomaker">Üreticisi yok</button>
       </div>
       <div class="pair">
         <select id="category" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
         <select id="sort" aria-label="Sıralama"><option value="name">Ada göre</option><option value="new">En yeni yıl</option><option value="old">En eski yıl</option><option value="views">En çok bakılan</option></select>
       </div>
-      <div class="listhead"><span id="count"></span><button type="button" class="small" id="select">Seç</button></div>
+      <div class="listhead"><span id="count"></span><span><button type="button" class="small" id="randomMissing">Eksik bilgili rastgele</button> <button type="button" class="small" id="select">Seç</button></span></div>
       <div class="group" id="results"></div>
       <button type="button" id="more" hidden>Daha fazla göster</button>
       <div class="bulk" id="bulk" hidden>
@@ -103,6 +109,13 @@
         <button type="button" id="csv">Sistem listesini indir<small>Excel veya Numbers ile açılır</small></button>
       </div>
       <input type="file" id="file" accept="application/json,.json" hidden>
+      <h2>Panel</h2>
+      <div class="group menu">
+        <button type="button" id="theme">Tema değiştir<small>Açık veya koyu</small></button>
+        <button type="button" id="visitsCsv">Ziyaret raporunu indir<small>Son 14 gün ve dökümler, Excel ile açılır</small></button>
+      </div>
+      <h2>Yapılacaklar</h2>
+      <textarea id="todo" rows="4" maxlength="2000" placeholder="Notlar (yalnızca bu cihazda saklanır)" aria-label="Yapılacaklar"></textarea>
       <h2>Oturum</h2>
       <div class="group menu"><button type="button" id="logout">Çıkış yap</button></div>
     </section>

@@ -7,6 +7,7 @@ async function reportList(done) {
     const res = await fetch("/api/reports", { method: done ? "DELETE" : "GET", headers: { authorization: "Bearer " + token }, body: done && JSON.stringify(done), cache: "no-store" });
     if (!res.ok) throw new Error(res.status);
     const rows = await res.json();
+    const badge = $("reportBadge"); badge.hidden = !rows.length; badge.textContent = rows.length;
     const known = allSystems();
     box.innerHTML = rows.map(r => {
       const s = known.find(x => x.id === r.id);

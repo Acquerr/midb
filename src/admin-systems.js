@@ -8,6 +8,8 @@ const FILTERS = {
   hidden: s => s.hidden,
   featured: s => s.featured,
   changed: s => s.changed,
+  noyear: s => !s.year,
+  nomaker: s => !s.maker,
   waiting: s => ["run", "bad"].includes(statusOf(s)[1])
 };
 function matches() {

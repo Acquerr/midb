@@ -25,6 +25,7 @@ function getRecent() {
   if (!current) return;
   const id = current.dataset.fav;
   try { localStorage.setItem("recent", JSON.stringify([id, ...getRecent().filter(x => x !== id)].slice(0, 4))); } catch (e) {}
+  try { const seen = JSON.parse(localStorage.getItem("seen") || "[]"); if (!seen.includes(id)) localStorage.setItem("seen", JSON.stringify([...seen, id].slice(-5000))); } catch (e) {}
 })();
 document.addEventListener("click", async e => {
   const reason = e.target.closest("[data-report] button");
@@ -130,13 +131,25 @@ markFavorites();
   sheet.innerHTML = `<div class="back"></div><div class="panel" role="dialog" aria-label="Daha fazla"><i class="grip"></i>
     <div class="grid">${items.map(([h, t, d]) => `<a href="${h}"><b>${t}</b><small>${d}</small></a>`).join("")}
     <a href="#" data-rnd><b>Rastgele sistem</b><small>Sürpriz bir sistem aç</small></a>
-    <a href="#" data-theme-toggle><b>Tema</b><small>Açık / koyu</small></a></div></div>`;
+    <a href="#" data-theme-toggle><b>Tema</b><small>Açık / koyu</small></a>
+    <div class="size"><b>Yazı boyutu</b><span><button type="button" data-size="-10" aria-label="Yazıyı küçült">A−</button><button type="button" data-size="10" aria-label="Yazıyı büyüt">A+</button></span></div>
+    <div class="tip" id="seen"></div>
+    ${matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "" : '<div class="tip">Uygulama gibi kullan: Safari’de Paylaş, sonra Ana Ekrana Ekle.</div>'}
+    <div class="tip">Klavye: / ara, r rastgele, t tema.</div></div></div>`;
   document.body.append(sheet);
   const close = () => { sheet.classList.remove("open"); more.classList.remove("on"); setTimeout(() => { if (!sheet.classList.contains("open")) sheet.hidden = true; }, 250); };
-  const open = () => { sheet.hidden = false; void sheet.offsetWidth; sheet.classList.add("open"); more.classList.add("on"); };
+  const open = () => { try { const n = JSON.parse(localStorage.getItem("seen") || "[]").length; sheet.querySelector("#seen").textContent = n ? `Şimdiye kadar ${n} sistem inceledin.` : "Henüz bir sistem incelemedin."; } catch (e) {} sheet.hidden = false; void sheet.offsetWidth; sheet.classList.add("open"); more.classList.add("on"); };
   more.onclick = e => { e.preventDefault(); sheet.classList.contains("open") ? close() : open(); };
   sheet.querySelector(".back").onclick = close;
   sheet.addEventListener("click", e => {
+    const sz = e.target.closest("[data-size]");
+    if (sz) {
+      let v = Number(localStorage.getItem("ts") || 100) + Number(sz.dataset.size);
+      v = Math.max(80, Math.min(140, v));
+      document.documentElement.style.webkitTextSizeAdjust = v + "%";
+      try { localStorage.setItem("ts", v); } catch (err) {}
+      return;
+    }
     const a = e.target.closest("a"); if (!a) return;
     if (a.hasAttribute("data-rnd")) {
       e.preventDefault();
@@ -165,4 +178,87 @@ markFavorites();
     const a = e.target.closest("a");
     if (a && a.classList.contains("on") && a.id !== "more-tab") { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }
   });
+})();
+
+// Sistem sayfası: kişisel not ve bilgileri kopyala.
+(() => {
+  const fav = document.querySelector("main [data-fav]");
+  if (!fav) return;
+  const id = fav.dataset.fav, actions = fav.closest(".actions");
+  const copy = document.createElement("button");
+  copy.type = "button"; copy.textContent = "Bilgileri kopyala";
+  copy.onclick = async () => {
+    const rows = [...document.querySelectorAll(".info > div")].map(d => `${d.querySelector("dt").textContent}: ${d.querySelector("dd").textContent}`);
+    const text = `${document.querySelector("h1").textContent}\n${rows.join("\n")}\n${location.href}`;
+    try { await navigator.clipboard.writeText(text); copy.textContent = "Kopyalandı"; } catch (e) { copy.textContent = "Kopyalanamadı"; }
+    setTimeout(() => copy.textContent = "Bilgileri kopyala", 1800);
+  };
+  if (actions) actions.append(copy);
+  const note = document.createElement("details");
+  note.className = "note";
+  let saved = ""; try { saved = localStorage.getItem("note:" + id) || ""; } catch (e) {}
+  note.open = !!saved;
+  note.innerHTML = '<summary>Notum</summary><textarea rows="4" maxlength="1500" placeholder="Bu sisteme not al (yalnızca bu cihazda saklanır)" aria-label="Notum"></textarea>';
+  const box = note.querySelector("textarea");
+  box.value = saved;
+  box.oninput = () => { try { box.value ? localStorage.setItem("note:" + id, box.value) : localStorage.removeItem("note:" + id); } catch (e) {} };
+  const where = document.querySelector(".complain");
+  if (where) where.before(note);
+})();
+// Klavye kısayolları: / ara, r rastgele sistem, t tema.
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+  if (e.key === "/") { e.preventDefault(); const q = document.querySelector("#q, input[type=search]"); if (q) q.focus(); else location.href = "/#/ara"; }
+  else if (e.key === "r") { const l = typeof DB !== "undefined" ? DB.systems.filter(x => x.img) : []; if (l.length) location.href = "/sistem-" + l[Math.floor(Math.random() * l.length)].id; }
+  else if (e.key === "t") { const b = document.querySelector("[data-theme-toggle]"); if (b) b.click(); }
+});
+// Çevrimdışı uyarısı
+(() => {
+  const bar = document.createElement("div");
+  bar.id = "offline"; bar.hidden = navigator.onLine !== false; bar.textContent = "Çevrimdışısın. Bazı bilgiler yüklenmeyebilir.";
+  document.body.append(bar);
+  addEventListener("offline", () => bar.hidden = false);
+  addEventListener("online", () => bar.hidden = true);
+})();
+// Arama kutuları: geçmiş aramalar ve sesle arama
+(() => {
+  const KEY = "qhist", get = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const enhance = input => {
+    if (input.dataset.x) return;
+    input.dataset.x = 1;
+    const wrap = document.createElement("div");
+    wrap.className = "sw";
+    input.before(wrap); wrap.append(input);
+    if (Speech) {
+      const mic = document.createElement("button");
+      mic.type = "button"; mic.className = "mic"; mic.setAttribute("aria-label", "Sesle ara"); mic.textContent = "🎤";
+      mic.onclick = () => {
+        const r = new Speech(); r.lang = "tr-TR"; r.interimResults = false;
+        mic.classList.add("on");
+        r.onresult = ev => { input.value = ev.results[0][0].transcript; input.dispatchEvent(new Event("input", { bubbles: true })); };
+        r.onend = r.onerror = () => mic.classList.remove("on");
+        try { r.start(); } catch (err) { mic.classList.remove("on"); }
+      };
+      wrap.append(mic);
+    }
+    const hist = document.createElement("div");
+    hist.className = "hist"; hist.hidden = true;
+    wrap.after(hist);
+    const show = () => {
+      const list = get().filter(x => x !== input.value);
+      hist.innerHTML = list.map(x => `<button type="button">${x.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))}</button>`).join("");
+      hist.hidden = !list.length || !!input.value;
+    };
+    input.addEventListener("focus", show);
+    input.addEventListener("input", () => { if (input.value) hist.hidden = true; else show(); });
+    input.addEventListener("change", () => {
+      const q = input.value.trim(); if (q.length < 2) return;
+      try { localStorage.setItem(KEY, JSON.stringify([q, ...get().filter(x => x !== q)].slice(0, 6))); } catch (e) {}
+    });
+    hist.onclick = ev => { const b = ev.target.closest("button"); if (!b) return; input.value = b.textContent; input.dispatchEvent(new Event("input", { bubbles: true })); hist.hidden = true; input.focus(); };
+  };
+  const scan = () => document.querySelectorAll("input[type=search]").forEach(enhance);
+  scan();
+  new MutationObserver(scan).observe(document.getElementById("app") || document.body, { childList: true, subtree: true });
 })();

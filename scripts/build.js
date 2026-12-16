@@ -205,8 +205,8 @@ const nav = [["", "Keşfet"], ["kategoriler", "Kategoriler"], ["ara", "Ara"], ["
 const notice = String((ctx.EDITS.settings || {}).announcement || "").slice(0, 200);
 const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">${head}
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
-<link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.json">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var z=localStorage.getItem("ts");if(z)document.documentElement.style.webkitTextSizeAdjust=z+"%"}catch(e){}</script>
+<link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MilTech"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${U.esc(title)}</title>
 <meta name="description" content="${U.esc(description)}">
@@ -248,6 +248,7 @@ for (const s of DB.systems) {
   const local = [];
   for (const x of byCountry.get(s.country)) { if (x.category !== s.category) local.push(x); if (local.length === 6) break; }
   // Aynı dönemde (±3 yıl) hizmete giren, farklı türden sistemler.
+  const same = s.maker ? DB.systems.filter(x => x.id !== s.id && x.maker === s.maker && x.about).slice(0, 6) : [];
   const era = s.year ? DB.systems.filter(x => x.year && x.category !== s.category && Math.abs(x.year - s.year) <= 3).sort((a, b) => Math.abs(a.year - s.year) - Math.abs(b.year - s.year) || a.name.length - b.name.length).slice(0, 6) : [];
   const main = `<main><a class="crumb" href="/#/kategoriler/${s.category}">‹ ${U.cat(s.category)}</a>
 <div class="cover${U.key(s.category) === "arms" ? " contain" : ""}" style="--bg:url(&quot;${U.esc(s.img)}&quot;)"><img src="${U.esc(s.img)}" alt="${U.esc(s.name)}">
@@ -264,6 +265,7 @@ ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" 
 <div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>
 <h2>Benzer sistemler</h2>${U.cards([...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 6))}
 ${era.length ? `<h2>Aynı dönemde (${s.year - 3}–${s.year + 3})</h2>${U.cards(era)}` : ""}
+${same.length ? `<h2>${U.esc(s.maker)}: diğer sistemleri</h2>${U.cards(same)}` : ""}
 ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.slice(0, 6))}` : ""}</main>`;
   const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true, users: s.users }).replace(/</g, "\\u003c");
   const img = `<script>loadDetails(${info}, document.querySelector("#more"));</script>`;

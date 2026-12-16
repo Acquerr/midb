@@ -47,6 +47,10 @@ async function visitorStats() {
     const days = [...v.days].sort((a, b) => a.day.localeCompare(b.day)).slice(-14), max = Math.max(1, ...days.map(d => d.views));
     $("days").innerHTML = days.map(d => `<div><span>${d.views}</span><i></i><span>${esc(d.day.slice(8))}</span></div>`).join("");
     $("days").querySelectorAll("i").forEach((bar, k) => bar.style.height = days[k].views / max * 75 + "%");
+    const yest = new Date(Date.now() + 3 * 3600e3 - 864e5).toISOString().slice(0, 10), before = (v.days.find(d => d.day === yest) || { visits: 0 }).visits;
+    const peak = [...v.days].sort((a, b) => b.views - a.views)[0];
+    $("compare").textContent = `Bugün ${v.today.visits} ziyaret, dün ${before}` + (before ? ` (${v.today.visits >= before ? "+" : "−"}%${Math.round(Math.abs(v.today.visits - before) / before * 100)}).` : ".") + (peak ? ` En yoğun gün: ${peak.day.slice(5).split("-").reverse().join(".")} (${peak.views} görüntüleme).` : "");
+    lastVisits = v;
     audience = v.audience || {};
     audienceStats();
     $("visitNote").textContent = `Toplam ${v.total.views} sayfa görüntüleme. Sütunlar günlük görüntüleme. Giriş yaptığın cihaz sayılmaz.`;
@@ -61,7 +65,7 @@ async function visitorStats() {
 
 // Günlük, haftalık ve aylık ziyaretler: cihaz, kıta, ülke, sistem, tarayıcı ve geliş kaynağı.
 const CONTINENTS = { AF: "Afrika", AN: "Antarktika", AS: "Asya", EU: "Avrupa", NA: "Kuzey Amerika", OC: "Okyanusya", SA: "Güney Amerika" };
-let audience = {}, period = "week";
+let audience = {}, period = "week", lastVisits = null;
 const PERIODS = { day: "bugün", week: "son 7 gün", month: "son 30 gün" };
 function audienceStats() {
   const data = audience[period] || (audience.kind ? audience : {});
@@ -154,3 +158,40 @@ async function loadPanel() {
 }
 
 document.querySelectorAll("#period button").forEach(b => b.onclick = () => { period = b.dataset.p; audienceStats(); });
+
+// Bilgi doluluğu: yayındaki sistemlerde alanların dolu olma oranı.
+function fillStats() {
+  const live = allSystems().filter(s => statusOf(s)[0] === "Yayında");
+  const pct = f => [`${f[0]} %${live.length ? Math.round(live.filter(f[1]).length / live.length * 100) : 0}`, live.filter(f[1]).length];
+  chart($("fill"), [["Yıl", s => s.year], ["Üretici", s => s.maker], ["Kullanım amacı", s => s.role], ["Menzil", s => s.range], ["Fotoğraf", s => s.img]].map(pct));
+}
+const baseRefresh = refresh;
+refresh = function () { baseRefresh(); fillStats(); };
+// Canlı yenileme
+let liveTimer = 0;
+$("live").onchange = () => {
+  clearInterval(liveTimer);
+  if ($("live").checked) liveTimer = setInterval(() => { visitorStats(); reportList(); }, 60000);
+};
+// Tema
+$("theme").onclick = () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+};
+// Ziyaret raporu (CSV)
+$("visitsCsv").onclick = () => {
+  if (!lastVisits) return toast("Ziyaret verisi henüz yüklenmedi");
+  const cell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"', rows = [["Gün", "Görüntüleme", "Ziyaret"], ...lastVisits.days.map(d => [d.day, d.views, d.visits]), [], ["Dönem", "Tür", "Ad", "Adet"]];
+  for (const [period, kinds] of Object.entries(lastVisits.audience || {})) for (const [kind, list] of Object.entries(kinds)) for (const [key, n] of list) rows.push([period, kind, key, n]);
+  download("midb-ziyaretler.csv", "\ufeff" + rows.map(r => r.map(cell).join(";")).join("\r\n"), "text/csv");
+};
+// Yapılacaklar (bu cihazda)
+try { $("todo").value = localStorage.getItem("todo") || ""; } catch (e) {}
+$("todo").oninput = () => { try { localStorage.setItem("todo", $("todo").value); } catch (e) {} };
+// Eksik bilgili rastgele bir sistemi düzenlemeye aç
+$("randomMissing").onclick = () => {
+  const list = allSystems().filter(s => !s.hidden && (!s.year || !s.maker || !s.range));
+  if (!list.length) return toast("Eksik bilgili sistem kalmadı");
+  openEditor(list[Math.floor(Math.random() * list.length)]);
+};
