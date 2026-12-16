@@ -231,3 +231,19 @@ $("missingCsv").onclick = () => {
 };
 const refresh2 = refresh;
 refresh = function () { refresh2(); priorityList(); catFill(); backupNote(); };
+
+// Hızlı ara: Özet'ten Sistemler sekmesine geçer
+$("quick").onkeydown = e => {
+  if (e.key !== "Enter") return;
+  $("find").value = $("quick").value; tab("systems"); $("find").dispatchEvent(new Event("input"));
+};
+// Son değişikliklerim
+function mineList() {
+  const list = allSystems().filter(s => s.changed).slice(-5).reverse();
+  $("mineList").innerHTML = list.map(s => `<button type="button" class="item" data-id="${esc(s.id)}">${s.img ? `<img src="${esc(s.img)}" alt="" loading="lazy">` : "<i></i>"}<span><b>${esc(s.name)}</b><small>${esc(statusOf(s)[0])}</small></span></button>`).join("") || '<p class="muted pad">Henüz değişiklik yapmadın.</p>';
+}
+$("mineList").onclick = e => { const b = e.target.closest("[data-id]"); const s = b && allSystems().find(x => x.id === b.dataset.id); if (s) openEditor(s); };
+// Duyuru şablonları
+$("presets").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; $("announcement").value = b.dataset.t; notePreview(); };
+const refresh3 = refresh;
+refresh = function () { refresh3(); mineList(); };

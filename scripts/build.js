@@ -262,7 +262,7 @@ for (const s of DB.systems) {
 <div class="facts">${facts.map(([k, v]) => `<div><b>${U.esc(v)}</b><span>${k}</span></div>`).join("")}</div>
 <p lang="${s.aboutLang || "tr"}">${U.esc(s.about)}</p>
 ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0${s.aboutLang === "en" ? " (İngilizce)" : ""}</p>` : ""}
-<p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button><button type="button" onclick="print()">Yazdır / PDF</button></p>
+<p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a>${peers.length > 1 ? `<a class="btn" href="/#/karsilastir/${s.id},${peers[(at + 1) % peers.length].id}">Benzeriyle karşılaştır</a>` : ""}<button type="button" data-share>Paylaş</button><button type="button" onclick="print()">Yazdır / PDF</button></p>
 <details class="complain" data-report="${s.id}"><summary>Hata bildir</summary><p class="actions"><button type="button" value="image">Görsel yanlış</button><button type="button" value="info">Bilgi yanlış</button><button type="button" value="missing">Bilgi eksik</button></p></details>
 <section id="more"></section>
 ${s.year ? `<div class="yline" aria-label="Hizmete giriş yılı ${s.year}"><span>1900</span><i><b style="left:${Math.min(100, Math.max(0, (s.year - 1900) / 126 * 100)).toFixed(1)}%"></b></i><span>2026</span><em>${s.year}</em></div>` : ""}

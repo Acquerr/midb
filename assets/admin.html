@@ -22,6 +22,7 @@
   <main>
     <section data-view="home">
       <div class="status" id="deploy">Yayın durumu yükleniyor…</div>
+      <input type="search" id="quick" placeholder="Hızlı ara: sistemi bul ve düzenle" aria-label="Hızlı ara">
       <div class="kpis" id="stats"></div>
       <p class="muted" id="built"></p>
       <h2>Ziyaretçi bildirimleri <span class="badge" id="reportBadge" hidden></span></h2>
@@ -50,6 +51,8 @@
       <h2>En çok bakılanlar</h2>
       <div class="group pad" id="pages"></div>
       <p class="notice" id="backupNote" hidden></p>
+      <h2>Son değişikliklerim</h2>
+      <div class="group" id="mineList"></div>
       <h2>Öncelikli eksikler</h2>
       <p class="muted">En çok bakılan ama bilgisi eksik sistemler. Dokununca düzenleme açılır.</p>
       <div class="group" id="priority"></div>
@@ -100,6 +103,7 @@
       <h2>Duyuru</h2>
       <form id="announce" class="stack">
         <input id="announcement" maxlength="200" placeholder="Tüm sayfalarda görünecek kısa yazı (boş: yok)" aria-label="Duyuru">
+        <div class="chips" id="presets"><button type="button" data-t="Site kısa süreliğine bakımda, bazı bilgiler gecikmeli görünebilir.">Bakım</button><button type="button" data-t="Yeni sistemler ve özellikler eklendi.">Yeni özellik</button><button type="button" data-t="Hatalı bir bilgi gördüysen sayfadaki Hata bildir düğmesini kullan.">Hata bildir</button><button type="button" data-t="">Temizle</button></div>
         <p class="notice" id="noticePreview" hidden></p>
         <button class="primary">Duyuruyu kaydet</button>
       </form>

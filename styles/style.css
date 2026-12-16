@@ -409,3 +409,9 @@ h1 .flag{display:inline;font-size:.75em;margin-right:6px;vertical-align:.05em}
 .know small{display:block;color:var(--muted);font-weight:600;margin-bottom:4px}
 .know b{display:block;font:700 17px/1.35 var(--display);letter-spacing:-.01em}
 .filters input[type=number]{min-width:0}
+/* Zaman: yıl kaydırıcısı, rastgele karşılaştırma */
+.slider{margin:12px 0 22px;padding:16px 18px;border-radius:20px;background:color-mix(in srgb,var(--text) 6%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 9%,transparent)}
+.slider label{display:block;font-weight:700;margin-bottom:10px}.slider b{font-size:22px;letter-spacing:-.02em}
+.slider input[type=range]{width:100%;accent-color:var(--text);height:32px}
+#rndCmp{margin:6px 0 12px}
+#cc{margin-left:8px}

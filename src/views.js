@@ -68,8 +68,13 @@ Views.categories = (app, id) => {
   const on = app.querySelector('.chips [aria-pressed="true"]');
   on.parentNode.scrollLeft = on.offsetLeft - 16;
   if (current) {
-    const order = app.querySelector("#order"), draw = () => U.paged(app.querySelector("#all"), U.sorted(U.inCategory(current.id), order.value));
-    order.onchange = draw;
+    const order = app.querySelector("#order"), inCat = U.inCategory(current.id);
+    const where = document.createElement("select");
+    where.id = "cc"; where.setAttribute("aria-label", "Ülke");
+    where.innerHTML = '<option value="">Tüm ülkeler</option>' + [...new Set(inCat.flatMap(x => Countries.of(x)))].sort((a, b) => a.localeCompare(b, "tr")).map(c => `<option>${U.esc(c)}</option>`).join("");
+    order.after(where);
+    const draw = () => U.paged(app.querySelector("#all"), U.sorted(inCat.filter(x => !where.value || Countries.of(x).includes(where.value)), order.value));
+    order.onchange = where.onchange = draw;
     draw();
   }
 };
@@ -139,6 +144,17 @@ Views.compare = (app, first) => {
   };
   const ids = String(first || "").split(",").filter(id => U.find(id));
   const a = ids[0] || DB.systems[0].id;
+  setTimeout(() => {
+    const h1 = app.querySelector("h1"); if (!h1 || app.querySelector("#rndCmp")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "rndCmp"; b.textContent = "Rastgele karşılaştırma";
+    b.onclick = () => {
+      const pool = DB.categories.map(c => U.inCategory(c.id).filter(x => x.img)).filter(l => l.length >= 2), list = pool[Math.floor(Math.random() * pool.length)];
+      const one = list[Math.floor(Math.random() * list.length)], two = list.filter(x => x !== one)[Math.floor(Math.random() * (list.length - 1))];
+      location.hash = `#/karsilastir/${one.id},${two.id}`;
+    };
+    h1.after(b);
+  }, 0);
   const home = U.find(a).category;
   const b = U.find(ids[1]) || DB.systems.find(s => s.id !== a && s.category === home) || DB.systems.find(s => s.id !== a);
   const slot = (label, id) => `<select aria-label="${label}">${id === undefined || id === "" ? '<option value="">Üçüncü sistem ekle</option>' : ""}${options(id, home)}</select>`;
@@ -344,8 +360,16 @@ Views.favorites = (app, shared) => {
 Views.timeline = app => {
   const dated = DB.systems.filter(s => s.year).sort((a, b) => a.year - b.year);
   const decade = s => Math.floor(s.year / 10) * 10;
-  app.innerHTML = `<h1>Zaman Çizelgesi</h1>` + [...new Set(dated.map(decade))].map(d =>
+  const lo = dated[0].year, hi = dated[dated.length - 1].year;
+  app.innerHTML = `<h1>Zaman Çizelgesi</h1><div class="slider"><label for="yr">Yıl seç: <b id="yv">${hi}</b></label><input id="yr" type="range" min="${lo}" max="${hi}" value="${hi}"><div id="yout"></div></div>` + [...new Set(dated.map(decade))].map(d =>
     `<details data-d="${d}"><summary><h3>${d} – ${d + 9} (${dated.filter(s => decade(s) === d).length})</h3></summary><div></div></details>`).join("");
+  const yr = app.querySelector("#yr"), drawYear = () => {
+    const y = +yr.value, list = dated.filter(x => x.year === y);
+    app.querySelector("#yv").textContent = y;
+    app.querySelector("#yout").innerHTML = (list.length ? `<p class="muted">${list.length} sistem</p>` : '<p class="muted">Bu yılda hizmete giren kayıtlı sistem yok.</p>') + '<div id="ylist"></div>';
+    if (list.length) U.paged(app.querySelector("#ylist"), list, 12);
+  };
+  yr.oninput = drawYear; drawYear();
   app.querySelectorAll("details").forEach(el => el.ontoggle = () => {
     if (el.open && !el.lastChild.innerHTML) U.paged(el.lastChild, dated.filter(s => decade(s) === +el.dataset.d));
   });

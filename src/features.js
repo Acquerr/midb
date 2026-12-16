@@ -457,3 +457,14 @@ document.addEventListener("keydown", e => {
   };
   media.addEventListener("change", () => { if (auto()) document.documentElement.dataset.theme = media.matches ? "light" : "dark"; });
 })();
+
+// Daha sayfasını aşağı çekerek kapat
+(() => {
+  const sheet = document.getElementById("sheet"); if (!sheet) return;
+  const panel = sheet.querySelector(".panel"); let y0 = null;
+  panel.addEventListener("touchstart", e => { y0 = panel.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  panel.addEventListener("touchend", e => {
+    if (y0 !== null && e.changedTouches[0].clientY - y0 > 90) sheet.querySelector(".back").click();
+    y0 = null;
+  }, { passive: true });
+})();
