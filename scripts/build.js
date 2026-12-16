@@ -243,7 +243,8 @@ for (const s of DB.systems) {
   const facts = [["Ülke", s.country], [s.yearLabel || "Hizmete giriş", s.year], ["Menzil", s.range]].filter(f => f[1]);
   // Zaten bilinen verilerden türetilen ek satırlar (yeni bilgi uydurulmaz).
   const extra = [["Kategori", U.esc(U.cat(s.category))], ["Aradan geçen süre", s.year ? `${new Date().getFullYear() - s.year} yıl` : ""], ["Bilinen kullanıcı sayısı", s.users.length ? `${s.users.length} ülke` : ""], ["Kategorideki sırası", `${at + 1} / ${peers.length}`]];
-  const known = [...rows, ...extra].filter(r => r[1]);
+  // Bilgi kartı: bilinmeyen alanlar da görünür (değer uydurulmaz, "Bilinmiyor" yazılır).
+  const known = [...rows, ...extra];
   const local = [];
   for (const x of byCountry.get(s.country)) { if (x.category !== s.category) local.push(x); if (local.length === 6) break; }
   // Aynı dönemde (±3 yıl) hizmete giren, farklı türden sistemler.
@@ -258,7 +259,7 @@ ${s.aboutSource ? `<p class="src">Açıklama: <a href="${U.esc(s.aboutSource)}" 
 <p class="actions"><button type="button" class="primary" data-fav="${s.id}">☆ Favorilere ekle</button><a class="btn" href="/#/karsilastir/${s.id}">Karşılaştır</a><button type="button" data-share>Paylaş</button><button type="button" onclick="print()">Yazdır / PDF</button></p>
 <details class="complain" data-report="${s.id}"><summary>Hata bildir</summary><p class="actions"><button type="button" value="image">Görsel yanlış</button><button type="button" value="info">Bilgi yanlış</button><button type="button" value="missing">Bilgi eksik</button></p></details>
 <section id="more"></section>
-<h2>Özet</h2><table>${known.map(([k, v]) => `<tr${k === "Kullanıcı ülkeler" ? ' id="users-summary"' : ""}><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+<h2>Bilgi kartı</h2><dl class="info">${known.map(([k, v]) => `<div${k === "Kullanıcı ülkeler" ? ' id="users-summary"' : ""}><dt>${k}</dt><dd>${v || '<span class="na">Bilinmiyor</span>'}</dd></div>`).join("")}</dl>
 <h2>Kaynakça</h2>${s.sources.map(u => `<p class="src"><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u)}</a></p>`).join("")}<small>Erişim: Aralık 2026</small>
 <div class="pager">${link(peers[(at + peers.length - 1) % peers.length], "Önceki")}${link(peers[(at + 1) % peers.length], "Sonraki")}</div>
 <h2>Benzer sistemler</h2>${U.cards([...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 6))}

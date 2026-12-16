@@ -321,3 +321,11 @@ h2{letter-spacing:-.04em}
 .cover.contain>img{background:#fff}
 @media (min-width:700px){.covers .cap,.cover .lead{padding-left:max(20px,calc(50vw - 490px))}}
 @media (min-width:1100px){.covers .cap,.cover .lead{padding-left:max(20px,calc(50vw - 590px))}}
+/* Bilgi kartı */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 20px}
+.info div{background:var(--panel);border-radius:16px;padding:12px 14px;min-width:0;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 7%,transparent)}
+.info dt{font-size:12px;color:var(--muted);font-weight:600}
+.info dd{margin:2px 0 0;font-weight:700;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.info .na{color:var(--muted);font-weight:500}
+.info #users-summary,.info div:has(a){grid-column:1/-1}
+@media (min-width:700px){.info{grid-template-columns:repeat(3,1fr)}}
