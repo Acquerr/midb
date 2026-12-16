@@ -24,3 +24,5 @@ Bayraktar Mini UAV|||Baykar|
 STM Alpagu|||STM|
 BMC Amazon|||BMC|
 FNSS Tulpar|||FNSS|
+TUSAŞ Hürkuş|2013|İlk uçuş (Hürkuş-1)|Türk Havacılık ve Uzay Sanayii (TUSAŞ)|https://en.wikipedia.org/wiki/TAI_H%C3%BCrku%C5%9F
+NHIndustries NH90|2007|Hizmete giriş (ilk uçuş 1995)|NHIndustries|https://wikiwand.com/en/NH90
