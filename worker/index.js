@@ -43,11 +43,14 @@ export class Stats extends DurableObject {
       this.ctx.storage.sql.exec("INSERT INTO visitors VALUES (?, ?, ?, 1) ON CONFLICT (day, kind, key) DO UPDATE SET n = n + 1", day(0), kind, many ? "Diğer" : key);
     }
   }
-  // Son 30 günün dökümü: { tür: [[ad, adet], …] }.
+  // Dökümler: { gün|hafta|ay: { tür: [[ad, adet], …] } }; gün = bugün, hafta = son 7 gün, ay = son 30 gün.
   audience() {
     const result = {};
-    for (const row of this.ctx.storage.sql.exec("SELECT kind, key, SUM(n) AS n FROM visitors WHERE day >= ? GROUP BY kind, key ORDER BY n DESC", day(29)))
-      (result[row.kind] ||= []).push([row.key, row.n]);
+    for (const [name, since] of [["day", day(0)], ["week", day(6)], ["month", day(29)]]) {
+      const part = result[name] = {};
+      for (const row of this.ctx.storage.sql.exec("SELECT kind, key, SUM(n) AS n FROM visitors WHERE day >= ? GROUP BY kind, key ORDER BY n DESC", since))
+        (part[row.kind] ||= []).push([row.key, row.n]);
+    }
     return result;
   }
   // Hata bildirimleri: yalnızca sistem, neden, adet ve gün saklanır. En fazla 500 satır.

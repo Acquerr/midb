@@ -47,7 +47,8 @@ async function visitorStats() {
     const days = [...v.days].sort((a, b) => a.day.localeCompare(b.day)).slice(-14), max = Math.max(1, ...days.map(d => d.views));
     $("days").innerHTML = days.map(d => `<div><span>${d.views}</span><i></i><span>${esc(d.day.slice(8))}</span></div>`).join("");
     $("days").querySelectorAll("i").forEach((bar, k) => bar.style.height = days[k].views / max * 75 + "%");
-    audienceStats(v.audience);
+    audience = v.audience || {};
+    audienceStats();
     $("visitNote").textContent = `Toplam ${v.total.views} sayfa görüntüleme. Sütunlar günlük görüntüleme. Giriş yaptığın cihaz sayılmaz.`;
     const title = path => path === "/" ? "Ana sayfa" : (site.systems.find(s => "/sistem-" + s.id === path) || { name: path }).name;
     v.pages.forEach(p => views[p.path.replace("/sistem-", "")] = p.views);
@@ -58,9 +59,14 @@ async function visitorStats() {
   }
 }
 
-// Son 30 günün ziyaretleri: cihaz, kıta, ülke, sistem, tarayıcı ve geliş kaynağı.
+// Günlük, haftalık ve aylık ziyaretler: cihaz, kıta, ülke, sistem, tarayıcı ve geliş kaynağı.
 const CONTINENTS = { AF: "Afrika", AN: "Antarktika", AS: "Asya", EU: "Avrupa", NA: "Kuzey Amerika", OC: "Okyanusya", SA: "Güney Amerika" };
-function audienceStats(data) {
+let audience = {}, period = "week";
+const PERIODS = { day: "bugün", week: "son 7 gün", month: "son 30 gün" };
+function audienceStats() {
+  const data = audience[period] || (audience.kind ? audience : {});
+  document.querySelectorAll("#period button").forEach(b => b.classList.toggle("on", b.dataset.p === period));
+  const sub = $("periodNote"); if (sub) sub.textContent = "Döküm: " + PERIODS[period] + ".";
   const region = new Intl.DisplayNames(["tr"], { type: "region" });
   const country = code => { try { return code === "XX" || code === "T1" ? "Bilinmiyor" : code === "US" ? "ABD" : region.of(code); } catch (e) { return "Bilinmiyor"; } };
   const show = (id, kind, name = k => k) => {
@@ -146,3 +152,5 @@ async function loadPanel() {
   visitorStats();
   reportList();
 }
+
+document.querySelectorAll("#period button").forEach(b => b.onclick = () => { period = b.dataset.p; audienceStats(); });
