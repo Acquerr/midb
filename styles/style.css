@@ -394,3 +394,13 @@ html.plain h1,html.plain h2,html.plain h3,html.plain .card b,html.plain .slide b
 .slide b{bottom:40px}
 .box .bar span:first-child{white-space:normal;overflow:visible;text-overflow:clip}
 #mini b{white-space:normal}
+/* Ülkeler */
+.chips a.on{background:var(--accent);color:var(--on-accent)}
+#cf{flex-wrap:wrap}
+.flags{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+h2 small{font:500 13px/1 var(--display);color:var(--muted);margin-left:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 18px}
+table.cmp th,table.cmp td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-weight:800}table.cmp td:first-child{color:var(--muted);width:34%}
+table.cmp .best{font-weight:800}table.cmp .best::after{content:" ▲";font-size:11px}
+h1 .flag{display:inline;font-size:.75em;margin-right:6px;vertical-align:.05em}

@@ -21,6 +21,13 @@ const Countries = {
     return `<span class="flag" aria-hidden="true">${emoji}</span>`;
   },
   continentOf: name => Object.keys(CONTINENTS).find(k => CONTINENTS[k][name]) || "Uluslararası",
+  // Ülke başına üretilen ve kullanılan sistem sayıları.
+  tally: () => {
+    const t = {};
+    const at = c => t[c] || (t[c] = { made: 0, used: 0 });
+    DB.systems.forEach(s => { Countries.of(s).forEach(c => at(c).made++); [...new Set(s.users || [])].forEach(c => at(c).used++); });
+    return t;
+  },
   grid: () => {
     const count = {};
     DB.systems.forEach(s => Countries.of(s).forEach(c => count[c] = (count[c] || 0) + 1));

@@ -161,12 +161,77 @@ Views.compare = (app, first) => {
 };
 
 Views.countries = (app, name) => {
-  if (!name) { app.innerHTML = `<h1>Ülkeler</h1>${Countries.grid()}<h2>Grafik</h2><div class="box">${U.bars()}</div>`; return; }
-  app.innerHTML = `<a href="#/ulkeler">← Ülkeler</a><h1>${U.esc(name)}</h1>
-    <h2>Ürettiği sistemler</h2><div id="made"></div>
+  const tally = Countries.tally();
+  if (!name) {
+    const total = Object.keys(tally).length;
+    app.innerHTML = `<h1>Ülkeler</h1>
+      <input id="q" type="search" placeholder="${total} ülkede ara" aria-label="Ülke ara" autocomplete="off">
+      <div class="chips" id="sorts"><a href="#" data-s="kita" class="on">Kıtaya göre</a><a href="#" data-s="made">En çok üreten</a><a href="#" data-s="used">En çok kullanan</a><a href="#" data-s="ad">A–Z</a></div>
+      <div id="out"></div>`;
+    let sort = "kita";
+    const card = c => `<a href="#/ulkeler/${encodeURIComponent(c)}">${Countries.flag(c)}<b>${U.esc(c)}</b><small>${tally[c].made} üretim · ${tally[c].used} kullanım</small></a>`;
+    const draw = () => {
+      const q = U.norm(app.querySelector("#q").value.trim());
+      const names = Object.keys(tally).filter(c => U.norm(c).includes(q));
+      if (!names.length) { app.querySelector("#out").innerHTML = "<p>Bu adda ülke yok.</p>"; return; }
+      if (sort === "kita") {
+        app.querySelector("#out").innerHTML = [...Object.keys(CONTINENTS), "Uluslararası"].map(k => {
+          const list = names.filter(c => Countries.continentOf(c) === k).sort((a, b) => tally[b].made - tally[a].made || a.localeCompare(b, "tr"));
+          return list.length ? `<h2>${k} <small>${list.length} ülke</small></h2><div class="flags">${list.map(card).join("")}</div>` : "";
+        }).join("");
+      } else {
+        const by = { made: (a, b) => tally[b].made - tally[a].made, used: (a, b) => tally[b].used - tally[a].used, ad: (a, b) => a.localeCompare(b, "tr") }[sort];
+        app.querySelector("#out").innerHTML = `<div class="flags">${names.sort((a, b) => by(a, b) || a.localeCompare(b, "tr")).map(card).join("")}</div>`;
+      }
+    };
+    app.querySelector("#q").oninput = draw;
+    app.querySelector("#sorts").onclick = e => {
+      const a = e.target.closest("[data-s]"); if (!a) return;
+      e.preventDefault(); sort = a.dataset.s;
+      app.querySelectorAll("#sorts a").forEach(x => x.classList.toggle("on", x === a));
+      draw();
+    };
+    draw();
+    return;
+  }
+  const made = DB.systems.filter(s => Countries.of(s).includes(name)), used = DB.systems.filter(s => (s.users || []).includes(name));
+  const years = made.map(s => s.year).filter(Boolean).sort((a, b) => a - b);
+  const byCat = id => made.filter(s => s.category === id);
+  const cats = DB.categories.map(c => [c.name, byCat(c.id).length, c.id]).filter(r => r[1]).sort((a, b) => b[1] - a[1]);
+  const facts = [["Ürettiği", made.length], ["Kullandığı", used.length], ["İlk sistem", years[0] || "—"], ["Son sistem", years[years.length - 1] || "—"]];
+  const others = Object.keys(tally).filter(c => c !== name).sort((a, b) => tally[b].made - tally[a].made).slice(0, 80);
+  app.innerHTML = `<a href="#/ulkeler">← Ülkeler</a><h1>${Countries.flag(name)} ${U.esc(name)}</h1>
+    <p class="muted">${Countries.continentOf(name)}</p>
+    <div class="facts">${facts.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
+    ${cats.length ? `<h2>Hangi türlerde güçlü</h2>${U.chart(cats.slice(0, 8).map(r => [r[0], r[1]]), c => "#/kategoriler/" + cats.find(r => r[0] === c)[2])}` : ""}
+    <h2>Başka bir ülkeyle kıyasla</h2>
+    <select id="vs" aria-label="Kıyaslanacak ülke"><option value="">Ülke seç</option>${others.map(c => `<option>${U.esc(c)}</option>`).join("")}</select>
+    <div id="vsout"></div>
+    <h2>Ürettiği sistemler</h2>
+    <div class="chips" id="cf"><a href="#" data-c="" class="on">Tümü</a>${cats.map(r => `<a href="#" data-c="${U.esc(r[2])}">${U.esc(r[0])} (${r[1]})</a>`).join("")}</div>
+    <div id="made"></div>
     <h2>Kullandığı sistemler (kayıtlı olanlar)</h2><div id="used"></div>`;
-  U.paged(app.querySelector("#made"), DB.systems.filter(s => Countries.of(s).includes(name)), 20);
-  U.paged(app.querySelector("#used"), DB.systems.filter(s => s.users.includes(name)), 20);
+  const showMade = c => U.paged(app.querySelector("#made"), c ? byCat(c) : made, 20);
+  showMade("");
+  U.paged(app.querySelector("#used"), used, 20);
+  app.querySelector("#cf").onclick = e => {
+    const a = e.target.closest("[data-c]"); if (!a) return;
+    e.preventDefault();
+    app.querySelectorAll("#cf a").forEach(x => x.classList.toggle("on", x === a));
+    showMade(a.dataset.c);
+  };
+  app.querySelector("#vs").onchange = e => {
+    const other = e.target.value, box = app.querySelector("#vsout");
+    if (!other) { box.innerHTML = ""; return; }
+    const info = c => {
+      const m = DB.systems.filter(s => Countries.of(s).includes(c)), yrs = m.map(s => s.year).filter(Boolean).sort((a, b) => a - b);
+      const top = DB.categories.map(k => [k.name, m.filter(s => s.category === k.id).length]).sort((a, b) => b[1] - a[1])[0];
+      return [tally[c].made, tally[c].used, yrs[0] || "—", yrs[yrs.length - 1] || "—", top && top[1] ? `${top[0]} (${top[1]})` : "—"];
+    };
+    const A = info(name), B = info(other), labels = ["Ürettiği sistem", "Kullandığı sistem", "İlk sistem yılı", "Son sistem yılı", "En çok üretilen tür"];
+    const win = (i) => typeof A[i] === "number" && A[i] !== B[i] ? (A[i] > B[i] ? 0 : 1) : -1;
+    box.innerHTML = `<table class="cmp"><tr><th></th><th>${U.esc(name)}</th><th><a href="#/ulkeler/${encodeURIComponent(other)}">${U.esc(other)}</a></th></tr>${labels.map((l, i) => `<tr><td>${l}</td><td${win(i) === 0 ? ' class="best"' : ""}>${A[i]}</td><td${win(i) === 1 ? ' class="best"' : ""}>${B[i]}</td></tr>`).join("")}</table>`;
+  };
 };
 
 // Üreticiler: en çok sistemi olandan aza.
