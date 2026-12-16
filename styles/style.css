@@ -299,3 +299,25 @@ h2{letter-spacing:-.04em}
   .covers .cap,.lead{left:max(20px,calc(50vw - 590px))}
   .tiles{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
 }
+/* Boşluksuz fotoğraf: kapaklar fotoğrafın kendi oranında, kartlar hafif kırpılarak tam dolar */
+.card .ph,.rail .slide .ph{aspect-ratio:5/4}
+.ph img{object-fit:cover}
+.ph[data-g=arms] img{object-fit:contain}
+.ph::before{display:none}
+.ph[data-g=arms]::before{display:none}
+.covers{align-items:stretch}
+.covers a{height:auto;min-height:0;display:block;background:#000}
+.covers .ph{position:relative;inset:auto;background:#111}
+.covers .ph:not(.ok){aspect-ratio:3/2}
+.covers .ph img,.covers .ph[data-g=arms] img{position:relative;display:block;width:100%;height:auto;max-height:68vh;padding:0;object-fit:contain;margin:auto}
+.covers .ph::after,.covers .ph::before{display:none}
+.covers .ph[data-g=arms].ok{background:#fff}
+.covers .cap{position:relative;left:auto;right:auto;bottom:auto;padding:16px 20px 26px max(20px,calc(50vw - 360px))}
+.covers b{margin:6px 0 14px}
+.cover,.cover.contain{height:auto;min-height:0;display:block;background:#000}
+.cover::before,.cover::after{display:none}
+.cover>img,.cover.contain>img{position:relative;display:block;width:100%;height:auto;max-height:70vh;padding:0;object-fit:contain;background:none;margin:auto}
+.cover .lead{position:relative;left:auto;right:auto;bottom:auto;padding:18px 20px 22px max(20px,calc(50vw - 360px))}
+.cover.contain>img{background:#fff}
+@media (min-width:700px){.covers .cap,.cover .lead{padding-left:max(20px,calc(50vw - 490px))}}
+@media (min-width:1100px){.covers .cap,.cover .lead{padding-left:max(20px,calc(50vw - 590px))}}

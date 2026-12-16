@@ -7,7 +7,7 @@ Views.home = app => {
   const poster = s => `<a class="slide" href="/sistem-${s.id}">${U.photo(s)}<b>${U.esc(s.name)}</b><small>${U.esc(s.role || s.country)}</small></a>`;
   // Kapak: günün sistemi ve günün seçkisi; her gece 12'de yenilenir.
   const covers = U.daily(7);
-  const cover = (s, i) => `<a href="/sistem-${s.id}"><span class="ph" data-g="${U.key(s.category)}" style="--bg:url(&quot;${U.esc(s.img)}&quot;)"><img src="${U.esc(s.img)}" alt=""${i ? ' loading="lazy"' : ""} onload="this.parentNode.classList.add('ok')"></span>
+  const cover = (s, i) => `<a href="/sistem-${s.id}"><span class="ph" data-g="${U.key(s.category)}" style="--bg:url(&quot;${U.esc(s.img)}&quot;)"><img src="${U.esc(s.img)}" alt="" onload="this.parentNode.classList.add('ok')"></span>
     <span class="cap"><small>${i ? "Günün seçkisi" : "Günün sistemi"}, ${U.esc(s.country)}${s.year ? " " + s.year : ""}</small><b>${U.esc(s.name)}</b><em>İncele</em></span></a>`;
   const newest = U.sorted(DB.systems.filter(s => s.year), "new").slice(0, 10);
   const turkish = U.sorted(DB.systems.filter(s => Countries.of(s).includes("Türkiye")), "new").slice(0, 14);
