@@ -36,10 +36,10 @@ function plain(value) {
     return "";
   });
   return text.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/'{2,}/g, "").split(/\n|\*/).map(t => t.trim()).filter(Boolean).join(", ")
-    .replace(/\s{2,}/g, " ").replace(/(,\s*)+/g, ", ").replace(/^[,\s]+|[,\s]+$/g, "");
+    .replace(/\s{2,}/g, " ").replace(/,(?:\s*,)+/g, ",").replace(/,(?=\S)(?!\d)/g, ", ").replace(/^[,\s]+|[,\s]+$/g, "");
 }
 // Bilgi kutusu okuma kuralları değişince artırılır; eski kayıtlar yeniden indirilir.
-const BOX = 3;
+const BOX = 4;
 // Giriş metni: bilgi kutusunda olmayan yıl ve üretici için. Yalnızca açık ifadeler okunur.
 const WHEN = ["(?:entered|introduced into|adopted into) (?:active |operational |military )?service", "(?:introduced|adopted|commissioned|fielded)", "(?:first flew|first flown|made its (?:first|maiden) flight)", "(?:entered (?:serial |mass )?production|produced|manufactured|built)", "(?:developed|designed)"];
 const MADE = /\b(?:manufactured|produced|built|developed)(?: primarily| mainly| originally| jointly)? by (?:the )?(?:[A-Za-z-]+ (?:company|firm|manufacturer) )?\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/i;
@@ -76,6 +76,32 @@ function infobox(source) {
   spec("Mürettebat", number("crew", "ship complement", "complement"));
   spec("Kalibre", number("caliber", "calibre"), "mm");
   spec("Azami hız", number("speed", "max speed", "ship speed", "max speed kmh"), p["max speed kmh"] && "km/h");
+  // Ek özellikler: bilgi kutusundaki açık alanlar olduğu gibi (ölçüler ilk değerle, metinler kısaltılarak) alınır.
+  const MORE = [
+    ["Genişlik", "n", ["width", "ship beam", "beam", "width m"], "m"], ["Yükseklik", "n", ["height", "height m", "ship height"], "m"], ["Kanat açıklığı", "n", ["wingspan", "span", "wingspan m"], "m"],
+    ["Çap", "n", ["diameter", "ship diameter"], "mm"], ["Namlu uzunluğu", "n", ["barrel length", "part length"], "mm"], ["Draft (su çekimi)", "n", ["ship draught", "ship draft"], "m"],
+    ["Hizmet tavanı", "n", ["ceiling", "service ceiling", "service ceiling m"], "m"], ["Yük / faydalı yük", "n", ["useful load", "payload", "capacity", "ship capacity"]],
+    ["Boş ağırlık", "n", ["empty weight", "empty weight kg", "gross weight", "weight empty"], ""], ["Azami kalkış ağırlığı", "n", ["max takeoff weight", "max takeoff weight lb"], ""],
+    ["Atış hızı", "t", ["rate of fire", "fire rate", "cyclic rate"]], ["Namlu çıkış hızı", "t", ["muzzle velocity"]], ["Mühimmat", "t", ["cartridge", "ammunition", "caliber type", "shell"]],
+    ["Çalışma sistemi", "t", ["action"]], ["Besleme", "t", ["feed system", "feed"]], ["Nişangah", "t", ["sights"]], ["Etkili menzil", "t", ["effective firing range", "effective range"]],
+    ["Azami menzil", "t", ["maximum firing range", "max range", "maximum range"]], ["Motor", "t", ["engine", "engine type", "powerplant", "ship propulsion", "propulsion", "engine model"]],
+    ["Güç", "t", ["power", "engine power", "power output", "ship power", "horsepower"]], ["Vites / şanzıman", "t", ["transmission"]], ["Yakıt kapasitesi", "t", ["fuel capacity", "fuel"]],
+    ["Silahlanma", "t", ["armament", "primary armament", "secondary armament", "ship armament", "weapons", "armaments", "guns"]], ["Zırh", "t", ["armor", "armour", "ship armor", "ship armour", "protection"]],
+    ["Savaş başlığı", "t", ["warhead", "warhead weight", "payload"]], ["Güdüm sistemi", "t", ["guidance system", "guidance", "steering system"]], ["Fırlatma platformu", "t", ["launch platform", "platform"]],
+    ["Sensörler / radar", "t", ["sensors", "ship sensors", "radar", "avionics"]], ["Süspansiyon", "t", ["suspension"]], ["Arazi performansı", "t", ["ground clearance", "fording depth"]],
+    ["Tasarım tarihi", "t", ["design date", "designed", "design year"]], ["Üretim yılları", "t", ["production date", "produced", "built range", "ship built", "production years"]],
+    ["Üretim adedi", "t", ["number built", "built", "produced number", "number produced", "quantity", "total produced", "number"]], ["Birim maliyeti", "t", ["unit cost", "cost"]],
+    ["Durum", "t", ["status"]], ["Menşei", "t", ["national origin", "origin", "place of origin"]], ["Tür / sınıf", "t", ["type", "ship class", "class"]], ["Hizmet dışı", "t", ["retired", "ship retired", "withdrawn", "ship decommissioned"]],
+    ["Katıldığı savaşlar", "t", ["wars", "battles", "conflicts"]], ["Varyantlar", "t", ["variants", "variant"]], ["Ana yüklenici", "t", ["prime contractor"]]
+  ];
+  for (const [label, mode, keys, unit] of MORE) {
+    if (box.specs[label]) continue;
+    let v = mode === "n" ? number(...keys) : get(...keys);
+    if (mode === "t") v = v.replace(/\s+/g, " ").trim();
+    if (!v || v.length > 110 || /[{}|=<>]/.test(v) || /^(yes|no|\?|unknown|n\/a)$/i.test(v)) continue;
+    if (mode === "t" && /^(none|-)$/i.test(v)) continue;
+    box.specs[label] = unit && /^[\d.,]+$/.test(v) ? `${v} ${unit}` : v;
+  }
   const designer = get("designer");
   if (designer && designer.length <= 80) box.specs["Tasarımcı"] = designer;
   const text = lead(source);
