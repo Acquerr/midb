@@ -1,4 +1,4 @@
-# Armsdex
+# Armorlog
 
 | Klasör | İçerik |
 |---|---|
