@@ -540,6 +540,51 @@ document.addEventListener("keydown", e => {
     }
   });
 })();
+// Üyelik eşitlemesi: giriş yapılmışsa favoriler, notlar ve ayarlar hesapla eşitlenir; giriş yoksa hiçbir şey gönderilmez.
+const Account = (() => {
+  const SYNC = /^(fav|cmp|seen|recent|saved|qhist|rows|ts|plain|imp|theme)$|^note:/, LISTS = /^(fav|cmp|seen|recent|saved|qhist)$/;
+  const acc = { user: null, ready: null, listeners: [] };
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
+  let applying = false, timer = 0;
+  const keys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (SYNC.test(k)) out.push(k); } } catch (e) {} return out; };
+  const snapshot = () => Object.fromEntries(keys().map(k => [k, ls.get(k)]));
+  const api = (path, method = "GET", body) => fetch("/api/account/" + path, { method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" }).then(async r => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) })).catch(() => ({ ok: false, status: 0, data: { error: "Bağlantı kurulamadı." } }));
+  const quiet = fn => { applying = true; try { fn(); } finally { applying = false; } };
+  const push = async () => {
+    if (!acc.user) return null;
+    const r = await api("data", "PUT", { data: snapshot() });
+    if (r.ok) { ls.set("syncAt", String(r.data.updated)); ls.del("syncDirty"); acc.at = r.data.updated; acc.listeners.forEach(f => f()); }
+    return r;
+  };
+  const schedule = () => { if (applying || !acc.user) return; ls.set("syncDirty", "1"); clearTimeout(timer); timer = setTimeout(push, 1500); };
+  const setItem = Storage.prototype.setItem, removeItem = Storage.prototype.removeItem;
+  Storage.prototype.setItem = function (k, v) { setItem.call(this, k, v); if (this === localStorage && SYNC.test(k)) schedule(); };
+  Storage.prototype.removeItem = function (k) { removeItem.call(this, k); if (this === localStorage && SYNC.test(k)) schedule(); };
+  const mergeIn = server => quiet(() => {
+    const local = snapshot();
+    for (const k of new Set([...Object.keys(server), ...Object.keys(local)])) {
+      if (LISTS.test(k)) {
+        let a = [], b = [];
+        try { a = JSON.parse(server[k] || "[]"); b = JSON.parse(local[k] || "[]"); } catch (e) {}
+        ls.set(k, JSON.stringify([...new Set([...a, ...b])].slice(0, k === "cmp" ? 3 : 500)));
+      } else if (server[k] !== undefined) ls.set(k, server[k]);
+    }
+  });
+  const replaceWith = server => quiet(() => { keys().forEach(k => { if (!(k in server)) ls.del(k); }); Object.entries(server).forEach(([k, v]) => SYNC.test(k) && ls.set(k, v)); });
+  const reconcile = async me => {
+    acc.user = me.user; acc.at = me.updated;
+    const last = Number(ls.get("syncAt") || 0);
+    if (!last) { mergeIn(me.data); await push(); }
+    else if (me.updated > last) { replaceWith(me.data); ls.set("syncAt", String(me.updated)); }
+    else if (ls.get("syncDirty")) await push();
+  };
+  acc.refresh = async () => { const r = await api("me"); if (r.ok && r.data.user) await reconcile(r.data); else { acc.user = null; } acc.listeners.forEach(f => f()); return acc.user; };
+  acc.login = async (mode, user, pass) => { const r = await api(mode, "POST", { user, pass }); if (r.ok) { ls.del("syncAt"); await acc.refresh(); } return r; };
+  acc.logout = async () => { await api("logout", "POST", {}); acc.user = null; ls.del("syncAt"); ls.del("syncDirty"); acc.listeners.forEach(f => f()); };
+  acc.push = push; acc.api = api;
+  acc.ready = acc.refresh();
+  return acc;
+})();
 // Yeni arayüz kabuğu: her sayfada komut paleti (arama, kısayollar, son bakılanlar, kayıtlı aramalar) ve seçerek karşılaştırma.
 (() => {
   if (typeof DB === "undefined" || /^\/admin/.test(location.pathname)) return;
@@ -628,6 +673,10 @@ document.addEventListener("keydown", e => {
     const t = document.createElement("a");
     t.href = "#"; t.setAttribute("data-pick", ""); t.innerHTML = "<b>Seçerek karşılaştır</b><small>Kartlara dokunarak seç</small>";
     sheetGrid.append(t);
+    const acct = document.createElement("a");
+    acct.href = "/#/hesap"; acct.innerHTML = "<b>Hesap</b><small>Giriş yap, cihazları eşitle</small>";
+    sheetGrid.prepend(acct);
+    Account.ready.then(() => { if (Account.user) acct.querySelector("small").textContent = Account.user + " (eşitleniyor)"; });
     document.addEventListener("click", e => {
       const tg = e.target.closest("[data-pick]");
       if (tg) { e.preventDefault(); pick = !pick; document.body.classList.toggle("pick", pick); tg.querySelector("small").textContent = pick ? "Açık: kartlara dokun" : "Kartlara dokunarak seç"; const bk = document.querySelector("#sheet .back"); if (bk) bk.click(); mark(); return; }

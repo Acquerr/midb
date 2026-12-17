@@ -4,6 +4,6 @@
   "main": "worker/index.js",
   "build": { "command": "node scripts/build.js" },
   "assets": { "directory": "./dist" },
-  "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }]
+  "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }, { "name": "ACCOUNTS", "class_name": "Accounts" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }, { "tag": "v2", "new_sqlite_classes": ["Accounts"] }]
 }

@@ -1,5 +1,7 @@
 // Ziyaret sayacı. Yalnızca gün bazında adetler saklanır (sayfa, cihaz türü, ülke vb.); IP, çerez veya kimlik tutulmaz.
 import { DurableObject } from "cloudflare:workers";
+import { handleAccount } from "./accounts.js";
+export { Accounts } from "./accounts.js";
 
 // Gün sınırı Türkiye saatine göre.
 const day = ago => new Date(Date.now() + 3 * 3600e3 - ago * 86400e3).toISOString().slice(0, 10);
@@ -89,6 +91,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const stats = () => env.STATS.get(env.STATS.idFromName("site"));
+    const account = await handleAccount(request, env, url);
+    if (account) return account;
     if (url.pathname === "/api/report" && request.method === "POST") {
       if (request.headers.get("origin") !== url.origin) return new Response(null, { status: 403 });
       const body = await request.json().catch(() => ({}));

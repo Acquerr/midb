@@ -374,3 +374,60 @@ Views.timeline = app => {
     if (el.open && !el.lastChild.innerHTML) U.paged(el.lastChild, dated.filter(s => decade(s) === +el.dataset.d));
   });
 };
+
+// Üyelik: giriş, kayıt ve hesap yönetimi.
+Views.account = app => {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const draw = () => {
+    const user = Account.user;
+    if (!user) {
+      app.innerHTML = `<h1>Hesap</h1><p class="muted">Üye ol, favorilerin, notların ve ayarların tüm cihazlarında aynı olsun. Üyelik ücretsizdir.</p>
+        <div class="chips"><a href="#" data-mode="login" aria-pressed="true">Giriş yap</a><a href="#" data-mode="register" aria-pressed="false">Üye ol</a></div>
+        <form id="acct" autocomplete="on"><label>Kullanıcı adı<input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required placeholder="3–24 harf, rakam veya _"></label>
+        <label>Parola<input name="pass" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="En az 8 karakter"></label>
+        <p class="muted" id="hint">E-posta istemiyoruz. Bu yüzden parolanı unutursan sıfırlayamayız; güvenli bir yere not et.</p>
+        <button type="submit" class="primary">Giriş yap</button><p id="msg" class="muted" role="status"></p></form>
+        <p class="muted">Üye olmasan da site eskisi gibi çalışır; bilgilerin yalnızca bu cihazda kalır. <a href="/gizlilik">Gizlilik</a></p>`;
+      let mode = "login";
+      const form = app.querySelector("#acct");
+      app.querySelectorAll("[data-mode]").forEach(a => a.onclick = e => {
+        e.preventDefault(); mode = a.dataset.mode;
+        app.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === a));
+        form.querySelector("button").textContent = mode === "login" ? "Giriş yap" : "Üye ol";
+        form.pass.autocomplete = mode === "login" ? "current-password" : "new-password";
+      });
+      form.onsubmit = async e => {
+        e.preventDefault();
+        const b = form.querySelector("button"), msg = app.querySelector("#msg");
+        b.disabled = true; msg.textContent = "Bekle…";
+        const r = await Account.login(mode, form.user.value.trim().toLowerCase(), form.pass.value);
+        b.disabled = false;
+        if (r.ok) { toast(mode === "login" ? "Giriş yapıldı" : "Üyelik oluşturuldu"); draw(); } else msg.textContent = (r.data && r.data.error) || "Bir sorun oldu.";
+      };
+      return;
+    }
+    const at = Account.at ? new Date(Number(Account.at)).toLocaleString("tr-TR") : "henüz değil";
+    app.innerHTML = `<h1>Hesabım</h1><div class="box"><b>${esc(user)}</b><p class="muted">Son eşitleme: ${at}</p>
+      <p class="muted">Favorilerin, notların, karşılaştırma sepetin ve ayarların hesabınla eşitlenir.</p>
+      <div class="chips"><a href="#" id="syncnow">Şimdi eşitle</a><a href="#" id="logout">Çıkış yap</a></div></div>
+      <h2>Parolayı değiştir</h2><form id="pw"><input name="old" type="password" autocomplete="current-password" placeholder="Eski parola" required><input name="new" type="password" autocomplete="new-password" minlength="8" placeholder="Yeni parola (en az 8 karakter)" required><button type="submit">Değiştir</button><p id="pwm" class="muted" role="status"></p></form>
+      <h2>Hesabı sil</h2><p class="muted">Hesabın ve eşitlenmiş verilerin sunucudan silinir. Bu cihazdaki bilgiler kalır.</p>
+      <form id="del"><input name="pass" type="password" autocomplete="current-password" placeholder="Parolan" required><button type="submit">Hesabımı sil</button><p id="delm" class="muted" role="status"></p></form>`;
+    app.querySelector("#syncnow").onclick = async e => { e.preventDefault(); const r = await Account.push(); toast(r && r.ok ? "Eşitlendi" : "Eşitlenemedi"); draw(); };
+    app.querySelector("#logout").onclick = async e => { e.preventDefault(); await Account.logout(); toast("Çıkış yapıldı"); draw(); };
+    app.querySelector("#pw").onsubmit = async e => {
+      e.preventDefault(); const f = e.target;
+      const r = await Account.api("password", "POST", { old: f.old.value, new: f.new.value });
+      app.querySelector("#pwm").textContent = r.ok ? "Parola değişti. Diğer cihazlardaki oturumlar kapatıldı." : (r.data.error || "Bir sorun oldu."); if (r.ok) f.reset();
+    };
+    app.querySelector("#del").onsubmit = async e => {
+      e.preventDefault();
+      if (!confirm("Hesabın kalıcı olarak silinecek. Emin misin?")) return;
+      const r = await Account.api("delete", "POST", { pass: e.target.pass.value });
+      if (r.ok) { await Account.logout(); toast("Hesap silindi"); draw(); } else app.querySelector("#delm").textContent = r.data.error || "Bir sorun oldu.";
+    };
+  };
+  app.innerHTML = '<h1>Hesap</h1><p class="muted">Yükleniyor…</p>';
+  Account.ready.then(draw);
+  Account.listeners.length = 0; Account.listeners.push(() => { if (location.hash.startsWith("#/hesap") && !app.querySelector("input:focus")) { /* sayfa açıkken yeniden çizme */ } });
+};
