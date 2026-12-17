@@ -1,4 +1,4 @@
-# Milspec
+# Milpedia
 
 | Klasör | İçerik |
 |---|---|
