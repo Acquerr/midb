@@ -216,7 +216,7 @@ const page = (title, description, main, scripts, head = "") => `<!doctype html>
 <title>${U.esc(title)}</title>
 <meta name="description" content="${U.esc(description)}">
 <link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><a class="brand" href="/">Hangar <span>13</span></a><button type="button" data-theme-toggle aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
+<body><header class="top"><a class="brand" href="/">MilTech <span>Atlas</span></a><button type="button" data-theme-toggle aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
 ${notice ? `<p class="notice">${U.esc(notice)}</p>` : ""}
 ${main}
 <nav class="tabs">${nav}</nav>
@@ -237,7 +237,7 @@ cache.save("dist", store);
 for (const f of fs.readdirSync("styles")) fs.copyFileSync("styles/" + f, "dist/" + f);
 for (const f of fs.readdirSync("src")) fs.copyFileSync("src/" + f, "dist/" + f);
 
-fs.writeFileSync("dist/index.html", page("Hangar 13: Military Technology Encyclopedia | Askeri Teknoloji Ansiklopedisi", "Hangar 13, askeri teknolojiler (military technology) için kaynaklı Türkçe ansiklopedi: tanklar, uçaklar, silahlar, gemiler, İHA'lar.",
+fs.writeFileSync("dist/index.html", page("MilTech Atlas: Military Technology Encyclopedia | Askeri Teknoloji Ansiklopedisi", "MilTech Atlas, askeri teknolojiler (military technology) için kaynaklı Türkçe ansiklopedi: tanklar, uçaklar, silahlar, gemiler, İHA'lar.",
   `<main id="app" tabindex="-1"></main>`, js("systems.js", "core.js", "countries.js", "features.js", "views.js", "router.js"),
   `<meta name="google-site-verification" content="VuA554ItKFFL8KtqPFdqNiZYxZpXhXEXVnUlB8yioK8" />`));
 
@@ -277,12 +277,12 @@ ${same.length ? `<h2>${U.esc(s.maker)}: diğer sistemleri</h2>${U.cards(same)}` 
 ${local.length ? `<h2>${U.esc(s.country)}: diğer sistemler</h2>${U.cards(local.slice(0, 6))}` : ""}</main>`;
   const info = JSON.stringify({ name: s.name, wiki: (s.wiki || "").replace(/_/g, " "), described: true, users: s.users }).replace(/</g, "\\u003c");
   const img = `<script>loadDetails(${info}, document.querySelector("#more"));</script>`;
-  fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | Hangar 13`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
+  fs.writeFileSync(`dist/sistem-${s.id}.html`, page(`${s.name} özellikleri | MilTech Atlas`, s.about || `${s.name} (${s.country}): temel bilgiler ve kaynak.`, main,
     js("systems.js", "core.js", "features.js", "countries-tr.js", "operators.js", "sources.js", "extras.js", "details.js") + img));
 }
 
 for (const [name, title, description, content] of PAGES)
-  fs.writeFileSync(`dist/${name}.html`, page(`${title} | Hangar 13`, description, `<main><h1>${title}</h1>${content}</main>`, js("features.js")));
+  fs.writeFileSync(`dist/${name}.html`, page(`${title} | MilTech Atlas`, description, `<main><h1>${title}</h1>${content}</main>`, js("features.js")));
 
 report(DB.systems, found, U, page, (name, html) => fs.writeFileSync(`dist/${name}.html`, html), gone);
 // Boş açıklama veya "undefined" içeren sayfa yayınlanmaz.
