@@ -237,7 +237,7 @@ cache.save("dist", store);
 for (const f of fs.readdirSync("styles")) fs.copyFileSync("styles/" + f, "dist/" + f);
 for (const f of fs.readdirSync("src")) fs.copyFileSync("src/" + f, "dist/" + f);
 
-fs.writeFileSync("dist/index.html", page("Warbase: askeri teknoloji ansiklopedisi", "Askeri teknolojiler için kaynaklı Türkçe bilgi ansiklopedisi.",
+fs.writeFileSync("dist/index.html", page("Warbase: Military Technology Encyclopedia | Askeri Teknoloji Ansiklopedisi", "Warbase, askeri teknolojiler (military technology) için kaynaklı Türkçe ansiklopedi: tanklar, uçaklar, silahlar, gemiler, İHA'lar.",
   `<main id="app" tabindex="-1"></main>`, js("systems.js", "core.js", "countries.js", "features.js", "views.js", "router.js"),
   `<meta name="google-site-verification" content="VuA554ItKFFL8KtqPFdqNiZYxZpXhXEXVnUlB8yioK8" />`));
 

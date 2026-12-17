@@ -4,7 +4,7 @@ const MAIL = '<a href="mailto:miltechencyclopedia@gmail.com">miltechencyclopedia
 
 module.exports = [
   ["hakkinda", "Hakkında", "Warbase nedir, bilgiler nereden gelir.", `
-<p>Warbase, askeri teknolojileri tanıtan Türkçe bir ansiklopedidir. Eğitim ve genel bilgi amaçlıdır. Silah veya parça satmaz, satışa yönlendirmez, kullanım talimatı vermez.</p>
+<p>Warbase (Military Technology Encyclopedia), askeri teknolojileri tanıtan Türkçe bir ansiklopedidir. Eğitim ve genel bilgi amaçlıdır. Silah veya parça satmaz, satışa yönlendirmez, kullanım talimatı vermez.</p>
 <h2>Bilgiler nereden gelir</h2>
 <p>Metinler ve teknik değerler Wikipedia (CC BY-SA 4.0) ile Wikidata'dan (CC0), fotoğraflar Wikimedia Commons'tan alınır. Her sistem sayfasında kaynak bağlantıları bulunur.</p>
 <h2>Doğruluk</h2>
