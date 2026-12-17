@@ -591,14 +591,21 @@ document.addEventListener("keydown", e => {
     }
     const a = e.target.closest("a[href^='/#/']"); if (a) { close(); if (location.pathname === "/") { e.preventDefault(); location.hash = a.getAttribute("href").slice(2); } }
   });
-  // Üst çubuğa arama düğmesi.
+  // Üst çubuk: rastgele sistem ve favoriler (arama alt menüdeki ortadaki düğmeyle açılır).
   const top = document.querySelector("header.top"), theme = top && top.querySelector("[data-theme-toggle]");
   if (top && theme) {
-    const b = document.createElement("button");
-    b.type = "button"; b.setAttribute("data-open-pal", ""); b.setAttribute("aria-label", "Ara");
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Ara</span>';
-    theme.before(b);
+    const mk = (attr, label, path) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute(attr, ""); b.setAttribute("aria-label", label); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`; return b; };
+    const dice = mk("data-top-random", "Rastgele sistem", '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/>');
+    const star = mk("data-top-fav", "Favoriler", '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/>');
+    const wrap = document.createElement("div");
+    wrap.className = "topbtns"; wrap.append(dice, star); theme.before(wrap);
+    wrap.addEventListener("click", e => {
+      if (e.target.closest("[data-top-random]")) { const l = DB.systems.filter(s => s.img); location.href = "/sistem-" + l[Math.floor(Math.random() * l.length)].id; }
+      else if (e.target.closest("[data-top-fav]")) { location.href = "/#/favoriler"; if (location.pathname === "/") location.hash = "#/favoriler"; }
+    });
   }
+  // Alt menüdeki ortadaki Ara düğmesi komut paletini açar.
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (/#\/ara$/.test(a.getAttribute("href") || "")) a.setAttribute("data-open-pal", ""); });
   document.addEventListener("click", e => { if (e.target.closest("[data-open-pal]")) { e.preventDefault(); open(); } });
   document.addEventListener("keydown", e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.hidden ? open() : close(); }

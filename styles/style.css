@@ -571,3 +571,6 @@ a:not(.btn):not(.card):not(.slide):not(.brand):not(.pr):hover{color:var(--accent
   .tabs a.on svg{stroke:var(--text)}
   .tabs a:nth-child(3){margin:-24px 4px 0}
 }
+.topbtns{display:flex;gap:8px;margin-left:auto;margin-right:8px}
+.topbtns button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--text)}
+.topbtns svg{width:22px;height:22px}
