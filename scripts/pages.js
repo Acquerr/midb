@@ -3,8 +3,8 @@ const ADS_ON = /^ca-pub-\d+$/.test(JSON.parse(require("fs").readFileSync("data/a
 const MAIL = '<a href="mailto:miltechencyclopedia@gmail.com">miltechencyclopedia@gmail.com</a>';
 
 module.exports = [
-  ["hakkinda", "Hakkında", "MilTech Atlas nedir, bilgiler nereden gelir.", `
-<p>MilTech Atlas (Military Technology Encyclopedia), askeri teknolojileri tanıtan Türkçe bir ansiklopedidir. Eğitim ve genel bilgi amaçlıdır. Silah veya parça satmaz, satışa yönlendirmez, kullanım talimatı vermez.</p>
+  ["hakkinda", "Hakkında", "MilTech Encyclopedia nedir, bilgiler nereden gelir.", `
+<p>MilTech Encyclopedia, askeri teknolojileri tanıtan Türkçe bir ansiklopedidir. Eğitim ve genel bilgi amaçlıdır. Silah veya parça satmaz, satışa yönlendirmez, kullanım talimatı vermez.</p>
 <h2>Bilgiler nereden gelir</h2>
 <p>Metinler ve teknik değerler Wikipedia (CC BY-SA 4.0) ile Wikidata'dan (CC0), fotoğraflar Wikimedia Commons'tan alınır. Her sistem sayfasında kaynak bağlantıları bulunur.</p>
 <h2>Doğruluk</h2>
@@ -20,7 +20,7 @@ ${ADS_ON ? "<p>Site üyelik istemez. Sitede Google AdSense reklamları gösteril
 <h2>Değişiklikler</h2>
 ${ADS_ON ? "<h2>Reklamlar</h2><p>Reklamlar Google tarafından sunulur. Google ve ortakları reklam göstermek için çerez ve cihaz tanımlayıcıları kullanabilir. İlk ziyarette sorulan çerez bildiriminde kişiselleştirilmiş reklamlara izin verebilir ya da yalnızca genel reklam seçebilirsin. Seçimin tarayıcında saklanır. Google'ın reklam ayarlarından kişiselleştirmeyi ayrıca kapatabilirsin.</p>" : ""}<p>Reklam eklenmeden önce bu metin güncellenecektir. Sorular için: ${MAIL}</p>
 <p class="src">Son güncelleme: 14 Aralık 2026</p>`],
-  ["iletisim", "İletişim", "MilTech Atlas ile iletişim.", `
+  ["iletisim", "İletişim", "MilTech Encyclopedia ile iletişim.", `
 <p>Soru, düzeltme, görsel veya telif bildirimi için e-posta gönder:</p>
 <p>${MAIL}</p>`]
 ];

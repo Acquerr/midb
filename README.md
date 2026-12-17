@@ -1,4 +1,4 @@
-# MilTech Atlas
+# MilTech Encyclopedia
 
 | Klasör | İçerik |
 |---|---|
