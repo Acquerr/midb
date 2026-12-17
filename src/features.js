@@ -330,7 +330,7 @@ document.addEventListener("keydown", e => {
 // Liste görünümü: ızgara ya da satır (Daha sayfasından değişir).
 (() => {
   const apply = on => document.body.classList.toggle("rows", on);
-  let on = false; try { on = localStorage.getItem("rows") === "1"; } catch (e) {}
+  let on = false; try { on = localStorage.getItem("rows") !== "0"; } catch (e) {}
   apply(on);
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-rows]"); if (!b) return;
@@ -539,4 +539,98 @@ document.addEventListener("keydown", e => {
       } catch (err) { toast("Yedek kodu geçersiz"); }
     }
   });
+})();
+// Yeni arayüz kabuğu: her sayfada komut paleti (arama, kısayollar, son bakılanlar, kayıtlı aramalar) ve seçerek karşılaştırma.
+(() => {
+  if (typeof DB === "undefined" || /^\/admin/.test(location.pathname)) return;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = t => String(t).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const index = DB.systems.map(s => ({ s, t: norm(`${s.name} ${s.country} ${s.maker || ""} ${s.role || ""}`) }));
+  const pal = document.createElement("div");
+  pal.id = "pal"; pal.hidden = true;
+  pal.innerHTML = `<div class="pbox" role="dialog" aria-label="Ara"><div class="prow"><input type="search" placeholder="${DB.systems.length} sistemde ara" autocomplete="off" aria-label="Ara"><button type="button" data-close aria-label="Kapat">Kapat</button></div><div class="pbody"></div></div>`;
+  document.body.append(pal);
+  const input = pal.querySelector("input"), body = pal.querySelector(".pbody");
+  const row = s => `<a class="pr" href="/sistem-${s.id}">${s.img ? `<img src="${esc(s.img)}" alt="" loading="lazy">` : "<i></i>"}<span><b>${esc(s.name)}</b><small>${esc([s.country, s.year, s.role].filter(Boolean).join(", "))}</small></span></a>`;
+  const render = () => {
+    const q = input.value.trim();
+    if (!q) {
+      const recent = (typeof getRecent === "function" ? getRecent() : []).map(id => DB.systems.find(s => s.id === id)).filter(Boolean).slice(0, 4);
+      const saved = load("saved", "[]"), hist = load("qhist", "[]").slice(0, 6);
+      body.innerHTML = `<div class="pq"><a href="/#/kategoriler">Kategoriler</a><a href="/#/ulkeler">Ülkeler</a><a href="/#/karsilastir">Karşılaştır</a><a href="/#/favoriler">Favoriler</a><a href="/#/zaman">Zaman çizelgesi</a><a href="#" data-random>Rastgele</a></div>`
+        + (saved.length ? `<h4>Kayıtlı aramalar</h4><div class="pq">${saved.map(x => `<a href="/#/ara/${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>` : "")
+        + (hist.length ? `<h4>Son aramalar</h4><div class="pq">${hist.map(x => `<a href="/#/ara/${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>` : "")
+        + (recent.length ? `<h4>Son baktıkların</h4>${recent.map(row).join("")}` : "");
+      return;
+    }
+    const nq = norm(q), hits = index.filter(x => x.t.includes(nq));
+    const starts = hits.filter(x => norm(x.s.name).startsWith(nq)).concat(hits.filter(x => !norm(x.s.name).startsWith(nq)));
+    const isSaved = load("saved", "[]").includes(q);
+    body.innerHTML = `<p class="pmeta">${hits.length} sonuç <button type="button" data-save>${isSaved ? "Kayıtlı" : "Aramayı kaydet"}</button> <a href="/#/ara/${encodeURIComponent(q)}">Tümünü gör</a></p>` + starts.slice(0, 8).map(x => row(x.s)).join("");
+  };
+  const open = () => { pal.hidden = false; document.body.classList.add("noscroll"); input.value = ""; render(); setTimeout(() => input.focus(), 30); };
+  const close = () => { pal.hidden = true; document.body.classList.remove("noscroll"); };
+  input.oninput = render;
+  input.onkeydown = e => {
+    if (e.key === "Enter") {
+      const q = input.value.trim(); if (!q) return;
+      const h = load("qhist", "[]").filter(x => x !== q); h.unshift(q); save("qhist", h.slice(0, 8));
+      location.href = "/#/ara/" + encodeURIComponent(q);
+      close(); if (location.pathname === "/") location.reload();
+    }
+  };
+  pal.addEventListener("click", e => {
+    if (e.target === pal || e.target.closest("[data-close]")) return close();
+    if (e.target.closest("[data-random]")) { e.preventDefault(); const l = DB.systems.filter(s => s.img); location.href = "/sistem-" + l[Math.floor(Math.random() * l.length)].id; return; }
+    if (e.target.closest("[data-save]")) {
+      const q = input.value.trim(), list = load("saved", "[]");
+      const next = list.includes(q) ? list.filter(x => x !== q) : [q, ...list].slice(0, 12);
+      save("saved", next); toast(next.includes(q) ? "Arama kaydedildi" : "Kayıt kaldırıldı"); render(); return;
+    }
+    const a = e.target.closest("a[href^='/#/']"); if (a) { close(); if (location.pathname === "/") { e.preventDefault(); location.hash = a.getAttribute("href").slice(2); } }
+  });
+  // Üst çubuğa arama düğmesi.
+  const top = document.querySelector("header.top"), theme = top && top.querySelector("[data-theme-toggle]");
+  if (top && theme) {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("data-open-pal", ""); b.setAttribute("aria-label", "Ara");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Ara</span>';
+    theme.before(b);
+  }
+  document.addEventListener("click", e => { if (e.target.closest("[data-open-pal]")) { e.preventDefault(); open(); } });
+  document.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.hidden ? open() : close(); }
+    else if (e.key === "Escape" && !pal.hidden) close();
+    else if (e.key === "/" && pal.hidden && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); open(); }
+  }, true);
+  // Seçerek karşılaştırma: Daha menüsünden açılır, kartlara dokununca sepete ekler.
+  const sheetGrid = document.querySelector("#sheet .grid");
+  let pick = false;
+  const bar = document.createElement("a");
+  bar.id = "pickbar"; bar.hidden = true; bar.href = "/#/karsilastir";
+  document.body.append(bar);
+  const basket = () => load("cmp", "[]");
+  const mark = () => {
+    const ids = basket();
+    document.querySelectorAll("a.card[href]").forEach(c => c.classList.toggle("picked", pick && ids.includes(c.getAttribute("href").replace(/^\/sistem-/, ""))));
+    bar.hidden = !pick; bar.textContent = ids.length >= 2 ? `Karşılaştır (${ids.length})` : `Karşılaştırmak için ${2 - ids.length} sistem daha seç`;
+  };
+  if (sheetGrid) {
+    const t = document.createElement("a");
+    t.href = "#"; t.setAttribute("data-pick", ""); t.innerHTML = "<b>Seçerek karşılaştır</b><small>Kartlara dokunarak seç</small>";
+    sheetGrid.append(t);
+    document.addEventListener("click", e => {
+      const tg = e.target.closest("[data-pick]");
+      if (tg) { e.preventDefault(); pick = !pick; document.body.classList.toggle("pick", pick); tg.querySelector("small").textContent = pick ? "Açık: kartlara dokun" : "Kartlara dokunarak seç"; const bk = document.querySelector("#sheet .back"); if (bk) bk.click(); mark(); return; }
+      const c = pick && e.target.closest("a.card[href]");
+      if (c) {
+        e.preventDefault(); e.stopPropagation();
+        const id = c.getAttribute("href").replace(/^\/sistem-/, ""), list = basket();
+        save("cmp", (list.includes(id) ? list.filter(x => x !== id) : [...list, id]).slice(-3)); mark();
+      }
+    }, true);
+    new MutationObserver(mark).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+  }
 })();

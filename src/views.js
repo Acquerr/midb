@@ -15,17 +15,17 @@ Views.home = app => {
   // Yıl dönümleri: bu yıl 25, 50, 75, 100 ya da 125. yılını dolduran sistemler (yıl bilgisi olanlar).
   const thisYear = new Date().getFullYear();
   const anniversary = DB.systems.filter(s => s.year && [25, 50, 75, 100, 125].includes(thisYear - s.year)).sort((a, b) => (a.year - b.year) || a.name.localeCompare(b.name, "tr")).slice(0, 12);
-  app.innerHTML = `<div id="top"><div class="covers">${covers.map(cover).join("")}</div><p class="swipe">Diğerleri için yana kaydır</p></div>
-    <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
+  app.innerHTML = `<input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
+    <div id="top"><div class="covers">${covers.map(cover).join("")}</div></div>
     <div id="live"></div>
     <div id="rest">
+      <h2>Kategoriler</h2>${domains}
       <div class="chips"><a href="#/akis">Akış</a><a href="#/ulkeler">Ülkeler</a><a href="#/ureticiler">Üreticiler</a><a href="#/zaman">Zaman çizelgesi</a><a href="#" id="rnd">Rastgele sistem</a><a href="#/istatistik">İstatistikler</a></div>
       ${didYouKnow()}
       <div id="popular" class="ranked"></div>
       <h2>Türk yapımı</h2><div class="rail">${turkish.map(poster).join("")}</div>
       ${anniversary.length ? `<h2>Bu yıl yıl dönümü</h2><p class="muted">Hizmete girişinin 25, 50, 75, 100 ya da 125. yılı.</p><div class="rail">${anniversary.map(s => poster(s).replace("</small>", ` · ${thisYear - s.year}. yıl</small>`)).join("")}</div>` : ""}
       <h2>En yeni sistemler</h2><div class="rail">${newest.map(poster).join("")}</div>
-      <h2>Kategoriler</h2>${domains}
       ${recent.length ? `<h2>Son baktıkların</h2><div class="rail">${recent.map(poster).join("")}</div>` : ""}
       <button type="button" class="primary" id="random">Rastgele bir sistem aç</button>
     </div>`;
