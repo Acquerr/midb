@@ -468,3 +468,75 @@ document.addEventListener("keydown", e => {
     y0 = null;
   }, { passive: true });
 })();
+// Yeni 5 özellik: yazdır, alıntıyı kopyala, aynı dönemden sistemler, yedekle/geri yükle, birim çevirici.
+(() => {
+  const fav = document.querySelector("main [data-fav]");
+  const sys = fav && typeof DB !== "undefined" && DB.systems.find(s => s.id === fav.dataset.fav);
+  const actions = fav && fav.closest(".actions");
+  if (sys && actions) {
+    const cite = document.createElement("button");
+    cite.type = "button"; cite.textContent = "Alıntıyı kopyala";
+    cite.onclick = async () => {
+      const text = `${sys.name}. MilTech Encyclopedia. ${location.href} (Erişim: ${new Date().toLocaleDateString("tr-TR")}).${sys.sources.length ? " Kaynak: " + sys.sources[0] : ""}`;
+      try { await navigator.clipboard.writeText(text); toast("Alıntı panoya kopyalandı"); } catch (e) { toast("Kopyalanamadı"); }
+    };
+    actions.append(cite);
+  }
+  if (sys && sys.year) {
+    const peers = DB.systems.filter(s => s.id !== sys.id && s.category === sys.category && s.year && Math.abs(s.year - sys.year) <= 5)
+      .sort((a, b) => Math.abs(a.year - sys.year) - Math.abs(b.year - sys.year)).slice(0, 8);
+    const anchor = document.querySelector(".complain") || document.querySelector("main > h2:last-of-type");
+    if (peers.length && anchor) {
+      const box = document.createElement("section");
+      box.className = "era";
+      box.innerHTML = `<h2>Aynı dönemden (${sys.year} ± 5)</h2><div class="chips">${peers.map(s => `<a href="/sistem-${s.id}">${s.name.replace(/[<>&"]/g, "")} <small>${s.year}</small></a>`).join("")}</div>`;
+      anchor.before(box);
+    }
+  }
+})();
+// Birim çevirici (Daha sayfası) ve yedekle / geri yükle.
+(() => {
+  const sheet = document.getElementById("sheet"), grid = sheet && sheet.querySelector(".grid");
+  if (!grid) return;
+  const num = t => Number(t.replace(/\./g, "").replace(",", "."));
+  const fmt = n => (n >= 100 ? Math.round(n) : Math.round(n * 10) / 10).toLocaleString("tr-TR");
+  const UNITS = { km: ["mil", 0.621371], "km/s": ["mph", 0.621371], m: ["ft", 3.28084], mm: ["inç", 0.0393701], kg: ["lb", 2.20462], t: ["ton (US)", 1.10231] };
+  const re = /(\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?)\s?(km\/s|km|mm|kg|m|t)(?![\p{L}\d\/²³])/gu;
+  const cells = () => [...document.querySelectorAll(".info dd, .specs dd, main .spec dd")];
+  let imp = false; try { imp = localStorage.getItem("imp") === "1"; } catch (e) {}
+  const apply = () => cells().forEach(d => {
+    if (d.dataset.o === undefined) d.dataset.o = d.textContent;
+    d.textContent = imp ? d.dataset.o.replace(re, (m, n, u) => { const x = num(n); if (!isFinite(x)) return m; const [nu, k] = UNITS[u]; return `${fmt(x * k)} ${nu} (${m})`; }) : d.dataset.o;
+  });
+  const unit = document.createElement("a");
+  unit.href = "#"; unit.setAttribute("data-unit", "");
+  const label = () => unit.innerHTML = `<b>Birimler</b><small>${imp ? "İngiliz (mil, lb)" : "Metrik (km, kg)"}</small>`;
+  label(); apply();
+  const backup = document.createElement("a");
+  backup.href = "#"; backup.setAttribute("data-backup", ""); backup.innerHTML = "<b>Yedekle</b><small>Favori ve notları kopyala</small>";
+  const restore = document.createElement("a");
+  restore.href = "#"; restore.setAttribute("data-restore", ""); restore.innerHTML = "<b>Geri yükle</b><small>Yedek kodunu yapıştır</small>";
+  grid.append(unit, backup, restore);
+  const keys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(fav|favs|cmp|seen|recent|ts|plain|imp)$|^note:/.test(k)) out.push(k); } } catch (e) {} return out; };
+  grid.addEventListener("click", async e => {
+    if (e.target.closest("[data-unit]")) {
+      e.preventDefault(); imp = !imp;
+      try { localStorage.setItem("imp", imp ? "1" : "0"); } catch (err) {}
+      label(); apply(); toast(imp ? "İngiliz birimleri açık" : "Metrik birimler açık");
+    } else if (e.target.closest("[data-backup]")) {
+      e.preventDefault();
+      const data = {}; keys().forEach(k => data[k] = localStorage.getItem(k));
+      const code = "MTE1:" + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+      try { await navigator.clipboard.writeText(code); toast("Yedek kodu kopyalandı (" + keys().length + " kayıt)"); } catch (err) { prompt("Yedek kodunu kopyala", code); }
+    } else if (e.target.closest("[data-restore]")) {
+      e.preventDefault();
+      const code = prompt("Yedek kodunu yapıştır");
+      if (!code) return;
+      try {
+        const data = JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/^MTE1:/, "")))));
+        let n = 0; Object.entries(data).forEach(([k, v]) => { if (/^(fav|favs|cmp|seen|recent|ts|plain|imp)$|^note:/.test(k) && typeof v === "string") { localStorage.setItem(k, v); n++; } });
+        toast(n + " kayıt geri yüklendi"); setTimeout(() => location.reload(), 900);
+      } catch (err) { toast("Yedek kodu geçersiz"); }
+    }
+  });
+})();

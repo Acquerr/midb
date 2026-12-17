@@ -415,3 +415,5 @@ h1 .flag{display:inline;font-size:.75em;margin-right:6px;vertical-align:.05em}
 .slider input[type=range]{width:100%;accent-color:var(--text);height:32px}
 #rndCmp{margin:6px 0 12px}
 #cc{margin-left:8px}
+.era{margin:18px 0}.era .chips{display:flex;flex-wrap:wrap;gap:8px}.era .chips a{background:var(--panel);border-radius:999px;padding:8px 14px;font-size:14px;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 8%,transparent)}.era .chips small{color:var(--muted)}
+@media print{.tabs,#sheet,#up,#mini,.jump,.actions,.complain,.note,.era,.pager,#offline,.toast{display:none!important}body{background:#fff!important;color:#000!important}.cover{break-inside:avoid}a{color:#000}.src a:after{content:""}}
