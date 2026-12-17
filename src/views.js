@@ -192,7 +192,7 @@ Views.compare = (app, first) => {
   app.querySelector("#shareCompare").onclick = async e => {
     const url = location.origin + "/#/karsilastir/" + selects.map(el => el.value).filter(Boolean).join(",");
     try {
-      if (navigator.share) await navigator.share({ title: "Savunma Atlası: karşılaştırma", url });
+      if (navigator.share) await navigator.share({ title: "Arsenal Atlas: karşılaştırma", url });
       else { await navigator.clipboard.writeText(url); e.target.textContent = "Bağlantı kopyalandı"; }
     } catch (err) { /* vazgeçildi */ }
   };
@@ -346,7 +346,7 @@ Views.favorites = (app, shared) => {
   if (share) share.onclick = async e => {
     e.preventDefault();
     const url = location.origin + "/#/favoriler/" + list.map(s => s.id).join(",");
-    try { if (navigator.share) await navigator.share({ title: "Savunma Atlası: favorilerim", url }); else { await navigator.clipboard.writeText(url); e.target.textContent = "Bağlantı kopyalandı"; } } catch (err) { /* vazgeçildi */ }
+    try { if (navigator.share) await navigator.share({ title: "Arsenal Atlas: favorilerim", url }); else { await navigator.clipboard.writeText(url); e.target.textContent = "Bağlantı kopyalandı"; } } catch (err) { /* vazgeçildi */ }
   };
   const clear = app.querySelector("#clearFav");
   if (clear) clear.onclick = e => {
