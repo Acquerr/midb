@@ -22,3 +22,6 @@ Görseli veya açıklaması bulunamayan sistem yayınlanmaz.
 `data/` içindeki ilgili kategori dosyasına bir satır ekle ve kaydet:
 
     {id:"ornek-1", name:"Örnek", country:"Türkiye", year:2020, about:"Kısa tanıtım.", sources:["https://..."]},
+
+## Reklam (Google AdSense)
+`data/ads.json` içindeki `client` alanına `ca-pub-…` kodunu yaz (ve istersen `slot` alanına reklam birimi numarasını). Boşken siteye hiçbir reklam kodu eklenmez. Doluyken: çerez bildirimi, `ads.txt`, gizlilik metni ve reklam alanları otomatik eklenir.

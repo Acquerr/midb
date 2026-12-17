@@ -1,3 +1,4 @@
+const ADS_ON = /^ca-pub-\d+$/.test(JSON.parse(require("fs").readFileSync("data/ads.json", "utf8")).client || "");
 // Sabit sayfalar: [dosya adı, başlık, açıklama, içerik].
 const MAIL = '<a href="mailto:miltechencyclopedia@gmail.com">miltechencyclopedia@gmail.com</a>';
 
@@ -9,7 +10,7 @@ module.exports = [
 <h2>Doğruluk</h2>
 <p>Bilgiler otomatik derlenir ve eksik ya da hatalı olabilir. Yanlış bir şey görürsen sistem sayfasındaki "Hata bildir" düğmesini kullan.</p>`],
   ["gizlilik", "Gizlilik politikası", "Sitenin hangi verileri işlediği.", `
-<p>Site üyelik istemez ve şu anda reklam ya da izleme çerezi kullanmaz.</p>
+${ADS_ON ? "<p>Site üyelik istemez. Sitede Google AdSense reklamları gösterilir.</p>" : "<p>Site üyelik istemez ve şu anda reklam ya da izleme çerezi kullanmaz.</p>"}
 <h2>Cihazında saklananlar</h2>
 <p>Favoriler, son baktığın sistemler ve tema seçimi yalnızca tarayıcında tutulur. Tarayıcı verilerini silince kaybolur.</p>
 <h2>Sunucuda sayılanlar</h2>
@@ -17,7 +18,7 @@ module.exports = [
 <h2>Üçüncü taraflar</h2>
 <p>Site Cloudflare üzerinde yayınlanır. Görseller ve ayrıntılı bilgiler tarayıcın tarafından Wikipedia, Wikidata ve Wikimedia Commons'tan yüklenir. Cloudflare ve Wikimedia bu sırada IP adresin gibi bağlantı bilgilerini kendi politikalarına göre işler.</p>
 <h2>Değişiklikler</h2>
-<p>Reklam eklenmeden önce bu metin güncellenecektir. Sorular için: ${MAIL}</p>
+${ADS_ON ? "<h2>Reklamlar</h2><p>Reklamlar Google tarafından sunulur. Google ve ortakları reklam göstermek için çerez ve cihaz tanımlayıcıları kullanabilir. İlk ziyarette sorulan çerez bildiriminde kişiselleştirilmiş reklamlara izin verebilir ya da yalnızca genel reklam seçebilirsin. Seçimin tarayıcında saklanır. Google'ın reklam ayarlarından kişiselleştirmeyi ayrıca kapatabilirsin.</p>" : ""}<p>Reklam eklenmeden önce bu metin güncellenecektir. Sorular için: ${MAIL}</p>
 <p class="src">Son güncelleme: 14 Aralık 2026</p>`],
   ["iletisim", "İletişim", "MilTech Encyclopedia ile iletişim.", `
 <p>Soru, düzeltme, görsel veya telif bildirimi için e-posta gönder:</p>

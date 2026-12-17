@@ -224,7 +224,9 @@ ${main}
 ${scripts}
 </body></html>
 `;
-const js = (...files) => files.map(f => `<script src="/${f}"></script>`).join("");
+const ADS = JSON.parse(fs.readFileSync("data/ads.json", "utf8"));
+const adsOn = /^ca-pub-\d+$/.test(ADS.client || "");
+const js = (...files) => (adsOn ? `<script>window.ADS=${JSON.stringify({ client: ADS.client, slot: /^\d+$/.test(ADS.slot || "") ? ADS.slot : "" })}</script>` : "") + files.concat(adsOn ? ["ads.js"] : []).map(f => `<script src="/${f}"></script>`).join("");
 
 fs.rmSync("dist", { recursive: true, force: true });
 fs.mkdirSync("dist");
@@ -288,6 +290,7 @@ const broken = DB.systems.filter(s => !s.about || !s.name || !s.country || !s.im
 if (broken.length) throw new Error("Eksik sayfa: " + broken.length + " " + broken[0].id);
 const urls = ["/", ...PAGES.map(([p]) => "/" + p), ...DB.systems.map(s => `/sistem-${s.id}`)];
 fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+if (adsOn) fs.writeFileSync("dist/ads.txt", `google.com, ${ADS.client.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
 fs.writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log(`Yayında ${DB.systems.length} sistem. Arama hatası: ${errors}.`);
 })().catch(e => { console.error(e); process.exit(1); });
