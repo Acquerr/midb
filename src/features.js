@@ -477,7 +477,7 @@ document.addEventListener("keydown", e => {
     const cite = document.createElement("button");
     cite.type = "button"; cite.textContent = "Alıntıyı kopyala";
     cite.onclick = async () => {
-      const text = `${sys.name}. MilTech Encyclopedia. ${location.href} (Erişim: ${new Date().toLocaleDateString("tr-TR")}).${sys.sources.length ? " Kaynak: " + sys.sources[0] : ""}`;
+      const text = `${sys.name}. Savunma Atlası. ${location.href} (Erişim: ${new Date().toLocaleDateString("tr-TR")}).${sys.sources.length ? " Kaynak: " + sys.sources[0] : ""}`;
       try { await navigator.clipboard.writeText(text); toast("Alıntı panoya kopyalandı"); } catch (e) { toast("Kopyalanamadı"); }
     };
     actions.append(cite);
