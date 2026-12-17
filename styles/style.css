@@ -463,3 +463,14 @@ footer{border-top:1px solid var(--line)}
 #sheet .panel{border-radius:26px 26px 0 0;background:var(--panel);box-shadow:var(--edge),var(--shadow)}
 .bad,.ok{--x:0}
 @media print{:root,:root[data-theme]{--bg:#fff;--text:#000;--panel:#fff}}
+/* Kayan resimler kaldırıldı: şeritler ızgara olur, kapakta yalnız ilk sistem görünür, kartlar yerinde belirir. */
+.rail{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;overflow:visible;scroll-snap-type:none;margin:0;padding:0}
+.rail .slide{flex:none;max-width:none;scroll-snap-align:none}
+.rail .slide .ph{aspect-ratio:4/3}
+@media(min-width:700px){.rail{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.rail{grid-template-columns:repeat(4,1fr)}}
+.covers{overflow:hidden;scroll-snap-type:none}
+.covers a:nth-child(n+2){display:none}
+.rv,.rv.in,.rv.on{opacity:1!important;transform:none!important;transition:none!important}
+.cover img{transform:none!important;will-change:auto}
+.swipe{display:none}
