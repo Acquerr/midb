@@ -463,17 +463,6 @@ footer{border-top:1px solid var(--line)}
 #sheet .panel{border-radius:26px 26px 0 0;background:var(--panel);box-shadow:var(--edge),var(--shadow)}
 .bad,.ok{--x:0}
 @media print{:root,:root[data-theme]{--bg:#fff;--text:#000;--panel:#fff}}
-/* Kayan resimler kaldırıldı: şeritler ızgara olur, kapakta yalnız ilk sistem görünür, kartlar yerinde belirir. */
-.rail{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;overflow:visible;scroll-snap-type:none;margin:0;padding:0}
-.rail .slide{flex:none;max-width:none;scroll-snap-align:none}
-.rail .slide .ph{aspect-ratio:4/3}
-@media(min-width:700px){.rail{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1100px){.rail{grid-template-columns:repeat(4,1fr)}}
-.covers{overflow:hidden;scroll-snap-type:none}
-.covers a:nth-child(n+2){display:none}
-.rv,.rv.in,.rv.on{opacity:1!important;transform:none!important;transition:none!important}
-.cover img{transform:none!important;will-change:auto}
-.swipe{display:none}
 
 /* Yeni kabuk: sabit arama düğmesi, komut paleti, kompakt kapak, masaüstünde yan menü. */
 header.top{position:sticky;top:0;z-index:20;background:var(--bar);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
@@ -526,3 +515,29 @@ body.rows .card.picked{outline-offset:2px;border-radius:14px}
 @media(min-width:1100px){header.top{margin-left:-236px;padding-left:calc(236px + 20px)}}
 .covers .ph{position:absolute;inset:0;height:auto}
 .covers .cap{position:absolute;left:18px;right:18px;bottom:16px;top:auto}
+/* Kaydırma geri geldi: kapak ve şeritler yana kayar. */
+.covers{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;display:flex}
+.covers a{scroll-snap-align:start;scroll-snap-stop:always}
+.covers a:nth-child(n+2){display:block}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px;scroll-padding-left:20px}
+.rail .slide{flex:0 0 44%;max-width:220px;scroll-snap-align:start}
+.rail .slide .ph{aspect-ratio:3/4}
+@media(min-width:700px){.rail{grid-template-columns:none}.rail .slide{flex-basis:210px}}
+.swipe{display:block;text-align:center;font-size:12px;color:var(--muted);margin:6px 0 0}
+/* Renkler: ikinci vurgu mor, sıcak uyarı rengi, renkli arka ışık ve kategori renkleri. */
+:root{--accent2:#9b8cff;--hot:#ff7a59;--grad:linear-gradient(135deg,var(--accent),var(--accent2))}
+:root[data-theme="light"]{--accent2:#6b4ce6;--hot:#e0471f}
+body::before{background:radial-gradient(60% 40% at 10% -5%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),radial-gradient(50% 35% at 100% 8%,color-mix(in srgb,var(--accent2) 20%,transparent),transparent 70%),radial-gradient(50% 30% at 50% 110%,color-mix(in srgb,var(--hot) 12%,transparent),transparent 70%);opacity:1}
+.primary,.primary:hover,.chips [aria-pressed=true],#pickbar{background:var(--grad);color:#fff}
+:root:not([data-theme="light"]) .primary,:root:not([data-theme="light"]) .chips [aria-pressed=true],:root:not([data-theme="light"]) #pickbar{color:#06101a}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tabs a.on{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent2) 22%,transparent))}
+.meter i b,.yline b,#szfill{background:var(--grad)}
+.ranked .card::before{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0}
+h2{position:relative}h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:8px;background:var(--grad)}
+.info div{border-top:2px solid var(--accent)}.info div:nth-child(3n+2){border-top-color:var(--accent2)}.info div:nth-child(3n){border-top-color:var(--hot)}
+.tile{position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,hsl(var(--h,210) 90% 58%/.34),transparent 60%)}
+.tile:nth-child(6n+1){--h:205}.tile:nth-child(6n+2){--h:265}.tile:nth-child(6n+3){--h:155}.tile:nth-child(6n+4){--h:20}.tile:nth-child(6n+5){--h:330}.tile:nth-child(6n){--h:45}
+.card b,.slide b{text-shadow:0 1px 8px rgba(0,0,0,.45)}
+a:not(.btn):not(.card):not(.slide):not(.brand):not(.pr):hover{color:var(--accent2)}

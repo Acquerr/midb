@@ -16,7 +16,7 @@ Views.home = app => {
   const thisYear = new Date().getFullYear();
   const anniversary = DB.systems.filter(s => s.year && [25, 50, 75, 100, 125].includes(thisYear - s.year)).sort((a, b) => (a.year - b.year) || a.name.localeCompare(b.name, "tr")).slice(0, 12);
   app.innerHTML = `<input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
-    <div id="top"><div class="covers">${covers.map(cover).join("")}</div></div>
+    <div id="top"><div class="covers">${covers.map(cover).join("")}</div><p class="swipe">Diğerleri için yana kaydır</p></div>
     <div id="live"></div>
     <div id="rest">
       <h2>Kategoriler</h2>${domains}
