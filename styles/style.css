@@ -422,47 +422,44 @@ h1 .flag{display:inline;font-size:.75em;margin-right:6px;vertical-align:.05em}
 #consent p{margin:0 0 10px}#consent div{display:flex;gap:8px;flex-wrap:wrap}#consent button{flex:1;min-height:44px;border-radius:12px;border:0;font:inherit;font-weight:600;background:var(--accent,#2f6fed);color:#fff}#consent button[data-c="0"]{background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
 @media print{.ad,#consent{display:none!important}}
 
-/* Yeni görünüm: teknik şartname levhası. Koyu zemin enstrüman paneli, açık zemin teknik kâğıt; tek vurgu kehribar. */
-:root{--bg:#0b1117;--panel:#131b23;--raise:#1c2630;--line:#26323e;--text:#e8ecef;--muted:#8a98a5;--accent:#f0a81c;--on-accent:#171002;--bar:rgba(11,17,23,.88);--shadow:0 14px 34px rgba(0,0,0,.55);
-  --display:"Avenir Next Condensed","Arial Narrow",-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;--r:10px}
-:root[data-theme="light"]{--bg:#e7e9e4;--panel:#f3f4f0;--raise:#dcdfd8;--line:#cdd1c9;--text:#10171d;--muted:#5c6770;--accent:#b97800;--on-accent:#fff;--bar:rgba(231,233,228,.9);--shadow:0 12px 30px rgba(16,23,29,.14)}
-body{font-variant-numeric:tabular-nums}
-h1,h2,h3,.brand,.card b,.slide b{font-family:var(--display);letter-spacing:-.01em}
-h1{font-size:48px;font-weight:700;line-height:.98}
-h2{font-size:28px;font-weight:700;letter-spacing:0;margin-top:44px;padding-left:12px;border-left:4px solid var(--accent)}
-h3{font-weight:700;letter-spacing:0}
-.brand{font-weight:700;font-size:23px;letter-spacing:0}.brand span{font-weight:700;color:var(--accent);opacity:1}
-/* Düğmeler dikdörtgen ve araç gibi; yuvarlak hap yok. */
-button,.btn{border-radius:var(--r);padding:10px 18px;font-weight:700}
-.primary{background:var(--accent);color:var(--on-accent)}
-input,select{border-radius:var(--r)}
-input[type=search]{border-radius:12px;box-shadow:0 0 0 1px var(--line)}
-input[type=search]:focus{box-shadow:0 0 0 2px var(--accent);outline:none}
-.chips a{border-radius:8px;padding:8px 14px;font-weight:700;background:var(--panel);border:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
-.chips [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-/* Kartlar veri levhası: kehribar kenar, sıkı köşe. */
-.card,.rail .slide{border-radius:var(--r)}
-.card{box-shadow:inset 4px 0 0 var(--accent)}
-.card .ph,.rail .slide .ph{border-radius:var(--r)}
-.card b{font-weight:700;font-size:19px;line-height:1.05}
-.rail .slide b{font-weight:700;font-size:18px;line-height:1.05}
-.ranked .card{box-shadow:none;border-radius:0;border-bottom:1px solid var(--line)}
-.ranked .card::before{font-weight:700;font-family:var(--display);letter-spacing:0}
-.ranked .card:first-child::before{color:var(--accent)}
-/* Bilgi kartı: etiket üstte kehribar çizgi. */
-.info div{border-radius:var(--r);box-shadow:none;border:1px solid var(--line);border-top:2px solid var(--accent)}
-.info dt{font-weight:700;letter-spacing:.01em}
+/* Yeni görünüm: saf siyah, cam yüzeyler, buz mavisi vurgu. Site ve yönetim paneli aynı değişkenleri kullanır. */
+:root{--bg:#000;--panel:#0d0f12;--raise:#171a1f;--line:#20242b;--text:#f2f4f7;--muted:#7d8591;--accent:#7cc8ff;--on-accent:#02131f;--bar:rgba(10,12,15,.72);--shadow:0 20px 50px rgba(0,0,0,.8);
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;--r:18px;--glass:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));--edge:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.06)}
+:root[data-theme="light"]{--bg:#f4f6f9;--panel:#fff;--raise:#e9edf2;--line:#dde2ea;--text:#0b1017;--muted:#667282;--accent:#0a74d6;--on-accent:#fff;--bar:rgba(244,246,249,.78);--shadow:0 16px 40px rgba(11,16,23,.12);--glass:none;--edge:0 0 0 1px rgba(11,16,23,.07)}
+body{background:var(--bg)}
+body::before{opacity:.35}
+h1,h2,h3,.brand,.card b,.slide b{font-family:var(--display);letter-spacing:-.035em}
+h1{font-size:46px;font-weight:800;line-height:1}
+h2{font-size:26px;font-weight:700;border:0;padding:0;margin-top:44px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.04em}.brand span{font-weight:500;color:var(--accent);opacity:1}
+/* Cam yüzeyler: ince üst ışık çizgisi ve çerçeve. */
+.box,.flags a,.pager a,.know,.slider,.status,.info div,#consent,#sheet .grid a,#sheet .size,#sheet .tip,.note,details,.tile,table.cmp{background-color:var(--panel);background-image:var(--glass);border:0;box-shadow:var(--edge);border-radius:var(--r)}
+.info div{border-top:0}
+.info dt{font-weight:600;color:var(--muted)}
 .info dd{font-weight:600}
-/* Alt menü: etkin sekme üstte kehribar çizgi. */
-.tabs a{position:relative;font-weight:700}
-.tabs a.on{color:var(--accent)}.tabs a.on::before{content:"";position:absolute;top:-10px;left:25%;right:25%;height:3px;background:var(--accent);border-radius:0 0 3px 3px}
-.tabs a.on svg{stroke-width:2.2}
-.top button{border-radius:var(--r)}
+.card,.rail .slide{border-radius:var(--r);box-shadow:var(--edge);border:0}
+.card .ph,.rail .slide .ph{border-radius:var(--r)}
+.card b{font-weight:700;font-size:18px;line-height:1.08}
+.ranked .card{box-shadow:none;border-radius:0;border-bottom:1px solid var(--line)}
+.ranked .card:first-child::before{color:var(--accent)}
+/* Düğmeler, çipler, arama: tam yuvarlak hap. */
+button,.btn{border-radius:999px;background:var(--raise);box-shadow:var(--edge)}
+.primary,.primary:hover{background:var(--accent);color:var(--on-accent);box-shadow:none}
+input,select{background-color:var(--panel);border-radius:14px;box-shadow:var(--edge)}
+input[type=search]{border-radius:999px;box-shadow:var(--edge)}
+input:focus,select:focus{outline:none;box-shadow:0 0 0 2px var(--accent)}
+.chips a{border-radius:999px;background:var(--panel);background-image:var(--glass);border:0;box-shadow:var(--edge);-webkit-backdrop-filter:none;backdrop-filter:none}
+.chips [aria-pressed=true]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+/* Alt menü: yüzen cam adacık. */
+.tabs{border-radius:26px;background:var(--bar);box-shadow:var(--edge),var(--shadow);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+.tabs a{border-radius:18px;font-weight:600}
+.tabs a.on{color:var(--text);background:color-mix(in srgb,var(--accent) 16%,transparent)}.tabs a.on svg{stroke:var(--accent);stroke-width:2.2}
+.tabs a::before{display:none!important}
+.top button{border-radius:50%;box-shadow:var(--edge)}
 .meter i b,.yline b{background:var(--accent)}
-footer{border-top:2px solid var(--line)}
-@media print{:root,:root[data-theme]{--bg:#fff;--text:#000}}
-.card{border-left:4px solid var(--accent);box-shadow:none}
-.ranked .card{border-left:0}
-.tabs{border-radius:14px}.tabs a{border-radius:10px}
-.box,.flags a,.pager a,.know,.slider,#consent,#sheet .grid a,#sheet .size,#sheet .tip{border-radius:12px}
-#sheet .panel{border-radius:18px 18px 0 0}
+.slider input::-webkit-slider-thumb{background:var(--accent)}
+a:not(.btn):not(.card):not(.slide):not(.brand):hover{color:var(--accent)}
+footer{border-top:1px solid var(--line)}
+#sheet .panel{border-radius:26px 26px 0 0;background:var(--panel);box-shadow:var(--edge),var(--shadow)}
+.bad,.ok{--x:0}
+@media print{:root,:root[data-theme]{--bg:#fff;--text:#000;--panel:#fff}}
