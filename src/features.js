@@ -330,7 +330,7 @@ document.addEventListener("keydown", e => {
 // Liste görünümü: ızgara ya da satır (Daha sayfasından değişir).
 (() => {
   const apply = on => document.body.classList.toggle("rows", on);
-  let on = false; try { on = localStorage.getItem("rows") !== "0"; } catch (e) {}
+  let on = false; try { on = localStorage.getItem("rows") === "1"; } catch (e) {}
   apply(on);
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-rows]"); if (!b) return;
