@@ -673,10 +673,6 @@ const Account = (() => {
     const t = document.createElement("a");
     t.href = "#"; t.setAttribute("data-pick", ""); t.innerHTML = "<b>Seçerek karşılaştır</b><small>Kartlara dokunarak seç</small>";
     sheetGrid.append(t);
-    const acct = document.createElement("a");
-    acct.href = "/#/hesap"; acct.innerHTML = "<b>Hesap</b><small>Giriş yap, cihazları eşitle</small>";
-    sheetGrid.prepend(acct);
-    Account.ready.then(() => { if (Account.user) acct.querySelector("small").textContent = Account.user + " (eşitleniyor)"; });
     document.addEventListener("click", e => {
       const tg = e.target.closest("[data-pick]");
       if (tg) { e.preventDefault(); pick = !pick; document.body.classList.toggle("pick", pick); tg.querySelector("small").textContent = pick ? "Açık: kartlara dokun" : "Kartlara dokunarak seç"; const bk = document.querySelector("#sheet .back"); if (bk) bk.click(); mark(); return; }

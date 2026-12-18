@@ -574,3 +574,10 @@ a:not(.btn):not(.card):not(.slide):not(.brand):not(.pr):hover{color:var(--accent
 .topbtns{display:flex;gap:8px;margin-left:auto;margin-right:8px}
 .topbtns button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--text)}
 .topbtns svg{width:22px;height:22px}
+.acctbar{display:flex;gap:10px;margin:12px 0 0}
+.acctbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;font-weight:700;background:var(--raise);box-shadow:var(--edge);color:var(--text)}
+.acctbar a.primary{background:var(--grad);color:#fff;box-shadow:none}
+:root:not([data-theme="light"]) .acctbar a.primary{color:#06101a}
+.acctbar a.me{justify-content:space-between;padding:0 20px}.acctbar a.me span{color:var(--muted);font-weight:600}
+#app>.acctbar:first-child{margin-top:84px}#app>.acctbar:first-child+#q,#app>.acctbar+input{margin-top:12px}
+.acctbar+#q{margin-top:12px!important}

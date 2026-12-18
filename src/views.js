@@ -15,7 +15,8 @@ Views.home = app => {
   // Yıl dönümleri: bu yıl 25, 50, 75, 100 ya da 125. yılını dolduran sistemler (yıl bilgisi olanlar).
   const thisYear = new Date().getFullYear();
   const anniversary = DB.systems.filter(s => s.year && [25, 50, 75, 100, 125].includes(thisYear - s.year)).sort((a, b) => (a.year - b.year) || a.name.localeCompare(b.name, "tr")).slice(0, 12);
-  app.innerHTML = `<input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
+  app.innerHTML = `<div id="acctbar" class="acctbar"></div>
+    <input id="q" type="search" placeholder="${DB.systems.length} sistemde ara" aria-label="Sistem ara" autocomplete="off">
     <div id="top"><div class="covers">${covers.map(cover).join("")}</div><p class="swipe">Diğerleri için yana kaydır</p></div>
     <div id="live"></div>
     <div id="rest">
@@ -29,6 +30,14 @@ Views.home = app => {
       ${recent.length ? `<h2>Son baktıkların</h2><div class="rail">${recent.map(poster).join("")}</div>` : ""}
       <button type="button" class="primary" id="random">Rastgele bir sistem aç</button>
     </div>`;
+  const fillAcct = () => {
+    const box = app.querySelector("#acctbar");
+    if (!box) return;
+    box.innerHTML = Account.user
+      ? `<a class="me" href="/#/hesap"><span>Hesabım</span><b>${Account.user}</b></a>`
+      : `<a class="primary" href="/#/hesap/uye">Üye ol</a><a class="alt" href="/#/hesap/giris">Giriş yap</a>`;
+  };
+  fillAcct(); Account.ready.then(fillAcct);
   // Yönetim panelinden günün seçkisi değiştirildiyse kapaklar yeni seçkiyle yenilenir.
   fetch("/api/daily").then(r => r.ok ? r.json() : null).then(d => {
     const box = app.querySelector(".covers");
@@ -376,20 +385,21 @@ Views.timeline = app => {
 };
 
 // Üyelik: giriş, kayıt ve hesap yönetimi.
-Views.account = app => {
+Views.account = (app, param) => {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const draw = () => {
     const user = Account.user;
     if (!user) {
       app.innerHTML = `<h1>Hesap</h1><p class="muted">Üye ol, favorilerin, notların ve ayarların tüm cihazlarında aynı olsun. Üyelik ücretsizdir.</p>
-        <div class="chips"><a href="#" data-mode="login" aria-pressed="true">Giriş yap</a><a href="#" data-mode="register" aria-pressed="false">Üye ol</a></div>
+        <div class="chips"><a href="#" data-mode="login" aria-pressed="${param !== 'uye'}">Giriş yap</a><a href="#" data-mode="register" aria-pressed="${param === 'uye'}">Üye ol</a></div>
         <form id="acct" autocomplete="on"><label>Kullanıcı adı<input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required placeholder="3–24 harf, rakam veya _"></label>
         <label>Parola<input name="pass" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="En az 8 karakter"></label>
         <p class="muted" id="hint">E-posta istemiyoruz. Bu yüzden parolanı unutursan sıfırlayamayız; güvenli bir yere not et.</p>
-        <button type="submit" class="primary">Giriş yap</button><p id="msg" class="muted" role="status"></p></form>
+        <button type="submit" class="primary">${param === 'uye' ? "Üye ol" : "Giriş yap"}</button><p id="msg" class="muted" role="status"></p></form>
         <p class="muted">Üye olmasan da site eskisi gibi çalışır; bilgilerin yalnızca bu cihazda kalır. <a href="/gizlilik">Gizlilik</a></p>`;
-      let mode = "login";
+      let mode = param === "uye" ? "register" : "login";
       const form = app.querySelector("#acct");
+      form.pass.autocomplete = mode === "login" ? "current-password" : "new-password";
       app.querySelectorAll("[data-mode]").forEach(a => a.onclick = e => {
         e.preventDefault(); mode = a.dataset.mode;
         app.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === a));
