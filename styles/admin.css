@@ -139,3 +139,14 @@ textarea#todo{width:100%;border-radius:16px;border:1px solid var(--line);backgro
 .admin .top{background:var(--bar)}
 .admin .top::before{display:none}
 .group{border-radius:14px}
+
+/* iOS görünüm: panel */
+.admin .top{background:var(--bar);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px)}
+.admin .top h1{font-size:28px}
+.admin h2{font-size:20px;display:block}.admin h2::after{display:none}
+.group{border-radius:12px;box-shadow:none}
+.admin .tabs{box-shadow:0 -.5px 0 var(--line)}
+.admin .tabs button[aria-current],.admin .tabs #new{color:var(--accent)}
+.admin .tabs button[aria-current]::before{display:none}
+.admin .tabs #new svg{stroke:var(--accent)}
+.admin .tabs button{font-size:10px;font-weight:500}

@@ -857,3 +857,65 @@ body .list .card .ph{margin:0!important;max-width:none!important}
 @media(min-width:700px){.covers a{flex:0 0 100%!important;height:min(62vh,560px)!important}.covers{margin:0!important;border-radius:24px!important;overflow:hidden}.covers a{border-radius:0!important}}
 .cover>img,.cover.contain>img{object-fit:contain!important}
 @media(min-width:1100px){.brand{position:static!important;transform:none!important;order:1}.topbtns{order:2;margin-left:auto}header.top>button{margin-left:6px}}
+
+/* ===== iOS yerel görünüm: sistem mavisi, gruplanmış listeler, büyük başlıklar, şeffaf çubuklar ===== */
+:root{--bg:#000;--panel:#1c1c1e;--raise:#2c2c2e;--line:rgba(84,84,88,.55);--text:#fff;--muted:#8e8e93;--accent:#0a84ff;--accent2:#0a84ff;--hot:#ff9f0a;--on-accent:#fff;--bar:rgba(22,22,24,.82);--grad:#0a84ff;--r:12px;--display:-apple-system,"SF Pro Display","SF Pro Text",system-ui,sans-serif;--shadow:0 10px 40px rgba(0,0,0,.6)}
+:root[data-theme="light"]{--bg:#f2f2f7;--panel:#fff;--raise:#e5e5ea;--line:rgba(60,60,67,.22);--text:#000;--muted:#6c6c70;--accent:#007aff;--accent2:#007aff;--hot:#ff9500;--on-accent:#fff;--bar:rgba(249,249,249,.86);--grad:#007aff}
+body,:root[data-theme="light"] body{background:var(--bg)!important;background-attachment:scroll}
+body{font-family:var(--display)}
+h1{font-size:34px;font-weight:700;letter-spacing:.2px;margin:6px 0 12px}
+h2{border:0!important;padding:0!important;font-size:22px;font-weight:700;letter-spacing:.2px;margin:30px 0 10px}
+h2::before,h2::after{display:none!important;content:none!important}
+.brand::before{display:none!important}
+/* Üst çubuk: şeffaf, ortada ad, kenarlarda düz mavi ikonlar */
+header.top{height:48px;background:var(--bar);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);box-shadow:0 .5px 0 var(--line)}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-size:17px;font-weight:600;letter-spacing:-.4px;gap:0}
+.brand span{display:inline!important;font-size:17px;font-weight:600;margin:0;-webkit-text-fill-color:var(--text);color:var(--text);background:none}
+.topbtns{background:transparent!important;box-shadow:none!important;padding:0!important}
+.topbtns button,header.top>button{background:transparent!important;box-shadow:none!important;color:var(--accent)!important;width:38px!important;height:38px!important;margin:0!important}
+.topbtns svg,header.top>button svg{stroke:var(--accent)}
+#app>.acctbar:first-child{margin-top:62px!important}
+/* Düğmeler ve alanlar */
+button,.btn,.acctbar a,.chips a,input[type=search],select,input{border-radius:10px!important}
+.primary,.primary:hover,.acctbar a.primary,.covers em{background:var(--accent)!important;color:#fff!important;border-radius:12px!important;font-weight:600}
+.acctbar a{background:var(--panel);box-shadow:none;font-weight:600;color:var(--accent)}
+.acctbar a.primary{color:#fff}
+input[type=search],input,select{background:var(--panel)!important;box-shadow:none!important;border:0!important;height:44px}
+.chips a{background:var(--panel);box-shadow:none;color:var(--text);font-weight:500;border-radius:999px!important}
+.chips [aria-pressed=true],.chips a.on{background:var(--accent)!important;color:#fff!important;border-radius:999px!important}
+.meter i b,.yline b,#szfill{background:var(--accent)}
+a:not(.btn):not(.card):not(.slide):not(.brand):not(.pr):not(.tile):hover{color:var(--accent)}
+/* Kapak: kenarlardan boşluklu büyük kart, düz köşe */
+.covers{padding:0 16px!important;gap:12px!important;margin:0 calc(50% - 50vw)!important;border-radius:0!important}
+.covers a{flex:0 0 calc(100vw - 48px)!important;height:min(54vh,460px)!important;min-height:320px!important;border-radius:16px!important;box-shadow:none!important}
+@media(min-width:700px){.covers{margin:0!important;padding:0!important;border-radius:16px!important}.covers a{flex:0 0 100%!important;border-radius:0!important}}
+.covers b{font-weight:700;letter-spacing:-.5px}
+/* Liste: gruplanmış, ok işaretli satırlar */
+.list,body.rows .list{display:block!important;background:var(--panel);border-radius:12px;padding:0 0 0 14px;overflow:hidden;margin-top:12px}
+.card,body.rows .card{display:grid!important;grid-template-columns:92px 1fr 14px;gap:0 12px;align-items:center;padding:10px 12px 10px 0!important;border-bottom:.5px solid var(--line)!important;position:relative}
+.card:last-child{border-bottom:0!important}
+.card::after{content:"";width:8px;height:8px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg);justify-self:end;opacity:.7;position:static!important;background:none!important}
+.card .ph,body.rows .card .ph,body.rows .card img{width:92px!important;aspect-ratio:4/3!important;border-radius:8px!important;box-shadow:none!important;position:relative!important}
+body .list .card>span:last-child:not(.ph),body.rows .list .card>span:last-child:not(.ph),.ranked .card>span:last-child:not(.ph){padding:0!important;min-width:0}
+body .list .card b{font-size:calc(16px * var(--tz,1))!important;font-weight:600;color:var(--text)!important;letter-spacing:-.2px;white-space:normal}
+.card small,body .list .card small{color:var(--muted)!important;font-size:13.5px}
+.ranked .card::before{position:absolute;left:4px;top:14px;background:rgba(0,0,0,.65);color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:6px;min-width:22px;height:22px;font-size:12px!important}
+/* Raflar */
+.rail .slide{border-radius:12px!important;aspect-ratio:4/3;flex-basis:66%!important}
+.tiles{gap:10px}.tile{border-radius:12px}
+.card.picked{outline:2px solid var(--accent)}
+.info div,.box,.know,.note,details,#consent,.status{background:var(--panel)!important;border-radius:12px!important;box-shadow:none!important;border:0!important}
+/* Alt çubuk: klasik iOS sekme çubuğu */
+@media(max-width:1099px){
+  .tabs,.tabs.hide{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;background:var(--bar)!important;-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);box-shadow:0 -.5px 0 var(--line)!important;padding:6px 4px calc(4px + env(safe-area-inset-bottom))!important;min-height:0}
+  .tabs a,.tabs a:nth-child(3){height:46px!important;font-size:10px!important;font-weight:500;color:var(--muted)!important;gap:2px!important}
+  .tabs a.on,.tabs a:nth-child(3).on{color:var(--accent)!important;font-size:10px!important}
+  .tabs a svg{width:24px!important;height:24px!important}
+  .tabs a.on svg{stroke:var(--accent)!important}
+  .tabs a.on::before{display:none!important}
+  body{padding-bottom:78px}
+}
+#pal .pbox,#sheet .panel{border-radius:16px}
+.brand span{display:none!important}
+.card .ph{background:var(--raise)!important}
+.brand{text-shadow:none!important}
