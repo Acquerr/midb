@@ -12,6 +12,12 @@ Views.home = app => {
   const newest = U.sorted(DB.systems.filter(s => s.year), "new").slice(0, 10);
   const turkish = U.sorted(DB.systems.filter(s => Countries.of(s).includes("Türkiye")), "new").slice(0, 14);
   const recent = getRecent().map(U.find).filter(Boolean);
+  // Keşif ilerlemesi: bakılmamış sistemlerden her gün aynı kalan rastgele bir seçki
+  let seenIds = []; try { seenIds = JSON.parse(localStorage.getItem("seen") || "[]"); } catch (e) {}
+  const seenSet = new Set(seenIds), dayKey = new Date().toISOString().slice(0, 10);
+  const hash = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const unseen = DB.systems.filter(s => !seenSet.has(s.id)).sort((a, b) => hash(dayKey + a.id) - hash(dayKey + b.id)).slice(0, 10);
+  const explored = Math.round(seenIds.filter(id => U.find(id)).length / DB.systems.length * 1000) / 10;
   // Yıl dönümleri: bu yıl 25, 50, 75, 100 ya da 125. yılını dolduran sistemler (yıl bilgisi olanlar).
   const thisYear = new Date().getFullYear();
   const anniversary = DB.systems.filter(s => s.year && [25, 50, 75, 100, 125].includes(thisYear - s.year)).sort((a, b) => (a.year - b.year) || a.name.localeCompare(b.name, "tr")).slice(0, 12);
@@ -28,6 +34,7 @@ Views.home = app => {
       ${anniversary.length ? `<h2>Bu yıl yıl dönümü</h2><p class="muted">Hizmete girişinin 25, 50, 75, 100 ya da 125. yılı.</p><div class="rail">${anniversary.map(s => poster(s).replace("</small>", ` · ${thisYear - s.year}. yıl</small>`)).join("")}</div>` : ""}
       <h2>En yeni sistemler</h2><div class="rail">${newest.map(poster).join("")}</div>
       ${recent.length ? `<h2>Son baktıkların</h2><div class="rail">${recent.map(poster).join("")}</div>` : ""}
+      ${unseen.length ? `<h2>Henüz bakmadıkların</h2><p class="muted">Şimdiye kadar sistemlerin %${String(explored).replace(".", ",")} kadarını keşfettin. Seçki her gün yenilenir.</p><div class="rail">${unseen.map(poster).join("")}</div>` : ""}
       <button type="button" class="primary" id="random">Rastgele bir sistem aç</button>
     </div>`;
   const fillAcct = () => {
